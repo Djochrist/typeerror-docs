@@ -1,11 +1,11 @@
 # TypeError — documentation officielle / official documentation
 
-Site public bilingue Astro + Starlight. Le code du jeu reste privé.
+Site public bilingue Astro + Starlight consacré à la découverte et à l'utilisation de TypeError.
 
 ## Développement
 
-Node.js 24 et GnuPG sont requis. `npm install`, puis `npm run dev` pour l’aperçu ou `npm run build` pour générer le site et vérifier le catalogue signé. Le script ne publie que les versions de TypeError. Aucune donnée de paiement ni clé privée n’est utilisée.
+Node.js 24. Installer les dépendances avec `npm install`, lancer `npm run dev` pour l’aperçu ou `npm run build` pour générer le site.
 
 ## Publication
 
-Settings → Pages → Source → GitHub Actions. Lancer le workflow « Documentation » si nécessaire. Les publications planifiées actualisent la liste des téléchargements.
+GitHub Pages utilise le workflow Documentation. Les informations de distribution ne sont pas publiées avant l'annonce officielle.

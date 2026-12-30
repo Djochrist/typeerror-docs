@@ -14,7 +14,7 @@ export default defineConfig({
     sidebar: [
       { label: 'Démarrage', translations: { en: 'Getting started' }, items: ['downloads', 'installation', 'gameplay'] },
       { label: 'Apprendre', translations: { en: 'Learning' }, items: ['english', 'progress'] },
-      { label: 'Informations', translations: { en: 'Information' }, items: ['security', 'changelog', 'faq', 'license', 'support'] },
+      { label: 'Informations', translations: { en: 'Information' }, items: ['faq', 'license', 'support'] },
     ],
   })],
 });

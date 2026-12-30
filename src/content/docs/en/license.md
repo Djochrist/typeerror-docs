@@ -2,8 +2,8 @@
 title: "Licence"
 ---
 
-Copyright © 2026 Djochristk. Starting with version 1.0.1, TypeError is distributed free of charge under a proprietary licence for original elements owned by the rights holder. Personal, educational and professional use is permitted; no donation is required.
+Copyright © 2026 Djochristk. TypeError is free for personal, educational or professional use, subject to the licence applicable to the copy used. No donation is required.
 
-Unless authorized in writing or required by applicable law, modification, redistribution and commercialization of newer versions are not permitted. GPL-3.0-only rights for version 1.0.0 remain unchanged. Third-party components retain their own licences.
+Original elements distributed under a proprietary licence are protected. Modification, redistribution or commercialization of those elements requires authorization unless mandatory law provides otherwise. Rights already granted under other licences are preserved. Third-party components retain their own licences.
 
-This page summarizes the licence; the text provided with the software governs.
+The licence text supplied with the software governs.

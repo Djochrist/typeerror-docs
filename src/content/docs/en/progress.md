@@ -2,8 +2,6 @@
 title: "Progress and profile"
 ---
 
-Records, scores and resume points are stored locally. On Windows, the profile folder is `%APPDATA%/TypeError/`.
+TypeError saves your progress, records and scores on your device. Resume your learning journey and track your results over time.
 
-To back up progress, close the game and copy this folder to a private location. Keep a backup before reinstalling. Do not publish personal data in bug reports.
-
-Online ranking availability depends on its service. An unavailable leaderboard does not mean local scores have disappeared.
+Online ranking depends on service availability. Your local scores are separate.
