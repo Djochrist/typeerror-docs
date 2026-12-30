@@ -1,0 +1,16 @@
+{
+  "name": "typeerror-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/downloads.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.4",
+    "@astrojs/markdown-remark": "^7.3.0",
+    "astro": "^7.2.10",
+    "@fontsource-variable/figtree": "^5.2.0"
+  }
+}
