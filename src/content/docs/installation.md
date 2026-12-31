@@ -1,11 +1,29 @@
 ---
 title: "Installation"
+description: "Installer, démarrer et désinstaller TypeError en toute sécurité."
 ---
 
-## Windows
+## Windows x64 — première édition officielle
 
-Lorsque le téléchargement sera disponible, récupère l’installateur depuis la [page de disponibilité](../downloads/), puis suis les instructions affichées. Ouvre ensuite TypeError depuis le menu Démarrer.
+La nouvelle édition TypeError 1.0.0 destinée à Uptodown est en préparation. Lors de son annonce, récupère l’installateur exclusivement depuis un lien confirmé sur la [page de téléchargement](../downloads/). Vérifie que le fichier et la version correspondent à l’annonce.
 
-## Désinstaller
+1. Ouvre l’installateur et consulte la licence ainsi que le dossier de destination.
+2. Suis les étapes de l’assistant d’installation.
+3. Lance TypeError depuis le menu Démarrer.
+4. Choisis un pseudonyme local, puis Dactylo ou Anglais informatique.
 
-Ouvre Paramètres → Applications → Applications installées, sélectionne TypeError puis Désinstaller. Ta progression locale peut être conservée.
+Si Windows affiche un avertissement concernant l’éditeur ou la sécurité, ne le contourne pas. Vérifie la provenance du fichier et contacte [l’assistance](../support/) en cas de doute.
+
+## Linux et macOS
+
+Le projet prévoit des compilations pour Linux et macOS, mais aucun nouveau paquet officiel n’est encore annoncé pour ces plateformes. Consulte la page de disponibilité avant toute installation.
+
+## Jouer hors ligne
+
+Le jeu et les sauvegardes locales ne nécessitent pas Internet. Le guide en ligne, les signalements et les services en ligne nécessitent une connexion.
+
+## Désinstaller et conserver la progression
+
+Ouvre Paramètres → Applications → Applications installées, sélectionne TypeError, puis Désinstaller. Le profil local peut rester sur l’appareil. Pour effacer la progression dans le jeu, suis la procédure de confirmation décrite dans [Progression et profil](../progress/).
+
+En cas de problème d’installation ou de démarrage, consulte la [FAQ](../faq/) ou [contacte l’assistance](../support/).
