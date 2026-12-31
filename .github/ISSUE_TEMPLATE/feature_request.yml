@@ -1,0 +1,19 @@
+name: "Proposer une idée / Suggest an improvement"
+description: "Proposer une amélioration de TypeError / Suggest an improvement to TypeError"
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: "Ce ticket est public. Ne partage aucune donnée personnelle. / This issue is public. Do not share personal information."
+  - type: textarea
+    id: idea
+    attributes:
+      label: "Ton idée / Your idea"
+    validations:
+      required: true
+  - type: textarea
+    id: benefit
+    attributes:
+      label: "Pourquoi serait-elle utile ? / Why would it help?"
+    validations:
+      required: true

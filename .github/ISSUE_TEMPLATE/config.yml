@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Guide officiel / Official guide"
+    url: https://djochrist.github.io/typeerror-docs/
+    about: "Documentation et aide / Documentation and help"
+  - name: "Assistance privée / Private support"
+    url: https://djochrist.github.io/typeerror-docs/support/
+    about: "Nous contacter par e-mail / Contact us by email"

@@ -1,7 +1,20 @@
 ---
-title: "Soutenir TypeError"
+title: "Assistance et contributions"
 ---
 
-TypeError est gratuit. Tu peux soutenir le projet en partageant sa documentation, en signalant un bug ou en proposant des améliorations.
+TypeError est gratuit. Tu peux contribuer en partageant le jeu, en signalant un problème ou en proposant une amélioration.
 
-Les contributions financières ne sont pas activées pour le moment. Aucun paiement n’est nécessaire pour jouer.
+## Nous contacter
+
+- [Envoyer un e-mail](mailto:jeutypeerror@gmail.com?subject=Contact%20TypeError) pour une question ou une demande privée.
+- [Signaler un problème](https://github.com/Djochrist/typeerror-docs/issues/new?template=bug_report.yml) pour un bug.
+- [Proposer une idée](https://github.com/Djochrist/typeerror-docs/issues/new?template=feature_request.yml) pour une amélioration.
+- [Consulter les tickets](https://github.com/Djochrist/typeerror-docs/issues) pour suivre les discussions et les réponses.
+
+Les formulaires GitHub nécessitent une connexion Internet et un compte GitHub. Les tickets sont publics : ne publie pas d'informations personnelles. Si tu ne disposes pas d'un compte, écris à **jeutypeerror@gmail.com**.
+
+## Depuis le jeu
+
+Dans le menu **Aide**, les boutons ouvrent le guide, ta messagerie ou les formulaires GitHub. Le jeu reste utilisable hors ligne. Aucun ticket ni e-mail n'est envoyé automatiquement. Sans connexion, tu peux préparer ta demande et l'envoyer plus tard.
+
+Aucun paiement n'est nécessaire pour jouer.

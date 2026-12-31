@@ -1,0 +1,45 @@
+name: "Signaler un problème / Report a bug"
+description: "Décrire un problème dans TypeError / Describe a problem in TypeError"
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Ce ticket est public. Ne partage aucune donnée personnelle, aucun fichier de sauvegarde ni secret. / This issue is public. Do not share personal information, save files or secrets."
+  - type: input
+    id: version
+    attributes:
+      label: "Version de TypeError / TypeError version"
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: "Système / Operating system"
+      options:
+        - Windows 11
+        - Windows 10
+        - Linux
+        - macOS
+        - "Autre / Other"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Problème rencontré / Actual behavior"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Étapes pour reproduire / Steps to reproduce"
+      placeholder: "1. ...\n2. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Résultat attendu / Expected behavior"
+    validations:
+      required: true
