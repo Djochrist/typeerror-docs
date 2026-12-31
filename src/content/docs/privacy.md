@@ -28,3 +28,9 @@ Si tu suis un lien vers un autre service, sa propre politique s’applique.
 ## Assistance et demandes relatives aux données
 
 Les tickets GitHub sont publics. N’y joins ni sauvegarde ni renseignement personnel. Par e-mail, nous utilisons ton adresse et le contenu du message pour traiter ta demande. Pour demander l’accès, la correction ou la suppression des données que nous détenons, utilise le contact ci-dessus. Nous ne pouvons pas effacer à distance ton profil local.
+
+## Compteur public et commentaires
+
+Le compteur affiche les téléchargements de fichiers enregistrés par GitHub et relayés par notre API. Il ne permet pas de compter les personnes ou les installations. Les clics GoatCounter et les téléchargements Uptodown sont exclus.
+
+Pour afficher les derniers avis, la page de téléchargement interroge GitHub sans envoyer de cookies. GitHub reçoit notamment ton adresse IP. Publier ou répondre nécessite un compte GitHub. Ton pseudonyme et ton avis sont publics sur GitHub et peuvent être repris sur cette page. Tu peux modifier ton avis sur GitHub ou demander son retrait du site à l’adresse ci-dessus.

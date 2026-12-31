@@ -102,3 +102,9 @@ Le composant Downloads utilise le catalogue Windows officiel et le catalogue Lin
 ## Architecture
 
 Ce dépôt public contient le site statique, les fonctions exécutées dans le navigateur et les outils de vérification du catalogue signé au moment de la compilation (`scripts/catalog`). Le serveur HTTP est maintenu dans un dépôt privé distinct. L’API publique reste accessible à l’adresse https://typeerror-api.vercel.app. Aucun accès à un dépôt privé ni secret n’est requis pour construire le site.
+
+## Compteur public et commentaires
+
+L’accueil et la page des téléchargements affichent les compteurs GitHub par format, anciennes éditions Windows à part. Le site conserve le relevé daté de `src/data/download-counts.json` en cas de panne de `/api/downloads`. Les clics GoatCounter et Uptodown restent séparés. Les compteurs ne déclenchent jamais la publication d’un fichier.
+
+Les cinq derniers tickets ouverts portant l’étiquette [avis](https://github.com/Djochrist/typeerror-docs/issues?q=is%3Aissue+label%3Aavis) apparaissent sur la page des téléchargements. Pour retirer un avis de cette page, ferme le ticket ou retire son étiquette. Il reste public sur GitHub. La lecture est libre, la publication et les réponses passent par GitHub.

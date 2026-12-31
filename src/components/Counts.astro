@@ -1,0 +1,42 @@
+---
+import snapshot from '../data/download-counts.json';
+const {en,api}=Astro.props;
+---
+<div data-stats data-api={api==='https://typeerror-api.vercel.app'?api:''} data-lang={en?'en':'fr'}>
+  <strong>{en?'GitHub downloads':'Téléchargements GitHub'} · <span data-total>{Object.values(snapshot.counts).reduce((a,b)=>a+b,0)}</span></strong>
+  <ul>
+    {['legacy','windows-x64-10','linux-amd64-deb','linux-x86_64-rpm','linux-x86_64-tar'].map((key,i)=>{
+      const count=(snapshot.counts as Record<string,number>)[key];
+      return <li data-format={key} hidden={count===undefined}>{[en?'Earlier Windows editions':'Anciennes éditions Windows','Windows EXE','Linux DEB','Linux RPM','Linux TAR.GZ'][i]} · <b>{count}</b></li>
+    })}
+  </ul>
+  <small>{en?'As of':'Relevé du'} <time datetime={snapshot.checkedAt}>{new Date(snapshot.checkedAt).toLocaleDateString(en?'en-GB':'fr-FR',{timeZone:'UTC'})}</time> · {en?'Includes repeat downloads. Excludes Uptodown.':'Téléchargements répétés inclus. Hors Uptodown.'}</small>
+</div>
+<script>
+  for(const box of document.querySelectorAll<HTMLElement>('[data-stats][data-api^="https"]')){
+    const rows=Array.from(box.querySelectorAll<HTMLElement>('[data-format]'));
+    const time=box.querySelector('time')!;
+    fetch(box.dataset.api+'/api/downloads',{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(5000)})
+      .then(r=>r.ok?r.json():null).then(data=>{
+        if(!data?.counts || !Number.isSafeInteger(data.counts.legacy) || !(Date.parse(data.checkedAt)>=Date.parse(time.dateTime)))return;
+        const values=rows.map(row=>data.counts[row.dataset.format!]);
+        if(values.some(n=>n!==undefined&&(!Number.isSafeInteger(n)||n<0)))return;
+        const total=values.reduce((sum,n)=>sum+(n??0),0);
+        if(!Number.isSafeInteger(total))return;
+        const locale=box.dataset.lang==='en'?'en-GB':'fr-FR';
+        box.querySelector('[data-total]')!.textContent=total.toLocaleString(locale);
+        rows.forEach((row,i)=>{
+          row.hidden=values[i]===undefined;
+          row.querySelector('b')!.textContent=values[i]?.toLocaleString(locale)??'';
+        });
+        time.dateTime=data.checkedAt;
+        time.textContent=new Date(data.checkedAt).toLocaleDateString(locale,{timeZone:'UTC'});
+      }).catch(()=>{/* Keep the dated static count. */});
+  }
+</script>
+<style>
+[data-stats]{border-block:1px solid var(--sl-color-gray-5);padding-block:.85rem;margin-block:1rem}
+[data-stats] ul{margin:.4rem 0;padding-left:1.3rem}
+[data-stats] small{display:block;font-size:var(--te-small);line-height:1.4}
+[data-stats] [hidden]{display:none}
+</style>

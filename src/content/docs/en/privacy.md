@@ -28,3 +28,9 @@ When you follow a link to another service, its own privacy policy applies.
 ## Support and privacy requests
 
 GitHub issues are public. Do not attach save files or personal information. For email support, we use your address and message to handle your request. To request access, correction or deletion of data we hold, use the contact above. We cannot erase a local profile remotely.
+
+## Public counts and comments
+
+The counter shows file downloads recorded by GitHub and relayed by our API. It does not count people or installations. GoatCounter clicks and Uptodown downloads are excluded.
+
+The downloads page requests recent comments from GitHub without sending cookies. GitHub receives technical information including your IP address. Posting and replying require a GitHub account. Your username and feedback are public on GitHub and may appear here. You can edit your post on GitHub or request removal from the site using the email address above.

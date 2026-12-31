@@ -1,0 +1,40 @@
+---
+const {en}=Astro.props;
+const issues='https://github.com/Djochrist/typeerror-docs/issues';
+---
+<section aria-labelledby="comments" data-feedback data-lang={en?'en':'fr'}>
+  <h2 id="comments">{en?'Player comments':'Commentaires des joueurs'}</h2>
+  <p>{en?'Anyone can read comments. Sign in to GitHub to post or reply. Your username and message will be public. Leave out personal details.':'Tout le monde peut lire les avis. Connecte-toi à GitHub pour écrire ou répondre. Ton pseudo et ton message seront publics. Évite les informations personnelles.'}</p>
+  <p><a href={issues+'/new?template=comment.md'}>{en?'Leave a comment':'Laisser un commentaire'}</a> · <a href={issues+'?q=is%3Aissue+label%3Aavis'}>{en?'Read all comments on GitHub':'Lire tous les avis sur GitHub'}</a></p>
+  <p role="status"></p>
+  <div data-messages></div>
+</section>
+<script>
+  for(const area of document.querySelectorAll<HTMLElement>('[data-feedback]')){
+    const en=area.dataset.lang==='en';
+    const status=area.querySelector('[role=status]')!;
+    const list=area.querySelector('[data-messages]')!;
+    fetch('https://api.github.com/repos/Djochrist/typeerror-docs/issues?labels=avis&state=open&per_page=5',{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(6000)})
+    .then(r=>{if(!r.ok)throw Error();return r.json()}).then(items=>{
+      for(const item of items){
+        if(item.pull_request||!Number.isSafeInteger(item.number)||!item.labels?.some((l:any)=>l.name==='avis'))continue;
+        const entry=document.createElement('article');
+        const title=document.createElement('strong');
+        title.textContent=item.user.login+' · '+item.title;
+        const body=document.createElement('p');
+        const message=(item.body||'').replace(/<!--[\s\S]*?-->/g,'').trim();
+        body.textContent=message.length>500?message.slice(0,500)+'…':message;
+        const link=document.createElement('a');
+        link.href='https://github.com/Djochrist/typeerror-docs/issues/'+item.number;
+        link.textContent=en?'Read and reply on GitHub':'Lire et répondre sur GitHub';
+        entry.append(title,body,link);
+        list.append(entry);
+      }
+      if(!list.childElementCount)status.textContent=en?'No open comments yet.':'Aucun avis ouvert pour le moment.';
+    }).catch(()=>{status.textContent=en?'Comments are available via the GitHub link above.':'Consulte les avis sur GitHub via le lien ci-dessus.'});
+  }
+</script>
+<style>
+[data-feedback]{scroll-margin-top:6rem;overflow-wrap:anywhere}
+[data-messages] :global(article){padding-block:1rem;border-top:1px solid var(--sl-color-gray-5)}
+</style>

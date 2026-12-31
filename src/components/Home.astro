@@ -4,10 +4,10 @@ import Downloads from './Downloads.astro';
 const {en=false}=Astro.props;
 const base='/typeerror-docs/'+(en?'en/':'');
 const links=en?[
- ['Download TypeError','downloads'],['Installation guide','installation'],['Typing rules','gameplay'],
+ ['View downloads','downloads'],['Installation guide','installation'],['Typing rules','gameplay'],
  ['Technical English','english'],['Levels and difficulty','levels'],['Help and answers','faq']
 ]:[
- ['Télécharger TypeError','downloads'],['Guide d’installation','installation'],['Règles du Dactylo','gameplay'],
+ ['Voir les téléchargements','downloads'],['Guide d’installation','installation'],['Règles du Dactylo','gameplay'],
  ['Anglais informatique','english'],['Niveaux et difficulté','levels'],['Aide et réponses','faq']
 ];
 const guides=en?[
@@ -28,7 +28,7 @@ const guides=en?[
       <p class="eyebrow">{en?'Free desktop game':'Jeu de bureau gratuit'}</p>
       <h1>{en?'Type faster. Learn technical English.':'Tape vite. Apprends l’anglais informatique.'}</h1>
       <p class="lead">{en?'Two independent learning paths. Improve your typing and build your computing vocabulary, at your own pace.':'Deux parcours indépendants pour améliorer ta maîtrise du clavier et développer ton vocabulaire informatique, à ton rythme.'}</p>
-      <div class="actions"><a class="primary" href={base+'downloads/'}>{en?'Download TypeError':'Télécharger TypeError'}</a><a class="secondary" href="#video">{en?'Watch the trailer':'Voir la bande-annonce'}</a></div>
+      <div class="actions"><a class="primary" href={base+'downloads/'}>{en?'View downloads':'Voir les téléchargements'}</a><a class="secondary" href="#video">{en?'Watch the trailer':'Voir la bande-annonce'}</a></div>
       <p class="meta">{en?'Desktop · Offline play':'Ordinateur · Jeu hors ligne'}</p>
     </div>
     <img class="hero-shot" src="/typeerror-docs/media/TypeError-banniere.png" width="1920" height="1080" alt={en?'Official TypeError game banner':'Bannière officielle du jeu TypeError'} fetchpriority="high"/>
@@ -42,7 +42,7 @@ const guides=en?[
       <h2>{en?'Explore TypeError':'Découvrir TypeError'}</h2>
       {guides.map(([title,desc,path])=><a class="guide" href={base+path+'/'}><span><strong>{title}</strong><span>{desc}</span></span><span class="chevron" aria-hidden="true"></span></a>)}
     </div>
-    <aside><h2>{en?'Current release':'Version actuelle'}</h2><Downloads en={en} compact={true}/><h3>{en?'Need help?':'Besoin d’aide ?'}</h3><p>{en?'Find answers or report an issue.':'Consulte les réponses ou signale un problème.'}</p><a href={base+'support/'}>{en?'Contact and support':'Contact et assistance'}</a></aside>
+    <aside><h2>{en?'Availability':'Disponibilité'}</h2><Downloads en={en}/><a href={base+'downloads/#comments'}>{en?'Read or leave a comment':'Lire ou laisser un commentaire'}</a><h3>{en?'Need help?':'Besoin d’aide ?'}</h3><p>{en?'Find answers or report an issue.':'Consulte les réponses ou signale un problème.'}</p><a href={base+'support/'}>{en?'Contact and support':'Contact et assistance'}</a></aside>
   </section>
   <section class="facts" aria-label={en?'Game in numbers':'Le jeu en chiffres'}>
     {[[5,en?'Typing levels':'Niveaux de dactylo'],[25,en?'Lessons':'Leçons'],[250,en?'Questions':'Questions'],[500,en?'Technical terms':'Termes techniques']].map(([num,label])=><div><strong>{num}</strong><span>{label}</span></div>)}

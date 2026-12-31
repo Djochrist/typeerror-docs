@@ -19,6 +19,10 @@ try{
     await page.goto(base+lang,{waitUntil:'domcontentloaded'});
     await page.evaluate(()=>document.fonts.ready);
     assert.equal(await page.locator('header nav a[aria-label]').count(),3);
+    const listing='https://typeerror.en.uptodown.com/windows';
+    assert.equal(await page.locator('header nav a').last().getAttribute('href'),listing);
+    assert.equal(await page.locator('[data-panel] details[open] [data-target]').count(),4);
+    assert.equal(await page.locator('[data-panel] .external a').getAttribute('href'),listing);
     const icons=await page.locator('link[rel~="icon"]').evaluateAll(els=>els.map(el=>el.href));
     assert(icons.length>0,'No favicon');
     for(const url of icons){
@@ -32,6 +36,21 @@ try{
     await checkSize(page,'.te-home h2','36px');
     await checkSize(page,'.te-home .te-hero .lead','24px');
     await checkSize(page,'.te-home .quick-grid a','19px');
+    assert.match(await page.locator('[data-total]').innerText(),/^[0-9]+$/);
+    await page.route('https://api.github.com/repos/Djochrist/typeerror-docs/issues?*',route=>route.fulfill({json:[{number:4,labels:[{name:'avis'}],user:{login:'test'},title:'Test',body:'<img src=x>'}]}));
+    await page.route('**/api/downloads',route=>route.fulfill({json:{counts:{legacy:11,'linux-amd64-deb':3},checkedAt:'2099-01-01T00:00:00Z'}}));
+    const exe='https://github.com/Djochrist/software-releases/releases/download/typeerror-uptodown-v1.0.0/typeerror-uptodown-v1.0.0-windows-x64-10.exe';
+    await page.route('**/api/releases',route=>route.fulfill({json:{releases:[{target:'windows-x64-10',version:'1.0.0',sha256:'a'.repeat(64),url:exe}]}}));
+    await page.goto(base+lang+'downloads/',{waitUntil:'networkidle'});
+    assert.equal(await page.locator('[data-messages] article p').innerText(),'<img src=x>');
+    assert.equal(await page.locator('[data-messages] img').count(),0);
+    if(await page.locator('[data-panel]').getAttribute('data-api')){
+      assert.equal(await page.locator('[data-total]').innerText(),'14');
+      assert.equal(await page.locator('a[data-download]').first().getAttribute('href'),exe);
+      assert.equal(await page.locator('.external a').getAttribute('href'),listing);
+    }
+    await page.unroute('**/api/downloads');
+    await page.unroute('**/api/releases');
     await page.goto(base+lang+'installation/',{waitUntil:'domcontentloaded'});
     await checkSize(page,'#_top','48px');
     await checkSize(page,'.sl-markdown-content h2','36px');

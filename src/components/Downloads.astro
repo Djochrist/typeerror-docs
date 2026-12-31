@@ -1,7 +1,8 @@
 ---
+import Counts from "./Counts.astro";
 import snapshot from '../data/release-status.json';
 import {formats,valid} from '../lib/targets.mjs';
-const {en=false,compact=false}=Astro.props;
+const {en=false}=Astro.props;
 const base='/typeerror-docs/'+(en?'en/':'');
 const api=import.meta.env.PUBLIC_TYPEERROR_API;
 const labels=['Windows 10 / 11 x64 · EXE','Ubuntu 22.04, 24.04, 26.04 / Debian 13 x64 · DEB','Fedora 44 x64 · RPM','Linux x64 · TAR.GZ'];
@@ -10,13 +11,15 @@ const files=('releases' in snapshot?snapshot.releases:[snapshot.release]) as any
 <section class="systems" data-panel data-en={String(en)} data-api={api==='https://typeerror-api.vercel.app'?api:''} aria-label={en?'Downloads':'Téléchargements'}>
   <p role="status" data-device>{en?'Select your system below.':'Choisis ton système ci-dessous.'}</p>
   <a href={base+'installation/'}>{en?'Identify your device and install TypeError':'Identifier ton ordinateur et installer TypeError'}</a>
-  <details open={!compact}>
-    <summary>{en?'All official downloads':'Tous les téléchargements officiels'}</summary>
+  <p data-empty hidden={files.some(valid)}>{en?'No direct downloads are available here yet. Links will appear once the release files are approved and listed in the signed catalog.':'Aucun téléchargement direct n’est encore disponible ici. Les liens apparaîtront une fois les fichiers approuvés et inscrits au catalogue signé.'}</p>
+  <details open>
+    <summary>{en?'File formats and availability':'Formats et disponibilité'}</summary>
     {formats.map((target,i)=>{
       const x=files.find(f=>valid(f)&&f.target===target);
       return <div data-target={target} data-v={x?.version||''}>
         <strong>{labels[i]}</strong>
-        <p data-wait hidden={!!x}>{en?'Not yet published':'Pas encore publié'}</p>
+        <p data-wait hidden={!!x}>{i===0 ? (en?'Direct installer pending approval':'Installateur direct en attente de validation') : (en?'Linux package pending release':'Paquet Linux en attente de publication')}</p>
+        {i===0 && <p class="external"><a href="https://typeerror.en.uptodown.com/windows">{en?'View TypeError on Uptodown (external site)':'Voir la fiche TypeError sur Uptodown (site externe)'}</a></p>}
         <div data-file hidden={!x}>
           <a href={x?.url} data-download>{x?.url.split('/').pop()}</a>
           <p>SHA-256 <code>{x?.sha256}</code></p>
@@ -26,6 +29,7 @@ const files=('releases' in snapshot?snapshot.releases:[snapshot.release]) as any
     <p>macOS · {en?'No official package available':'Aucun paquet officiel disponible'}</p>
   </details>
   <p>{en?'Desktop only. Android and iOS are not supported.':'Ordinateur uniquement. Android et iOS ne sont pas pris en charge.'}</p>
+  <Counts en={en} api={api}/>
 </section>
 <script>
   import {device} from '../lib/device.mjs';
@@ -69,9 +73,10 @@ const files=('releases' in snapshot?snapshot.releases:[snapshot.release]) as any
         if(!valid(file))continue;
         const row=rows.find(r=>r.dataset.target===file.target)!;
         if(row.dataset.v&&row.dataset.v.localeCompare(file.version,'en',{numeric:true})>=0)continue;
-        const a=row.querySelector('a')!;
+        const a=row.querySelector<HTMLAnchorElement>('a[data-download]')!;
         a.href=file.url;a.textContent=file.url.split('/').pop();
         row.querySelector('code')!.textContent=file.sha256;
+        panel.querySelector<HTMLElement>('[data-empty]')!.hidden=true;
         row.dataset.v=file.version;
         row.querySelector<HTMLElement>('[data-wait]')!.hidden=true;
         row.querySelector<HTMLElement>('[data-file]')!.hidden=false;
@@ -84,7 +89,7 @@ const files=('releases' in snapshot?snapshot.releases:[snapshot.release]) as any
 .systems{overflow-wrap:anywhere}
 .systems [data-target]{padding:.65rem 0;border-bottom:1px solid var(--sl-color-gray-5)}
 .systems [data-match]{border-inline-start:4px solid var(--sl-color-accent);padding-inline-start:.8rem}
-.systems [data-wait],.systems code{font-size:var(--te-small);margin:0}
+.systems [data-wait],.systems .external,.systems code{font-size:var(--te-small);margin:0}
 .systems summary{cursor:pointer;font-weight:700}
 .systems a{text-decoration:underline}
 .systems [hidden]{display:none!important}

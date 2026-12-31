@@ -24,7 +24,7 @@
     view();
     document.addEventListener('click', e => {
       const link = e.target.closest?.('a[href]');
-      if (link?.href === 'https://typeerror.en.uptodown.com/windows/download')
+      if (link?.href === 'https://typeerror.en.uptodown.com/windows')
         gc.count({ path: 'click-uptodown', event: true });
       if (link?.hostname === 'github.com' && /^\/Djochrist\/software-releases\/releases\/download\/typeerror-uptodown-v[0-9.]+\/typeerror-uptodown-v[0-9.]+-windows-x64-10\.exe$/.test(link.pathname))
         gc.count({ path: 'download-windows', event: true });
