@@ -17,8 +17,6 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci --no-audit --no-fund
-      - run: npm --prefix backend ci --no-audit --no-fund
-      - run: npm --prefix backend test
       - run: npm --prefix scripts/catalog ci --no-audit --no-fund
       - run: npm --prefix scripts/catalog test
       - run: npm --prefix scripts/catalog run snapshot

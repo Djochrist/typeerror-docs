@@ -98,3 +98,7 @@ Dans Settings → Secrets and variables → Actions → Variables, définir les 
 Le compteur ignore Do Not Track et Global Privacy Control. Le navigateur contacte GoatCounter sans cookie créé par le script, sans paramètres de recherche ni URL de provenance. Le service reçoit les données techniques de la requête, dont l’adresse IP. Voir la politique de confidentialité sur la page privacy.
 
 Le composant Downloads utilise le catalogue Windows officiel et le catalogue Linux signé séparément. Voir LINUX.md dans Djochrist/software-releases. Aucun lien n’est construit avec une URL libre. Le navigateur utilise ses propres indications de plateforme pour ordonner les formats. Les versions historiques restent exclues. Les clics GoatCounter download-linux et download-windows sont distincts des téléchargements GitHub Releases. Le snapshot est renouvelé à la construction du site. Relancer le workflow Documentation après une livraison signée pour actualiser les pages sans JavaScript.
+
+## Architecture
+
+Ce dépôt public contient le site statique, les fonctions exécutées dans le navigateur et les outils de vérification du catalogue signé au moment de la compilation (`scripts/catalog`). Le serveur HTTP est maintenu dans un dépôt privé distinct. L’API publique reste accessible à l’adresse https://typeerror-api.vercel.app. Aucun accès à un dépôt privé ni secret n’est requis pour construire le site.
