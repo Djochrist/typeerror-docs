@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {device} from '../lib/device.mjs';
+import {readFile} from 'node:fs/promises';
 import {linux,valid} from '../lib/targets.mjs';
 import {signedJSON} from '../lib/releases.mjs';
 import {generateKey,createMessage,sign} from 'openpgp';
@@ -36,4 +37,10 @@ test('real detached signatures, changed bytes and wrong key',async()=>{
     await assert.rejects(signedJSON(Buffer.from('{}'),sig,publicKey));
     await assert.rejects(signedJSON(data,sig,(await key()).publicKey));
   }
+});
+ 
+// Keep the portable public browser helpers aligned during the backend repository migration.
+for(const file of ['device.mjs','targets.mjs'])test('frontend/backend shared contract '+file,async()=>{
+  const [server,client]=await Promise.all([readFile(new URL('../lib/'+file,import.meta.url),'utf8'),readFile(new URL('../../src/lib/'+file,import.meta.url),'utf8')]);
+  assert.equal(client,server);
 });

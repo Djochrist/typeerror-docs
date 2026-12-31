@@ -1,6 +1,6 @@
 ---
 import snapshot from '../data/release-status.json';
-import {formats,valid} from '../../backend/lib/targets.mjs';
+import {formats,valid} from '../lib/targets.mjs';
 const {en=false}=Astro.props;
 const base='/typeerror-docs/'+(en?'en/':'');
 const api=import.meta.env.PUBLIC_TYPEERROR_API;
@@ -28,8 +28,8 @@ const files=('releases' in snapshot?snapshot.releases:[snapshot.release]) as any
   <p>{en?'Desktop only. Android and iOS are not supported.':'Ordinateur uniquement. Android et iOS ne sont pas pris en charge.'}</p>
 </section>
 <script>
-  import {device} from '../../backend/lib/device.mjs';
-  import {valid} from '../../backend/lib/targets.mjs';
+  import {device} from '../lib/device.mjs';
+  import {valid} from '../lib/targets.mjs';
   for(const panel of document.querySelectorAll<HTMLElement>('[data-panel]')){
     const en=panel.dataset.en==='true';
     const rows=Array.from(panel.querySelectorAll<HTMLElement>('[data-target]'));
