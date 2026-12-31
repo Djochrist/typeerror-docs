@@ -15,3 +15,9 @@ Usual locations: Windows: `%APPDATA%/TypeError/`; Linux: `~/.local/share/TypeErr
 ## Delete progress
 
 In Settings, select Effacer ma progression (Delete progress), then type EFFACER. The game removes the old backup files and replaces the profile with an empty one, retaining basic settings. It then asks for a new nickname. This action cannot be undone in the game; it does not erase any separate copies you made yourself. A warning appears if the operation fails. Uninstalling the application alone retains the profile on the device.
+
+## Track both paths
+
+Typing tracks completed waves, best wave per level, typing speed, accuracy, XP and history. The English path tracks lesson, advanced and vocabulary scores separately, with scheduled reviews. Changing the typing difficulty resets saved resume positions without deleting records. These data are not a formal language certification.
+
+[Typing rules](../gameplay/) · [English course](../english/) · [Settings](../settings/)

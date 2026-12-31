@@ -33,3 +33,11 @@ TypeError can run without an available audio device. Check the volume and mute s
 ## A save failed
 
 Check that the user data folder is accessible and has free space. The game shows a warning when saving fails and can retry. See [Progress and profile](../progress/) for details about stored files.
+
+## Are typing and English the same mode?
+
+No. Typing is an arcade game with falling words and a 90% wave goal. English is a separate, untimed learning path. See [Typing](../gameplay/) and [Technical English](../english/).
+
+## Can I choose OVERDRIVE immediately?
+
+Yes. All five levels are directly accessible. See [Levels and difficulty](../levels/).

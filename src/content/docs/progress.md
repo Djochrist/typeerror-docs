@@ -15,3 +15,9 @@ Emplacements habituels : Windows : `%APPDATA%/TypeError/` ; Linux : `~/.local/sh
 ## Effacer ma progression
 
 Dans Réglages, choisis Effacer ma progression puis saisis EFFACER. Le jeu supprime les anciens fichiers de secours et remplace le profil par un profil vide, en conservant les réglages de base. Il demande ensuite un nouveau pseudonyme. L’action est irréversible dans le jeu ; elle n’efface pas d’éventuelles copies que tu aurais créées toi-même. Si l’opération échoue, un avertissement s’affiche. La désinstallation seule conserve le profil sur l’appareil.
+
+## Suivre les deux parcours
+
+Dactylo conserve les vagues réussies, les records par niveau, la vitesse de frappe, la précision, les XP et l’historique. Le parcours d’anglais conserve séparément les scores de leçons, de défis avancés et de vocabulaire, ainsi que les échéances de révision. Modifier la difficulté Dactylo réinitialise les reprises sans effacer les records. Ces données ne constituent pas une certification linguistique officielle.
+
+[Règles Dactylo](../gameplay/) · [Cours d’anglais](../english/) · [Réglages](../settings/)

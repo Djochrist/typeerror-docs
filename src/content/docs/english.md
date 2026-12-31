@@ -42,3 +42,9 @@ Le système de révision espacée propose de revoir les notions à 1, 3, 7, 14 p
 Le parcours d'anglais dispose d'une musique distincte de celle de la dactylographie. Tu peux ajuster ou couper le son dans les réglages. L'objectif est de comprendre, pas de répondre le plus vite possible.
 
 [Progression et profil](../progress/)
+
+## Évaluation et objectifs
+
+Vise 80 % de maîtrise dans le parcours d’anglais. Le bilan général comporte 25 questions (une par leçon) ; les huit lectures totalisent 16 questions de compréhension. Les questions de rappel ne comptent pas dans le score de la leçon actuelle. En Dactylo, l’objectif est différent : 90 % des cibles de chaque vague. Les deux résultats mesurent des compétences différentes.
+
+[Découvrir Dactylo](../gameplay/) · [Réglages](../settings/)

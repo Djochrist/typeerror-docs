@@ -33,3 +33,11 @@ TypeError peut fonctionner sans périphérique audio disponible. Vérifie les vo
 ## Une sauvegarde a échoué
 
 Vérifie que le dossier utilisateur est accessible et dispose d’espace libre. Le jeu affiche un avertissement en cas d’échec ; la sauvegarde peut être retentée. Consulte [Progression et profil](../progress/) pour connaître les fichiers conservés.
+
+## Dactylo et anglais sont-ils le même mode ?
+
+Non. Dactylo est un jeu arcade à mots descendants, avec un objectif de 90 % par vague. L’anglais est un parcours indépendant et sans chronomètre. Consulte [Dactylo](../gameplay/) et [Anglais informatique](../english/).
+
+## Puis-je choisir OVERDRIVE directement ?
+
+Oui. Les cinq niveaux sont accessibles directement. Consulte [Niveaux et difficulté](../levels/).

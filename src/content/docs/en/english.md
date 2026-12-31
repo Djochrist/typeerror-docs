@@ -42,3 +42,9 @@ Spaced reviews are offered after 1, 3, 7, 14 and 30 days of successful practice.
 English learning uses a soundtrack distinct from the typing theme. Adjust or mute audio in settings. Focus on understanding rather than answering quickly.
 
 [Progress and profile](../progress/)
+
+## Assessment and goals
+
+Aim for 80% mastery in the English path. The final review includes 25 questions (one per lesson); eight technical readings include 16 comprehension questions. Earlier-topic reinforcement questions do not count toward the current lesson score. The typing path instead requires 90% of each wave. The two sets of results measure different skills.
+
+[Explore arcade typing](../gameplay/) · [Settings](../settings/)

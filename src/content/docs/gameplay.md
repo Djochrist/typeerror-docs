@@ -1,52 +1,51 @@
 ---
-title: "Dactylographie"
+title: "Dactylographie — règles du jeu"
+description: "Apprends à jouer, sélectionner les cibles, réparer le système et comprendre tes résultats."
 ---
 
-TypeError transforme la pratique du clavier en jeu arcade. Les mots anglais descendent à l'écran ; ton objectif est de les saisir correctement avant qu'ils n'atteignent la ligne inférieure. Chaque réussite t'aide à apprendre le vocabulaire et à développer tes réflexes.
+Dactylo est un parcours arcade indépendant. Des mots anglais descendent vers une ligne limite. Saisis-les avant qu’ils ne l’atteignent : leur traduction apparaît après validation.
 
-## Commencer une partie
+## Ta première partie
 
-1. Depuis le menu principal, choisis **Dactylo**.
-2. Sélectionne un niveau, puis **Jouer**. Les niveaux sont accessibles directement.
-3. Après le compte à rebours, commence à saisir les mots affichés. Privilégie les mots les plus proches de la ligne inférieure.
-4. Une cible correctement saisie disparaît, sa traduction apparaît et la partie continue.
-5. À la fin de chaque vague, consulte tes résultats. Les vagues réussies s'enchaînent automatiquement.
+1. Choisis **Dactylo** dans le menu principal.
+2. Sélectionne l’un des cinq niveaux, puis **Jouer** ou **Reprendre**.
+3. Après le compte à rebours, tape les cibles affichées. La validation du mot est automatique, sans Entrée.
+4. La première lettre sélectionne le mot correspondant le plus bas. Termine cette cible active avant de passer à une autre.
+5. Réussis au moins 90 % des mots de la vague pour avancer automatiquement.
+
+Par exemple, une vague de 18 mots exige 17 réussites. Une faute coûte du temps : privilégie la précision.
 
 ## Les cinq niveaux
 
 | Niveau | Fonctionnement |
 | --- | --- |
-| INIT MODE | Dix vagues. Des mots courts alternent avec des mots techniques plus longs. La densité augmente progressivement. |
-| BOOT | Dix vagues de mots variés à une cadence soutenue. |
-| KERNEL | Dix vagues de mots longs et de formations plus denses. |
-| ROOT ACCESS | Dix vagues d'expressions et de frappes plus complexes. |
-| OVERDRIVE | Mode survie sans nombre fixe de vagues. Essaie de dépasser ton record. |
+| INIT MODE | 10 vagues progressives, de 18 à 36 mots. |
+| BOOT | 10 vagues, mots variés et cadence soutenue. |
+| KERNEL | 10 vagues, mots longs et formations denses. |
+| ROOT ACCESS | 10 vagues, expressions et frappes complexes. |
+| OVERDRIVE | Survie illimitée : dépasse ton record de vagues. |
 
-## Une vague, un objectif
-
-INIT MODE commence avec 18 mots, puis ajoute deux mots à chaque vague jusqu'à 36. Deux ou trois termes techniques longs, écrits sans espace, sont intégrés aux vagues. Les autres niveaux ordinaires passent de 10 à 28 mots. En survie, une vague peut atteindre 40 mots.
-
-Pour réussir une vague, il faut saisir correctement au moins 90 % des mots. Par exemple, avec 18 mots, 17 réussites sont nécessaires. La vitesse, l'espacement des arrivées et les formations évoluent au fil du niveau ; la difficulté s'adapte également à ta progression.
+[Découvre les niveaux et la difficulté](../levels/).
 
 ## Instabilité et réparation
 
-Lorsqu'un mot atteint la limite sans avoir été saisi, le système peut devenir instable. Une bordure rouge et un avertissement persistent à l'écran. Suis immédiatement l'instruction de réparation affichée. Si tu ne parviens pas à restaurer le système dans le délai accordé, la partie peut se terminer.
+Un mot manqué peut rendre le système instable. Une bordure rouge et un avertissement persistent à l’écran. Saisis la cible lumineuse de réparation ou enchaîne trois réussites. Si le délai de réparation expire, la partie peut se terminer.
 
-## Échec et nouvelle tentative
+## Résultats et reprises
 
-L'écran de résultat indique les mots réussis, la vitesse et la précision. La musique de dactylographie s'arrête après un échec et redémarre lorsque tu relances une partie. En mode normal, tu peux reprendre la vague ; en mode difficile ou en survie, la reprise repart du début du niveau.
+Le bilan indique les mots réussis, la vitesse, la précision, les XP gagnés et la dernière traduction. Cinq caractères corrects comptent pour un mot dans le calcul de la vitesse. La précision mesure la proportion de frappes correctes comptabilisées. Les vagues réussies actualisent les records et s’enchaînent automatiquement. En difficulté Standard, tu peux retenter la vague ; en Difficile ou en survie, un échec fait repartir du début du niveau. Changer la difficulté réinitialise les reprises, pas les records.
 
-## Comprendre ses résultats
+## Commandes
 
-- **Mots réussis** : nombre de cibles validées.
-- **Mots par minute (MPM)** : estimation de la vitesse de frappe.
-- **Précision** : proportion de frappes correctes parmi les frappes comptabilisées.
-- **XP et records** : repères de progression conservés sur ton appareil.
+| Touche | Action |
+| --- | --- |
+| Lettres et espaces | Saisir la cible active. |
+| Entrée | Valider un menu ou réessayer après un échec. |
+| Échap | Mettre en pause en jeu ou revenir au menu précédent. |
+| Flèches | Naviguer dans les menus. |
+| Tab | Déplacer le focus entre les boutons. |
+| F11 | Basculer le plein écran. |
 
-## Commandes et conseils
+La musique s’arrête après un échec et reprend au redémarrage du jeu. Ajuste la musique, les effets, le contraste ou les animations réduites dans les [réglages](../settings/).
 
-Utilise le clavier pour saisir les mots, les flèches pour parcourir les menus et Entrée pour valider. Échap permet de revenir ou de mettre la partie en pause selon l'écran. Commence à ton rythme, regarde la cible plutôt que le clavier et privilégie la précision avant la vitesse. Tu peux ajuster le son dans les paramètres.
-
-[Comprendre ta progression](../progress/) · [Apprendre l'anglais informatique](../english/)
-
-En OVERDRIVE, des termes issus du lexique technique diversifient les vagues. Changer la difficulté dans Réglages réinitialise les positions de reprise Dactylo sans effacer tes records.
+[Progression et profil](../progress/) · [Anglais informatique](../english/)

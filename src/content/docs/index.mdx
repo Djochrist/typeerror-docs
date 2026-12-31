@@ -1,23 +1,40 @@
 ---
-title: "Tape vite. Apprends l’anglais informatique."
+title: "TypeError — Tape vite. Apprends l’anglais informatique."
 template: splash
 hero:
-  tagline: "Un jeu de dactylographie et d’apprentissage conçu pour progresser à ton rythme."
+  tagline: "Deux expériences indépendantes dans un jeu de bureau gratuit : la dactylographie arcade et un parcours complet d’anglais informatique. Joue hors ligne et progresse à ton rythme."
   actions:
-    - text: "Disponibilité"
-      link: /typeerror-docs/downloads/
-      icon: right-arrow
-    - text: "Découvrir le jeu"
+    - text: "Découvrir Dactylo"
       link: /typeerror-docs/gameplay/
+      icon: right-arrow
+    - text: "Découvrir l’anglais"
+      link: /typeerror-docs/english/
       variant: secondary
 ---
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-## Deux parcours, une progression
+## Choisis ton parcours
 
-- **Dactylo** : cinq niveaux arcade, des vagues progressives et un mode survie.
-- **Anglais informatique** : 25 leçons, 500 termes et des corrections expliquées.
-- **Sans abonnement** : utilisation gratuite, progression sauvegardée localement.
+<CardGrid>
+  <LinkCard title="01 · Dactylographie arcade" description="Quatre niveaux de dix vagues et OVERDRIVE en survie illimitée. Travaille ta vitesse, ta précision et ton vocabulaire." href="/typeerror-docs/gameplay/" />
+  <LinkCard title="02 · Anglais informatique" description="Cinq chapitres, 25 leçons, 250 questions, huit lectures et 500 termes de vocabulaire. Sans chronomètre." href="/typeerror-docs/english/" />
+</CardGrid>
 
-## Commencer
+## Le jeu en un coup d’œil
 
-Découvre les deux parcours et prépare-toi à jouer. Les liens de téléchargement seront annoncés sur ce site lorsqu’ils seront disponibles.
+- **5 niveaux de dactylographie :** INIT MODE, BOOT, KERNEL, ROOT ACCESS et OVERDRIVE.
+- **40 vagues classiques :** et une survie illimitée enrichie de vocabulaire technique.
+- **25 leçons :** grammaire, lecture et lexique, avec corrections expliquées et révisions espacées.
+- **Progression locale :** records, statistiques, historique et réglages conservés sur ton appareil.
+- **Gratuit et hors ligne :** ni abonnement ni compte en ligne requis pour jouer.
+
+## Tout pour bien commencer
+
+<CardGrid>
+  <LinkCard title="Téléchargements et disponibilité" href="/typeerror-docs/downloads/" />
+  <LinkCard title="Niveaux et difficulté" href="/typeerror-docs/levels/" />
+  <LinkCard title="Réglages et accessibilité" href="/typeerror-docs/settings/" />
+  <LinkCard title="Assistance et contributions" href="/typeerror-docs/support/" />
+</CardGrid>
+
+TypeError 1.0.0 est en préparation pour sa première édition officielle Uptodown. Consulte la page de disponibilité pour les informations de distribution confirmées.

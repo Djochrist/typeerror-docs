@@ -1,52 +1,51 @@
 ---
-title: "Typing"
+title: "Dactylography / Typing"
+description: "Learn how to play, select targets, repair the system and understand your results."
 ---
 
-TypeError turns keyboard practice into an arcade game. English words fall across the screen; type them correctly before they reach the bottom line. Each successful word helps you learn vocabulary and improve your reflexes.
+Typing is a standalone arcade path. English words fall toward a limit line. Type them correctly before they reach it; the translation appears when you succeed.
 
-## Start a game
+## Your first game
 
-1. Select **Typing** in the main menu.
-2. Choose a level and select Play. All five levels are directly accessible.
-3. After the countdown, type the displayed words. Prioritize targets nearest the bottom line.
-4. A correctly typed target disappears, its translation appears and the game continues.
-5. Review your results at the end of a wave. Successful waves advance automatically.
+1. Select **Dactylo (Typing)** from the main menu.
+2. Choose any of the five levels. Select **Jouer** (Play) or **Reprendre** (Resume).
+3. Wait for the countdown, then type the displayed targets. No Enter key is needed to validate a completed word.
+4. The first letter selects the lowest matching word; finish that active target before moving on.
+5. Complete at least 90% of a wave to advance automatically.
+
+For example, in a wave of 18 words, you need 17 successes. A typo costs time, so prioritize accuracy.
 
 ## Five levels
 
-| Level | How it works |
+| Level | Description |
 | --- | --- |
-| INIT MODE | Ten waves. Short words alternate with longer technical terms; density increases. |
-| BOOT | Ten waves of varied words at a sustained pace. |
-| KERNEL | Ten waves with longer words and denser formations. |
-| ROOT ACCESS | Ten waves with phrases and complex typing patterns. |
-| OVERDRIVE | Endless survival: try to beat your record. |
+| INIT MODE | 10 progressive waves; 18–36 words per wave. |
+| BOOT | 10 waves, varied words and a sustained pace. |
+| KERNEL | 10 waves, longer words and denser formations. |
+| ROOT ACCESS | 10 waves, phrases and complex typing patterns. |
+| OVERDRIVE | Endless survival; beat your wave record. |
 
-## Wave goals
+[Explore the levels and difficulty](../levels/).
 
-INIT MODE begins with 18 words, increasing by two each wave up to 36. Two or three long technical words without spaces are included. Other regular levels range from 10 to 28 words. Survival waves can reach 40 words.
+## System instability
 
-Complete at least 90% of the words to pass. For example, a wave of 18 words requires 17 successes. Speed, arrival intervals and formations change across the level, with adaptive difficulty.
+Missing a word may trigger a persistent warning and red border. Type the highlighted repair target or complete three successful targets in succession. If the repair window expires, the round can end.
 
-## Instability and recovery
+## Results and retries
 
-Missing a word can destabilize the system. A persistent red border and warning appear. Follow the repair instructions on screen. Failing to restore the system in time can end the round.
+The summary shows completed words, typing speed, accuracy, XP when earned and the last translation. Five correct characters count as one word in the speed calculation. Accuracy measures correct counted keystrokes. Successful waves update local records and advance automatically. Standard mode allows retrying a wave; hard mode and survival restart the level on failure. Changing difficulty resets resume positions, not records.
 
-## Failure and retry
+## Controls
 
-The result screen shows completed words, typing speed and accuracy. Typing music stops on failure and restarts when you retry. In normal mode, resume the wave; in hard mode or survival, restart the level.
+| Key | Action |
+| --- | --- |
+| Letters and spaces | Type the active target. |
+| Enter | Confirm menus or retry after a failure. |
+| Escape | Pause during play or go back from a menu. |
+| Arrow keys | Navigate menus. |
+| Tab | Move focus between buttons. |
+| F11 | Toggle fullscreen. |
 
-## Understand your results
+The music stops on failure and restarts when play resumes. Adjust music, effects, contrast or reduced animations in [Settings](../settings/).
 
-- **Completed words**: validated targets.
-- **Words per minute (WPM)**: estimated typing speed.
-- **Accuracy**: proportion of correct counted keystrokes.
-- **XP and records**: local progress indicators.
-
-## Controls and tips
-
-Type with your keyboard, use arrows to browse menus and Enter to confirm. Escape goes back or pauses according to the current screen. Prioritize accuracy before speed and adjust audio in settings.
-
-[Understand progress](../progress/) · [Learn technical English](../english/)
-
-OVERDRIVE also draws from the technical glossary to vary its waves. Changing difficulty in Settings resets typing resume positions without deleting records.
+[Progress and profile](../progress/) · [Technical English](../english/)
