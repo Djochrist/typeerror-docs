@@ -19,7 +19,7 @@ For example, in a wave of 18 words, you need 17 successes. A typo costs time, so
 
 | Level | Description |
 | --- | --- |
-| INIT MODE | 10 progressive waves; 18–36 words per wave. |
+| INIT MODE | 10 progressive waves; 18 to 36 words per wave. |
 | BOOT | 10 waves, varied words and a sustained pace. |
 | KERNEL | 10 waves, longer words and denser formations. |
 | ROOT ACCESS | 10 waves, phrases and complex typing patterns. |

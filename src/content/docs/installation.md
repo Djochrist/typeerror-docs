@@ -3,7 +3,7 @@ title: "Installation"
 description: "Installer, démarrer et désinstaller TypeError en toute sécurité."
 ---
 
-## Windows x64 — première édition officielle
+## Windows x64 : première édition officielle
 
 La nouvelle édition TypeError 1.0.0 destinée à Uptodown est en préparation. Lors de son annonce, récupère l’installateur exclusivement depuis un lien confirmé sur la [page de téléchargement](../downloads/). Vérifie que le fichier et la version correspondent à l’annonce.
 

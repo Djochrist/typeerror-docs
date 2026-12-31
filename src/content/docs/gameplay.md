@@ -1,5 +1,5 @@
 ---
-title: "Dactylographie — règles du jeu"
+title: "Dactylographie : règles du jeu"
 description: "Apprends à jouer, sélectionner les cibles, réparer le système et comprendre tes résultats."
 ---
 

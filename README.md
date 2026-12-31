@@ -1,14 +1,14 @@
-[![TypeError — Tape vite. Apprends l’anglais informatique.](public/media/TypeError-banniere.png)](https://djochrist.github.io/typeerror-docs/#video)
+[![TypeError : Tape vite. Apprends l’anglais informatique.](public/media/TypeError-banniere.png)](https://djochrist.github.io/typeerror-docs/#video)
 
 <div align="center">
 
-**[▶ Voir la bande-annonce · 42 s](https://djochrist.github.io/typeerror-docs/#video)**　·　[Vidéo MP4](https://djochrist.github.io/typeerror-docs/media/typeerror.mp4)　·　[Téléchargements](https://djochrist.github.io/typeerror-docs/downloads/)　·　[English guide](https://djochrist.github.io/typeerror-docs/en/)
+**[Voir la bande-annonce · 42 s](https://djochrist.github.io/typeerror-docs/#video)**　·　[Vidéo MP4](https://djochrist.github.io/typeerror-docs/media/typeerror.mp4)　·　[Téléchargements](https://djochrist.github.io/typeerror-docs/downloads/)　·　[English guide](https://djochrist.github.io/typeerror-docs/en/)
 
 </div>
 
 <img src="public/media/icon.png" width="64" align="left" alt="" />
 
-# TypeError — Documentation officielle / Official documentation
+# TypeError : Documentation officielle / Official documentation
 
 **Tape vite. Apprends l’anglais informatique. / Type faster. Learn technical English.**
 
@@ -49,7 +49,7 @@ Clique sur une capture pour l’ouvrir en Full HD. La bande-annonce utilise des 
 
 ## Licence / License
 
-**TypeError — édition officielle 1.0.0 : logiciel gratuit sous licence propriétaire.** Copyright © 2026 Djochristk. Tous droits réservés sur les éléments originaux. Le code source de cette édition reste privé. / **TypeError official edition 1.0.0: free-to-use proprietary software.** All rights reserved on original elements; source code remains private.
+**TypeError : édition officielle 1.0.0 : logiciel gratuit sous licence propriétaire.** Copyright © 2026 Djochristk. Tous droits réservés sur les éléments originaux. Le code source de cette édition reste privé. / **TypeError official edition 1.0.0: free-to-use proprietary software.** All rights reserved on original elements; source code remains private.
 
 [Licence française](https://djochrist.github.io/typeerror-docs/license/) · [English license](https://djochrist.github.io/typeerror-docs/en/license/). Historical rights and third-party licenses remain intact.
 
