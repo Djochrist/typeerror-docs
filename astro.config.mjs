@@ -18,7 +18,7 @@ export default defineConfig({
     routeMiddleware: './src/favicon.ts',
     sidebar: [
       { label: 'Démarrage', translations: { en: 'Getting started' }, items: ['downloads', 'installation'] },
-      { label: 'Dactylographie', translations: { en: 'Typing' }, items: ['gameplay', 'levels'] },
+      { label: 'Dactylo', translations: { en: 'Dactylo' }, items: ['gameplay', 'levels'] },
       { label: 'Anglais informatique', translations: { en: 'Technical English' }, items: ['english'] },
       { label: 'Ton expérience', translations: { en: 'Your experience' }, items: ['progress', 'settings'] },
       { label: 'Informations', translations: { en: 'Information' }, items: ['faq', 'license', 'privacy', 'support'] },

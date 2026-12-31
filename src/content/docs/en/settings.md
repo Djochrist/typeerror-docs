@@ -14,6 +14,6 @@ Open **Réglages (Settings)** from the main menu. Changes are saved on your devi
 
 Use up/down arrows to select a setting, left/right to change it, Tab to focus buttons and Escape to return. The typing theme and English soundtrack are distinct. If audio is unavailable the game can still start. If fullscreen fails, the previous display mode is retained.
 
-Reduced animations removes screen shaking. Larger text and high contrast can make targets easier to read. Changing difficulty resets typing resume positions but preserves records. Deleting progress is irreversible within the game; read [Progress and profile](../progress/) first.
+Turn on **Animations réduites** (Reduced animations) to stop screen shake. Larger text and high contrast can make targets easier to read. Changing difficulty resets typing resume positions but preserves records. Deleting progress is irreversible within the game; read [Progress and profile](../progress/) first.
 
-[Help and troubleshooting](../faq/)
+[Frequently asked questions](../faq/)

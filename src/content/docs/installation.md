@@ -3,7 +3,7 @@ title: Installer TypeError
 description: Choisir le bon fichier, installer le jeu sous Windows ou Linux et garder sa progression.
 ---
 
-[Voir les fichiers disponibles](../downloads/). Si ton format porte la mention « Pas encore publié », attends sa publication. Les noms ci-dessous correspondent aux fichiers prévus pour l’édition 1.0.0. Le jeu est en français. Tu peux jouer hors ligne sans compte.
+Consulte les [téléchargements](../downloads/). Si tu vois « Téléchargement direct en attente », attends que le lien du fichier apparaisse avant de suivre ce guide. Les noms ci-dessous correspondent aux fichiers prévus pour l’édition 1.0.0. Le jeu est en français. Tu peux jouer hors ligne sans compte.
 
 ## 1. Identifier ton ordinateur
 
@@ -29,7 +29,7 @@ uname -m
 
 ## 2. Télécharger et contrôler un seul fichier
 
-Sur la [page des téléchargements](../downloads/), ouvre la liste complète et choisis le fichier correspondant. Si le navigateur te propose de l’ouvrir ou de l’enregistrer, choisis Enregistrer. Appuie sur Ctrl + J dans ton navigateur, puis sur l’icône de dossier à côté du fichier pour le retrouver, généralement dans Téléchargements.
+Sur la [page des téléchargements](../downloads/), repère ton système dans **Formats et disponibilité** et choisis le fichier correspondant. Si le navigateur te propose de l’ouvrir ou de l’enregistrer, choisis Enregistrer. Appuie sur Ctrl + J dans ton navigateur, puis sur l’icône de dossier à côté du fichier pour le retrouver, généralement dans Téléchargements.
 
 | Système | Nom prévu |
 | --- | --- |

@@ -1,10 +1,18 @@
 ---
-title: "FAQ"
+title: "Frequently asked questions"
 ---
 
 ## Is TypeError free?
 
 Yes. No payment or donation is required.
+
+## Why is there a download count but no file link?
+
+[Downloads](../downloads/) shows GitHub totals by format. Earlier Windows editions are listed separately. A file link appears only after verification and inclusion in the signed catalog. The count excludes Uptodown and includes repeat downloads.
+
+## Do I need an account?
+
+You can play offline and read [player comments](../downloads/#comments) without an account. Posting or replying requires a GitHub account. The game is in French. This guide is available in French and English.
 
 ## The leaderboard is unavailable
 

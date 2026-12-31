@@ -4,8 +4,8 @@ const issues='https://github.com/Djochrist/typeerror-docs/issues';
 ---
 <section aria-labelledby="comments" data-feedback data-lang={en?'en':'fr'}>
   <h2 id="comments">{en?'Player comments':'Commentaires des joueurs'}</h2>
-  <p>{en?'Anyone can read comments. Sign in to GitHub to post or reply. Your username and message will be public. Leave out personal details.':'Tout le monde peut lire les avis. Connecte-toi à GitHub pour écrire ou répondre. Ton pseudo et ton message seront publics. Évite les informations personnelles.'}</p>
-  <p><a href={issues+'/new?template=comment.md'}>{en?'Leave a comment':'Laisser un commentaire'}</a> · <a href={issues+'?q=is%3Aissue+label%3Aavis'}>{en?'Read all comments on GitHub':'Lire tous les avis sur GitHub'}</a></p>
+  <p>{en?'Anyone can read the five most recent comments posted as open GitHub issues. Sign in to GitHub to post or reply. Your username and message will be public. Leave out personal details.':'Tu peux lire ici les cinq derniers commentaires publiés sous forme de tickets GitHub encore ouverts. Connecte-toi à GitHub pour écrire ou répondre. Ton pseudonyme et ton message seront publics. Évite les informations personnelles.'}</p>
+  <p><a href={issues+'/new?template=comment.md'}>{en?'Leave a comment':'Laisser un commentaire'}</a> · <a href={issues+'?q=is%3Aissue+label%3Aavis'}>{en?'Read all comments on GitHub':'Lire tous les commentaires sur GitHub'}</a></p>
   <p role="status"></p>
   <div data-messages></div>
 </section>
@@ -30,8 +30,8 @@ const issues='https://github.com/Djochrist/typeerror-docs/issues';
         entry.append(title,body,link);
         list.append(entry);
       }
-      if(!list.childElementCount)status.textContent=en?'No open comments yet.':'Aucun avis ouvert pour le moment.';
-    }).catch(()=>{status.textContent=en?'Comments are available via the GitHub link above.':'Consulte les avis sur GitHub via le lien ci-dessus.'});
+      if(!list.childElementCount)status.textContent=en?'No comments to display yet.':'Aucun commentaire à afficher pour le moment.';
+    }).catch(()=>{status.textContent=en?'Comments are available via the GitHub link above.':'Consulte les commentaires sur GitHub via le lien ci-dessus.'});
   }
 </script>
 <style>

@@ -1,9 +1,9 @@
 ---
-title: "Dactylography / Typing"
+title: "Dactylo rules"
 description: "Learn how to play, select targets, repair the system and understand your results."
 ---
 
-Typing is a standalone arcade path. English words fall toward a limit line. Type them correctly before they reach it; the translation appears when you succeed.
+Dactylo is the typing mode in TypeError. English words fall toward a limit line. Type them correctly before they reach it. The French translation appears when you succeed.
 
 ## Your first game
 

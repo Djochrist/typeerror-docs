@@ -21,7 +21,7 @@ Le site consulte également une API de disponibilité hébergée sur Vercel. Cet
 
 Nous utilisons [GoatCounter](https://www.goatcounter.com/help/privacy) sur le site pour mesurer les pages consultées et les clics sur les téléchargements officiels et le lien Uptodown. Un clic ne prouve pas qu’un téléchargement a abouti. La mesure fonctionne sans cookies et reste distincte du jeu. Le service reçoit notamment le chemin et le titre de la page, des informations sur le navigateur, la largeur de l’écran et l’adresse IP lors de la connexion. Le compteur exclut les paramètres de l’URL et la page d’origine de ses statistiques.
 
-Pour désactiver cette mesure, active **Global Privacy Control** ou **Do Not Track** dans un navigateur compatible avant d’ouvrir le site.
+Pour désactiver la mesure de fréquentation par GoatCounter, active **Global Privacy Control** ou **Do Not Track** dans un navigateur compatible avant d’ouvrir le site.
 
 Si tu suis un lien vers un autre service, sa propre politique s’applique.
 
@@ -33,4 +33,4 @@ Les tickets GitHub sont publics. N’y joins ni sauvegarde ni renseignement pers
 
 Le compteur affiche les téléchargements de fichiers enregistrés par GitHub et relayés par notre API. Il ne permet pas de compter les personnes ou les installations. Les clics GoatCounter et les téléchargements Uptodown sont exclus.
 
-Pour afficher les derniers avis, la page de téléchargement interroge GitHub sans envoyer de cookies. GitHub reçoit notamment ton adresse IP. Publier ou répondre nécessite un compte GitHub. Ton pseudonyme et ton avis sont publics sur GitHub et peuvent être repris sur cette page. Tu peux modifier ton avis sur GitHub ou demander son retrait du site à l’adresse ci-dessus.
+Pour afficher les cinq derniers commentaires ouverts, la page de téléchargement interroge GitHub sans envoyer de cookies. GitHub reçoit notamment ton adresse IP. Publier ou répondre nécessite un compte GitHub. Ton pseudonyme et ton commentaire sont publics sur GitHub et peuvent être repris sur cette page. Tu peux modifier ton commentaire sur GitHub ou demander son retrait du site à l’adresse ci-dessus.

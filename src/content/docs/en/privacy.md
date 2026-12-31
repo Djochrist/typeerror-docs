@@ -21,7 +21,7 @@ The website also queries a release availability API hosted on Vercel. This API v
 
 We use [GoatCounter](https://www.goatcounter.com/help/privacy) on the website to count page views and clicks on official downloads and the Uptodown link. A click does not confirm a completed download. Analytics run without cookies and separately from the game. The service receives the page path and title, browser information, screen width and your IP address during the connection. The counter excludes URL query parameters and the referring page from its statistics.
 
-To disable analytics, enable **Global Privacy Control** or **Do Not Track** in a supported browser before visiting.
+To disable GoatCounter analytics, enable **Global Privacy Control** or **Do Not Track** in a supported browser before visiting.
 
 When you follow a link to another service, its own privacy policy applies.
 
@@ -33,4 +33,4 @@ GitHub issues are public. Do not attach save files or personal information. For 
 
 The counter shows file downloads recorded by GitHub and relayed by our API. It does not count people or installations. GoatCounter clicks and Uptodown downloads are excluded.
 
-The downloads page requests recent comments from GitHub without sending cookies. GitHub receives technical information including your IP address. Posting and replying require a GitHub account. Your username and feedback are public on GitHub and may appear here. You can edit your post on GitHub or request removal from the site using the email address above.
+The downloads page requests the five most recent open comments from GitHub without sending cookies. GitHub receives technical information including your IP address. Posting and replying require a GitHub account. Your username and feedback are public on GitHub and may appear here. You can edit your post on GitHub or request removal from the site using the email address above.

@@ -4,37 +4,37 @@ import Downloads from './Downloads.astro';
 const {en=false}=Astro.props;
 const base='/typeerror-docs/'+(en?'en/':'');
 const links=en?[
- ['View downloads','downloads'],['Installation guide','installation'],['Typing rules','gameplay'],
- ['Technical English','english'],['Levels and difficulty','levels'],['Help and answers','faq']
+ ['View downloads','downloads'],['Installation guide','installation'],['Dactylo rules','gameplay'],
+ ['Technical English','english'],['Levels and difficulty','levels'],['Frequently asked questions','faq']
 ]:[
- ['Voir les téléchargements','downloads'],['Guide d’installation','installation'],['Règles du Dactylo','gameplay'],
- ['Anglais informatique','english'],['Niveaux et difficulté','levels'],['Aide et réponses','faq']
+ ['Voir les téléchargements','downloads'],['Guide d’installation','installation'],['Règles de Dactylo','gameplay'],
+ ['Anglais informatique','english'],['Niveaux et difficulté','levels'],['Questions fréquentes','faq']
 ];
 const guides=en?[
- ['Arcade typing','Four levels of ten waves and an endless survival mode.','gameplay'],
+ ['Dactylo','Type falling words across four levels of ten waves each. The fifth level is endless.','gameplay'],
  ['Technical English','Five chapters, 25 lessons, 250 questions, eight readings and 500 terms.','english'],
- ['Progress and records','Personal scores, typing speed and learning history saved locally.','progress'],
+ ['Progress and profile','Personal scores, typing speed and learning history saved locally.','progress'],
  ['Settings and accessibility','Adjust sound, display and difficulty.','settings']
 ]:[
- ['Dactylographie arcade','Quatre niveaux de dix vagues et un mode de survie illimitée.','gameplay'],
+ ['Dactylo','Tape les mots qui tombent. Les quatre premiers niveaux comptent dix vagues chacun. Le cinquième est sans fin.','gameplay'],
  ['Anglais informatique','Cinq chapitres, 25 leçons, 250 questions, huit lectures et 500 termes.','english'],
- ['Progression et records','Scores, vitesse de frappe et historique conservés sur ton appareil.','progress'],
+ ['Progression et profil','Scores, vitesse de frappe et historique conservés sur ton appareil.','progress'],
  ['Réglages et accessibilité','Personnalise le son, l’affichage et la difficulté.','settings']
 ];
 ---
 <div class="te-home">
   <section class="te-hero">
     <div class="hero-copy">
-      <p class="eyebrow">{en?'Free desktop game':'Jeu de bureau gratuit'}</p>
+      <p class="eyebrow">{en?'Free desktop game':'Jeu gratuit pour ordinateur'}</p>
       <h1>{en?'Type faster. Learn technical English.':'Tape vite. Apprends l’anglais informatique.'}</h1>
       <p class="lead">{en?'Two independent learning paths. Improve your typing and build your computing vocabulary, at your own pace.':'Deux parcours indépendants pour améliorer ta maîtrise du clavier et développer ton vocabulaire informatique, à ton rythme.'}</p>
       <div class="actions"><a class="primary" href={base+'downloads/'}>{en?'View downloads':'Voir les téléchargements'}</a><a class="secondary" href="#video">{en?'Watch the trailer':'Voir la bande-annonce'}</a></div>
-      <p class="meta">{en?'Desktop · Offline play':'Ordinateur · Jeu hors ligne'}</p>
+      <p class="meta">{en?'Game in French · Play offline without an account':'Jeu en français · Hors ligne et sans compte'}</p>
     </div>
     <img class="hero-shot" src="/typeerror-docs/media/TypeError-banniere.png" width="1920" height="1080" alt={en?'Official TypeError game banner':'Bannière officielle du jeu TypeError'} fetchpriority="high"/>
   </section>
   <section class="quick">
-    <h2>{en?'Most useful links':'Accès rapides'}</h2>
+    <h2>{en?'Quick links':'Accès rapides'}</h2>
     <div class="quick-grid">{links.map(([label,path])=><a href={base+path+'/'}><span class="arrow" aria-hidden="true"></span>{label}</a>)}</div>
   </section>
   <section class="split">
@@ -42,10 +42,10 @@ const guides=en?[
       <h2>{en?'Explore TypeError':'Découvrir TypeError'}</h2>
       {guides.map(([title,desc,path])=><a class="guide" href={base+path+'/'}><span><strong>{title}</strong><span>{desc}</span></span><span class="chevron" aria-hidden="true"></span></a>)}
     </div>
-    <aside><h2>{en?'Availability':'Disponibilité'}</h2><Downloads en={en}/><a href={base+'downloads/#comments'}>{en?'Read or leave a comment':'Lire ou laisser un commentaire'}</a><h3>{en?'Need help?':'Besoin d’aide ?'}</h3><p>{en?'Find answers or report an issue.':'Consulte les réponses ou signale un problème.'}</p><a href={base+'support/'}>{en?'Contact and support':'Contact et assistance'}</a></aside>
+    <aside><h2>{en?'Availability':'Disponibilité'}</h2><Downloads en={en}/><a href={base+'downloads/#comments'}>{en?'Read or leave a comment':'Lire ou laisser un commentaire'}</a><h3>{en?'Need help?':'Besoin d’aide ?'}</h3><p>{en?'Find answers or report an issue.':'Consulte les réponses ou signale un problème.'}</p><a href={base+'support/'}>{en?'Help and contributions':'Assistance et contributions'}</a></aside>
   </section>
   <section class="facts" aria-label={en?'Game in numbers':'Le jeu en chiffres'}>
-    {[[5,en?'Typing levels':'Niveaux de dactylo'],[25,en?'Lessons':'Leçons'],[250,en?'Questions':'Questions'],[500,en?'Technical terms':'Termes techniques']].map(([num,label])=><div><strong>{num}</strong><span>{label}</span></div>)}
+    {[[5,en?'Typing levels':'Niveaux de Dactylo'],[25,en?'Lessons':'Leçons'],[250,en?'Questions':'Questions'],[500,en?'Technical terms':'Termes techniques']].map(([num,label])=><div><strong>{num}</strong><span>{label}</span></div>)}
   </section>
   <section class="media"><h2>{en?'See the game':'TypeError en images'}</h2><Media en={en}/></section>
   <footer class="site-end"><span>Copyright © 2026 Djochristk</span><a href={base+'license/'}>{en?'License':'Licence'}</a><a href={base+'privacy/'}>{en?'Privacy':'Confidentialité'}</a><a href={base+'support/'}>{en?'Contact':'Contact'}</a></footer>

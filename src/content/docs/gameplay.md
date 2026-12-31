@@ -1,9 +1,9 @@
 ---
-title: "Dactylographie : règles du jeu"
+title: "Règles de Dactylo"
 description: "Apprends à jouer, sélectionner les cibles, réparer le système et comprendre tes résultats."
 ---
 
-Dactylo est un parcours arcade indépendant. Des mots anglais descendent vers une ligne limite. Saisis-les avant qu’ils ne l’atteignent : leur traduction apparaît après validation.
+Dactylo est le mode de dactylographie de TypeError. Des mots anglais descendent vers une ligne limite. Saisis-les avant qu’ils ne l’atteignent : leur traduction apparaît après validation.
 
 ## Ta première partie
 

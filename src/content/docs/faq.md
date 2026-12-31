@@ -6,6 +6,14 @@ title: "Questions fréquentes"
 
 Oui. Aucun paiement ni don n’est exigé.
 
+## Pourquoi un compteur s’affiche-t-il sans lien de téléchargement ?
+
+La page [Téléchargements](../downloads/) affiche les chiffres de GitHub par format. Les anciennes éditions Windows sont comptées séparément. Un lien apparaît après vérification du fichier et publication dans le catalogue signé. Le total inclut les téléchargements répétés et exclut Uptodown.
+
+## Faut-il un compte ?
+
+Tu peux jouer hors ligne et lire les [commentaires des joueurs](../downloads/#comments) sans compte. Pour publier ou répondre, il te faut un compte GitHub. Le jeu est en français. Le guide existe en français et en anglais.
+
 ## Le classement est indisponible
 
 Le jeu affiche ce message lorsque le service de classement ne peut pas être utilisé. Consulte tes scores locaux.

@@ -9,17 +9,17 @@ const labels=['Windows 10 / 11 x64 · EXE','Ubuntu 22.04, 24.04, 26.04 / Debian 
 const files=('releases' in snapshot?snapshot.releases:[snapshot.release]) as any[];
 ---
 <section class="systems" data-panel data-en={String(en)} data-api={api==='https://typeerror-backend.vercel.app'?api:''} aria-label={en?'Downloads':'Téléchargements'}>
-  <p role="status" data-device>{en?'Select your system below.':'Choisis ton système ci-dessous.'}</p>
+  <p role="status" data-device>{en?'Check the available formats for your system.':'Consulte les formats disponibles pour ton système.'}</p>
   <a href={base+'installation/'}>{en?'Identify your device and install TypeError':'Identifier ton ordinateur et installer TypeError'}</a>
-  <p data-empty hidden={files.some(valid)}>{en?'No direct downloads are available here yet. Links will appear once the release files are approved and listed in the signed catalog.':'Aucun téléchargement direct n’est encore disponible ici. Les liens apparaîtront une fois les fichiers approuvés et inscrits au catalogue signé.'}</p>
+  <p data-empty hidden={files.some(valid)}>{en?'No files are available for direct download yet. Links will appear here once the files are verified and listed in the signed catalog.':'Aucun fichier n’est encore disponible en téléchargement direct. Les liens apparaîtront ici après vérification des fichiers et publication dans le catalogue signé.'}</p>
   <details open>
     <summary>{en?'File formats and availability':'Formats et disponibilité'}</summary>
     {formats.map((target,i)=>{
       const x=files.find(f=>valid(f)&&f.target===target);
       return <div data-target={target} data-v={x?.version||''}>
         <strong>{labels[i]}</strong>
-        <p data-wait hidden={!!x}>{i===0 ? (en?'Direct installer pending approval':'Installateur direct en attente de validation') : (en?'Linux package pending release':'Paquet Linux en attente de publication')}</p>
-        {i===0 && <p class="external"><a href="https://typeerror.en.uptodown.com/windows">{en?'View TypeError on Uptodown (external site)':'Voir la fiche TypeError sur Uptodown (site externe)'}</a></p>}
+        <p data-wait hidden={!!x}>{en?'Direct download pending':'Téléchargement direct en attente'}</p>
+        {i===0 && <p class="external"><a href="https://typeerror.en.uptodown.com/windows">{en?'TypeError on Uptodown (Windows)':'TypeError sur Uptodown (Windows)'}</a></p>}
         <div data-file hidden={!x}>
           <a href={x?.url} data-download>{x?.url.split('/').pop()}</a>
           <p>SHA-256 <code>{x?.sha256}</code></p>
@@ -43,7 +43,7 @@ const files=('releases' in snapshot?snapshot.releases:[snapshot.release]) as any
       const text=panel.querySelector<HTMLElement>('[data-device]')!;
       if(row){
         const ready=!!row.dataset.v;
-        text.textContent=(ready?(en?'Recommended file':'Fichier recommandé'):(en?'Matching format, not published yet':'Format correspondant, en attente de publication'))+' · '+row.querySelector('strong')!.textContent;
+        text.textContent=(ready?(en?'Recommended file':'Fichier recommandé'):(en?'Matching format, direct download pending':'Format correspondant, téléchargement direct en attente'))+' · '+row.querySelector('strong')!.textContent;
         row.dataset.match='true';
         panel.querySelector('summary')!.after(row);
       }else{
@@ -53,7 +53,7 @@ const files=('releases' in snapshot?snapshot.releases:[snapshot.release]) as any
           linux:['Linux détecté. Vérifie la distribution et le processeur.','Linux detected. Check your distribution and processor.'],
           linux64:['Linux x64 détecté. Vérifie le nom et la version de ta distribution.','Linux x64 detected. Check your distribution name and version.'],
           mac:['Aucune version macOS disponible pour Intel ou Apple Silicon.','No macOS release for Intel or Apple Silicon.'],
-          unknown:['Choisis ton système ci-dessous.','Select your system below.']
+          unknown:['Consulte les formats disponibles pour ton système.','Check the available formats for your system.']
         };
         const msg=messages[id]||['Ouvre cette page sur un ordinateur pour installer TypeError.','Open this page on a computer to install TypeError.'];
         text.textContent=msg[en?1:0];

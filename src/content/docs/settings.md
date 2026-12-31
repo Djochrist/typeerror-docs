@@ -16,4 +16,4 @@ Utilise les flèches haut/bas pour choisir un réglage, gauche/droite pour le mo
 
 Les animations réduites suppriment les secousses. Le texte agrandi et le contraste élevé facilitent la lecture. Un changement de difficulté remet à zéro les reprises Dactylo sans supprimer les records. L’effacement de progression est irréversible dans le jeu : consulte d’abord [Progression et profil](../progress/).
 
-[Assistance et dépannage](../faq/)
+[Questions fréquentes](../faq/)

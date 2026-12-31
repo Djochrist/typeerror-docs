@@ -3,7 +3,7 @@ title: Install TypeError
 description: Choose the right file, install the game on Windows or Linux and keep your progress.
 ---
 
-[Check available downloads](../downloads/). If your format says “Not yet published”, wait for its release. The names below are for the planned 1.0.0 edition. The game is in French. You can play offline without an account.
+Check the [downloads page](../downloads/). If you see “Direct download pending”, wait for the file link to appear before following this guide. The names below are for the planned 1.0.0 edition. The game is in French. You can play offline without an account.
 
 ## 1. Identify your computer
 
@@ -29,7 +29,7 @@ uname -m
 
 ## 2. Download and check one file
 
-On the [downloads page](../downloads/), open the full list and choose the matching file. If the browser asks whether to open or save it, choose Save. Press Ctrl + J in your browser and click the folder icon beside the download to find it, usually in Downloads.
+On the [downloads page](../downloads/), find your system under **File formats and availability** and choose the matching file. If the browser asks whether to open or save it, choose Save. Press Ctrl + J in your browser and click the folder icon beside the download to find it, usually in Downloads.
 
 | System | Expected file |
 | --- | --- |

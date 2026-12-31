@@ -1,8 +1,14 @@
 # TypeError : passage de relais à Codex
 
-## Mission
+## Fonctionnement actuel
 
-Continuer le projet existant sans repartir de zéro. Le site officiel https://djochrist.github.io/typeerror-docs/ devient le point central et unique de distribution utilisateur. Ne pas rendre la publication dépendante d'Uptodown ou itch.io. Budget zéro. Le jeu reste gratuit sous licence propriétaire pour ses nouvelles éditions, jouable hors ligne. Préserver le gameplay validé et les fichiers audio. Classement mondial hors périmètre.
+Le jeu est en français et le guide en français et en anglais. Le site est publié depuis ce dépôt par GitHub Pages. Vercel teste et déploie l’API depuis le dépôt privé du backend. Les compilations du jeu passent par software-releases. Les workflows GitHub Actions des dépôts privés sont désactivés.
+
+La disponibilité des fichiers dépend des catalogues signés. Les statistiques GitHub incluent les anciennes éditions Windows et excluent Uptodown. GoatCounter mesure les vues et les clics. Les commentaires sont lisibles sans compte et publiés via GitHub. Voir le [README](README.md) pour les procédures actuelles.
+
+## Mission initiale
+
+Continuer le projet existant sans repartir de zéro. Le site officiel https://djochrist.github.io/typeerror-docs/ centralise les liens de téléchargement et le suivi des versions. Ne pas rendre la publication dépendante d'Uptodown ou itch.io. Budget zéro. Le jeu reste gratuit sous licence propriétaire pour ses nouvelles éditions, jouable hors ligne. Préserver le gameplay validé et les fichiers audio. Classement mondial hors périmètre.
 
 ## État vérifié avant ce passage de relais
 

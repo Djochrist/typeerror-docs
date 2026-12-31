@@ -10,7 +10,11 @@ Le classement en ligne dépend de la disponibilité du service. Tes scores locau
 
 Le pseudonyme, les statistiques de frappe, les scores, l’historique et les préférences sont stockés dans `profil.json`. Une copie `profil.json.bak` permet de récupérer la dernière sauvegarde valide. Le jeu ne transmet pas automatiquement ton profil.
 
-Emplacements habituels : Windows : `%APPDATA%/TypeError/` ; Linux : `~/.local/share/TypeError/` ; macOS : `~/Library/Application Support/TypeError/`.
+Dossiers du profil
+
+- Windows · `%APPDATA%\TypeError\`
+- Linux · `~/.local/share/TypeError/`
+- macOS (aucun paquet officiel disponible) · `~/Library/Application Support/TypeError/`
 
 ## Effacer ma progression
 
@@ -20,4 +24,4 @@ Dans Réglages, choisis Effacer ma progression puis saisis EFFACER. Le jeu suppr
 
 Dactylo conserve les vagues réussies, les records par niveau, la vitesse de frappe, la précision, les XP et l’historique. Le parcours d’anglais conserve séparément les scores de leçons, de défis avancés et de vocabulaire, ainsi que les échéances de révision. Modifier la difficulté Dactylo réinitialise les reprises sans effacer les records. Ces données ne constituent pas une certification linguistique officielle.
 
-[Règles Dactylo](../gameplay/) · [Cours d’anglais](../english/) · [Réglages](../settings/)
+[Règles de Dactylo](../gameplay/) · [Anglais informatique](../english/) · [Réglages](../settings/)

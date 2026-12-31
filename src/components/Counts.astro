@@ -10,7 +10,7 @@ const {en,api}=Astro.props;
       return <li data-format={key} hidden={count===undefined}>{[en?'Earlier Windows editions':'Anciennes éditions Windows','Windows EXE','Linux DEB','Linux RPM','Linux TAR.GZ'][i]} · <b>{count}</b></li>
     })}
   </ul>
-  <small>{en?'As of':'Relevé du'} <time datetime={snapshot.checkedAt}>{new Date(snapshot.checkedAt).toLocaleDateString(en?'en-GB':'fr-FR',{timeZone:'UTC'})}</time> · {en?'Includes repeat downloads. Excludes Uptodown.':'Téléchargements répétés inclus. Hors Uptodown.'}</small>
+  <small>{en?'As of':'Relevé du'} <time datetime={snapshot.checkedAt}>{new Date(snapshot.checkedAt).toLocaleDateString(en?'en-GB':'fr-FR',{timeZone:'UTC'})}</time> · {en?'Repeat downloads count separately. Uptodown downloads are excluded.':'Chaque téléchargement est compté, même si tu récupères plusieurs fois le même fichier. Uptodown est exclu.'}</small>
 </div>
 <script>
   for(const box of document.querySelectorAll<HTMLElement>('[data-stats][data-api^="https"]')){

@@ -20,7 +20,9 @@
 
 **Site officiel / Official website:** [https://djochrist.github.io/typeerror-docs/](https://djochrist.github.io/typeerror-docs/)
 
-TypeError est un jeu de bureau gratuit proposant deux parcours indépendants : dactylographie arcade et anglais informatique. / TypeError is a free desktop game with two independent paths: arcade typing and technical English.
+TypeError est un jeu gratuit pour ordinateur. Joue à Dactylo ou découvre l’anglais informatique à ton rythme. Le jeu est en français et fonctionne hors ligne sans compte. Le guide est disponible en français et en anglais.
+
+TypeError is a free desktop game in French. Practice typing in Dactylo or learn technical English at your own pace. Play offline without an account. The guide is available in French and English.
 
 | Dactylographie / Typing | Anglais informatique / Technical English |
 | --- | --- |
@@ -33,7 +35,7 @@ TypeError est un jeu de bureau gratuit proposant deux parcours indépendants : d
 
 | [![Clavier et mots en chute](public/media/arcade.svg)](https://djochrist.github.io/typeerror-docs/gameplay/) | [![Livre ouvert sur une traduction](public/media/english.svg)](https://djochrist.github.io/typeerror-docs/english/) | [![Courbe de progression](public/media/progress.svg)](https://djochrist.github.io/typeerror-docs/progress/) |
 | :--- | :--- | :--- |
-| **Dactylo** · Tape les mots avant qu’ils touchent le bas de l’écran. | **Anglais** · Lis une consigne, réponds et découvre la correction. | **Progression** · Compare ta précision et ta vitesse au fil des parties. |
+| **Dactylo** · Tape les mots avant qu’ils atteignent la ligne limite. | **Anglais informatique** · Lis une consigne, réponds et découvre la correction. | **Progression** · Compare ta précision et ta vitesse au fil des parties. |
 
 ## Six écrans du jeu / Screenshots
 
@@ -57,12 +59,15 @@ Clique sur une capture pour l’ouvrir en Full HD. La bande-annonce utilise des 
 
 | Français | English |
 | --- | --- |
-| [Règles Dactylo](https://djochrist.github.io/typeerror-docs/gameplay/) | [Typing rules](https://djochrist.github.io/typeerror-docs/en/gameplay/) |
+| [Installer TypeError](https://djochrist.github.io/typeerror-docs/installation/) | [Install TypeError](https://djochrist.github.io/typeerror-docs/en/installation/) |
+| [Règles de Dactylo](https://djochrist.github.io/typeerror-docs/gameplay/) | [Dactylo rules](https://djochrist.github.io/typeerror-docs/en/gameplay/) |
 | [Niveaux et difficulté](https://djochrist.github.io/typeerror-docs/levels/) | [Levels and difficulty](https://djochrist.github.io/typeerror-docs/en/levels/) |
 | [Anglais informatique](https://djochrist.github.io/typeerror-docs/english/) | [Technical English](https://djochrist.github.io/typeerror-docs/en/english/) |
-| [Progression](https://djochrist.github.io/typeerror-docs/progress/) | [Progress](https://djochrist.github.io/typeerror-docs/en/progress/) |
+| [Progression et profil](https://djochrist.github.io/typeerror-docs/progress/) | [Progress and profile](https://djochrist.github.io/typeerror-docs/en/progress/) |
 | [Réglages et accessibilité](https://djochrist.github.io/typeerror-docs/settings/) | [Settings and accessibility](https://djochrist.github.io/typeerror-docs/en/settings/) |
 | [Téléchargements](https://djochrist.github.io/typeerror-docs/downloads/) | [Downloads](https://djochrist.github.io/typeerror-docs/en/downloads/) |
+| [Questions fréquentes](https://djochrist.github.io/typeerror-docs/faq/) | [Frequently asked questions](https://djochrist.github.io/typeerror-docs/en/faq/) |
+| [Commentaires des joueurs](https://djochrist.github.io/typeerror-docs/downloads/#comments) | [Player comments](https://djochrist.github.io/typeerror-docs/en/downloads/#comments) |
 
 ## Assistance / Help
 
@@ -82,29 +87,25 @@ bc1qq8l0v48yjv35zk27se560w3j9p8kdxkahmt50s
 
 [Page de soutien / Support page](https://djochrist.github.io/typeerror-docs/support/)
 
-## Développement / Development
 
-Node.js 24 · `npm install` · `npm run dev` · `npm run build`.
+## Développement et publication
 
-Le workflow Documentation publie le site bilingue Astro + Starlight sur GitHub Pages. Le dépôt contient uniquement la documentation publique. / This repository contains public documentation only.
+Le site bilingue utilise Astro et Starlight. Avec Node.js 24, lance `npm ci`, puis `npm run dev` pour travailler en local. Pour tester le site, lance `npm run build`, puis `npm run test:site` avec Chromium installé.
 
-## Publication Windows, Linux et statistiques
+| Service | Rôle |
+| --- | --- |
+| [Documentation](https://github.com/Djochrist/typeerror-docs/actions/workflows/pages.yml) | Teste et publie le site sur GitHub Pages à chaque modification de `main`. |
+| [software-releases](https://github.com/Djochrist/software-releases) | Regroupe les contrôles du jeu, les fichiers publiés et les catalogues signés. |
+| [API de TypeError](https://typeerror-backend.vercel.app/api/health) | Vercel teste et déploie l’API depuis son dépôt privé. Le site public ne nécessite aucun secret pour sa compilation. |
 
-Dans Settings → Secrets and variables → Actions → Variables, définir les variables de dépôt souhaitées, puis relancer Documentation sur main.
+Le workflow Documentation définit `PUBLIC_TYPEERROR_API` sur `https://typeerror-backend.vercel.app`. Le site consulte `/api/releases` pour afficher les téléchargements directs vérifiés. Les anciennes éditions Windows sont exclues de cette liste. Après une publication signée, relance Documentation sur `main` pour actualiser aussi les liens accessibles sans JavaScript.
 
-- `PUBLIC_TYPEERROR_API` active l’origine officielle autorisée. Par défaut, le workflow utilise https://typeerror-backend.vercel.app. Le téléchargement n’apparaît que pour une version officielle validée dans le catalogue signé.
-- `GOATCOUNTER_CODE` contient uniquement le sous-domaine public du compte GoatCounter, sans clé privée. Le code par défaut est `typeerror`. Le tableau de bord distingue les vues par chemin et les clics de téléchargement (événements `download-windows` et `download-linux`) et les visites envoyées à Uptodown (`click-uptodown`). Un clic n’est pas un téléchargement terminé.
+## Téléchargements et fréquentation
 
-Le compteur ignore Do Not Track et Global Privacy Control. Le navigateur contacte GoatCounter sans cookie créé par le script, sans paramètres de recherche ni URL de provenance. Le service reçoit les données techniques de la requête, dont l’adresse IP. Voir la politique de confidentialité sur la page privacy.
+Le compteur public sur l’accueil et la page [Téléchargements](https://djochrist.github.io/typeerror-docs/downloads/) utilise `/api/downloads`. Il additionne les téléchargements enregistrés sur GitHub, y compris les téléchargements répétés. Les anciennes éditions Windows apparaissent séparément. Les téléchargements Uptodown sont exclus. Ce total ne mesure ni les installations ni le nombre de joueurs. Si l’API est indisponible, le site affiche le relevé daté de `src/data/download-counts.json`.
 
-Le composant Downloads utilise le catalogue Windows officiel et le catalogue Linux signé séparément. Voir LINUX.md dans Djochrist/software-releases. Aucun lien n’est construit avec une URL libre. Le navigateur utilise ses propres indications de plateforme pour ordonner les formats. Les versions historiques restent exclues. Les clics GoatCounter download-linux et download-windows sont distincts des téléchargements GitHub Releases. Le snapshot est renouvelé à la construction du site. Relancer le workflow Documentation après une livraison signée pour actualiser les pages sans JavaScript.
+GoatCounter mesure séparément les pages vues et les clics vers Windows, Linux et Uptodown (`download-windows`, `download-linux`, `click-uptodown`). Le script ne se charge pas si le navigateur signale **Do Not Track** ou **Global Privacy Control**. La variable facultative `GOATCOUNTER_CODE` contient le sous-domaine public du compte, `typeerror` par défaut. Consulte la [politique de confidentialité](https://djochrist.github.io/typeerror-docs/privacy/).
 
-## Architecture
+## Commentaires et modération
 
-Ce dépôt public contient le site statique, les fonctions exécutées dans le navigateur et les outils de vérification du catalogue signé au moment de la compilation (`scripts/catalog`). Le serveur HTTP est maintenu dans un dépôt privé distinct. L’API publique reste accessible à l’adresse https://typeerror-backend.vercel.app. Aucun accès à un dépôt privé ni secret n’est requis pour construire le site.
-
-## Compteur public et commentaires
-
-L’accueil et la page des téléchargements affichent les compteurs GitHub par format, anciennes éditions Windows à part. Le site conserve le relevé daté de `src/data/download-counts.json` en cas de panne de `/api/downloads`. Les clics GoatCounter et Uptodown restent séparés. Les compteurs ne déclenchent jamais la publication d’un fichier.
-
-Les cinq derniers tickets ouverts portant l’étiquette [avis](https://github.com/Djochrist/typeerror-docs/issues?q=is%3Aissue+label%3Aavis) apparaissent sur la page des téléchargements. Pour retirer un avis de cette page, ferme le ticket ou retire son étiquette. Il reste public sur GitHub. La lecture est libre, la publication et les réponses passent par GitHub.
+La lecture est libre. Un compte GitHub est nécessaire pour publier un commentaire ou y répondre. La page affiche les cinq tickets ouverts les plus récents portant l’étiquette [avis](https://github.com/Djochrist/typeerror-docs/issues?q=is%3Aissue+label%3Aavis). Pour retirer un commentaire du site, ferme le ticket ou retire son étiquette. Il reste public sur GitHub.
