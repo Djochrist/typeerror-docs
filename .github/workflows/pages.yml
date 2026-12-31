@@ -26,6 +26,8 @@ jobs:
         env:
           PUBLIC_TYPEERROR_API: ${{ vars.PUBLIC_TYPEERROR_API || 'https://typeerror-api.vercel.app' }}
           GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

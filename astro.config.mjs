@@ -14,7 +14,7 @@ export default defineConfig({
     defaultLocale: 'root',
     locales: { root: { label: 'Français', lang: 'fr' }, en: { label: 'English', lang: 'en' } },
     customCss: ['./src/styles/typeerror.css'],
-    favicon: '/favicon.webp',
+    favicon: '/favicon-typeerror.png',
     sidebar: [
       { label: 'Démarrage', translations: { en: 'Getting started' }, items: ['downloads', 'installation'] },
       { label: 'Dactylographie', translations: { en: 'Typing' }, items: ['gameplay', 'levels'] },

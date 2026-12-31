@@ -5,11 +5,15 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test:site": "node scripts/verify-site.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.4",
     "@astrojs/markdown-remark": "^7.3.0",
     "astro": "^7.2.10"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
   }
 }

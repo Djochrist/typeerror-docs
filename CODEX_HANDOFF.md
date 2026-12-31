@@ -39,7 +39,7 @@ Préserver la compatibilité de l'API existante pendant le changement de schéma
 
 ## 4. Favicon et finition graphique
 
-Le favicon officiel est public/favicon.webp, fichier exact fourni par le mainteneur. Le conserver. Comparer au besoin avec les sources du jeu TypeError-identite-visuelle/logos/png/favicon-64.png et assets/icone-app-sombre.png. Utiliser le même graphisme pour l'onglet navigateur et l'identité du site, sans créer une nouvelle icône. Corriger le chemin de base GitHub Pages /typeerror-docs et contrôler le MIME, l'affichage et les références dans les pages FR/EN.
+Le favicon officiel servi est public/favicon-typeerror.png, converti depuis le fichier original public/favicon.webp fourni par le mainteneur. Starlight refuse WebP comme favicon. Conserver le PNG et le graphisme d’origine. Comparer au besoin avec les sources du jeu TypeError-identite-visuelle/logos/png/favicon-64.png et assets/icone-app-sombre.png. Utiliser le même graphisme pour l'onglet navigateur et l'identité du site, sans créer une nouvelle icône. Corriger le chemin de base GitHub Pages /typeerror-docs et contrôler le MIME, l'affichage et les références dans les pages FR/EN.
 
 Conserver la bannière officielle du hero sans recadrage. Vérifier toutes les pages sur ordinateur et mobile, navigation, langue, thème clair/sombre, accessibilité, alignements, contrastes et état de chargement. Aucun emoji/sticker décoratif, aucun tiret long éditorial, aucun dégradé. Conserver les vraies captures et la vidéo, sans inventer de visuels.
 
