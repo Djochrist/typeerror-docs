@@ -7,7 +7,7 @@ Les cinq niveaux sont accessibles directement, sans devoir les débloquer dans l
 
 ## INIT MODE
 
-La première vague contient 18 mots et commence avec trois cibles. Deux mots s’ajoutent à chaque vague, jusqu’à 36. Deux ou trois termes techniques longs sans espace diversifient les cibles. La vitesse de base initiale est de 53,2 pixels/s, puis augmente de 2,8 pixels/s par vague avant adaptation.
+La première vague contient 18 mots et commence avec trois cibles. Deux mots s’ajoutent à chaque vague, jusqu’à 36. Deux ou trois termes techniques longs sans espace diversifient les cibles. La vitesse de base initiale est de 28 pixels/s, puis augmente de 3 pixels/s par vague jusqu’à 55 pixels/s avant adaptation. L’accélération est plafonnée à 5 % pendant les trois premières vagues. Le nombre de mots et leur fréquence d’arrivée restent inchangés.
 
 ## BOOT, KERNEL et ROOT ACCESS
 

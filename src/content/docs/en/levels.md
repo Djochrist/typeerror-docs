@@ -7,7 +7,7 @@ All five levels are directly accessible; no need to unlock them in order. The fi
 
 ## INIT MODE
 
-Start with 18 words and three active targets at the beginning. Each wave adds two words, up to 36. Two or three long, single-word technical terms are mixed into the wave. The initial base speed is 53.2 pixels/s and increases by 2.8 pixels/s per wave before adaptation.
+Start with 18 words and three active targets at the beginning. Each wave adds two words, up to 36. Two or three long, single-word technical terms are mixed into the wave. The initial base speed is 28 pixels/s, increasing by 3 pixels/s per wave to 55 pixels/s before adaptation. In-wave acceleration is capped at 5% for the first three waves. Word counts and arrival cadence are unchanged.
 
 ## BOOT, KERNEL and ROOT ACCESS
 
