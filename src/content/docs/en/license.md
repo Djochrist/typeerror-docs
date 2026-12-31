@@ -1,9 +1,13 @@
 ---
-title: "Licence"
+title: "Proprietary license"
 ---
 
-Copyright © 2026 Djochristk. TypeError is free for personal, educational or professional use, subject to the licence applicable to the copy used. No donation is required.
+**Copyright © 2026 Djochristk. All rights reserved on original elements.**
 
-Original elements distributed under a proprietary licence are protected. Modification, redistribution or commercialization of those elements requires authorization unless mandatory law provides otherwise. Rights already granted under other licences are preserved. Third-party components retain their own licences.
+The official TypeError 1.0.0 edition intended for Uptodown is free-to-use proprietary software. Its source code remains private. Installation and use for personal, educational or professional purposes are free under the terms supplied with the software.
 
-The licence text supplied with the software governs.
+Except with written permission from the rights holder or as required by applicable law, modification, copying beyond authorized use, redistribution and commercial distribution of protected original elements are prohibited.
+
+Previously granted rights for historical editions remain unchanged. Third-party components retain their own licenses and notices.
+
+The license supplied with the software governs.

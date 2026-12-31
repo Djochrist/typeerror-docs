@@ -19,6 +19,12 @@ TypeError est un jeu de bureau gratuit proposant deux parcours indépendants : d
 | OVERDRIVE : survie illimitée / endless survival | 250 questions, 500 termes / terms |
 | Records, vitesse, précision / speed and accuracy | 8 lectures / readings, révisions / reviews |
 
+## Licence / License
+
+**TypeError — édition officielle 1.0.0 : logiciel gratuit sous licence propriétaire.** Copyright © 2026 Djochristk. Tous droits réservés sur les éléments originaux. Le code source de cette édition reste privé. / **TypeError official edition 1.0.0: free-to-use proprietary software.** All rights reserved on original elements; source code remains private.
+
+[Licence française](https://djochrist.github.io/typeerror-docs/license/) · [English license](https://djochrist.github.io/typeerror-docs/en/license/). Historical rights and third-party licenses remain intact.
+
 ## Guide / User guide
 
 | Français | English |

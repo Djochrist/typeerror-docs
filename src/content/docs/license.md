@@ -1,9 +1,13 @@
 ---
-title: "Licence"
+title: "Licence propriétaire"
 ---
 
-Copyright © 2026 Djochristk. TypeError est gratuit pour un usage personnel, éducatif ou professionnel, selon la licence applicable à l’exemplaire utilisé. Aucun don n’est exigé.
+**Copyright © 2026 Djochristk. Tous droits réservés sur les éléments originaux.**
 
-Les éléments originaux distribués sous licence propriétaire sont protégés. Toute modification, redistribution ou commercialisation de ces éléments nécessite une autorisation, sauf disposition légale impérative. Les droits déjà accordés au titre d'autres licences sont préservés. Les composants tiers conservent leurs licences propres.
+L’édition officielle TypeError 1.0.0 destinée à Uptodown est un logiciel gratuit sous licence propriétaire. Son code source demeure privé. L’installation et l’utilisation sont autorisées gratuitement à des fins personnelles, éducatives ou professionnelles conformément à la licence fournie avec le jeu.
+
+Sauf autorisation écrite du titulaire ou disposition légale impérative, la modification, la reproduction au-delà des copies nécessaires à l’utilisation autorisée, la redistribution et la commercialisation des éléments originaux protégés sont interdites.
+
+Les droits déjà accordés sur les anciennes éditions demeurent inchangés. Les composants tiers conservent leurs licences et notices propres.
 
 Le texte de licence fourni avec le logiciel fait foi.
