@@ -1,8 +1,55 @@
-:root{--sl-font:'Figtree Variable',system-ui,sans-serif;--sl-color-accent-low:#252653;--sl-color-accent:#818cf8;--sl-color-accent-high:#c7d2fe;--sl-color-white:#f0f0ed;--sl-color-gray-6:#151719;--sl-color-black:#101113;--sl-content-width:48rem}
-:root[data-theme='light']{--sl-color-accent-low:#e0e7ff;--sl-color-accent:#4338ca;--sl-color-accent-high:#312e81;--sl-color-black:#fff;--sl-color-white:#151719;--sl-color-gray-6:#f4f4f6}
-body:has(.te-home) #_top{display:none}
+/* Single type scale, inspired by GOV.UK. Helvetica/Arial are system fallbacks,
+   not the restricted GDS Transport font. Rem units respect browser zoom. */
+:root{
+  --sl-font:Arial,Helvetica,sans-serif;
+  --te-xl:3rem;--te-xl-line:3.125rem;
+  --te-l:2.25rem;--te-l-line:2.5rem;
+  --te-m:1.5rem;--te-m-line:1.875rem;
+  --te-body:1.1875rem;--te-body-line:1.5625rem;
+  --te-small:1rem;--te-small-line:1.25rem;
+  --sl-text-xs:var(--te-small);--sl-text-sm:var(--te-small);
+  --sl-text-base:var(--te-body);--sl-text-lg:var(--te-body);
+  --sl-text-xl:var(--te-m);--sl-text-2xl:var(--te-m);
+  --sl-text-3xl:var(--te-l);--sl-text-4xl:var(--te-xl);
+  --sl-text-5xl:var(--te-xl);--sl-text-6xl:var(--te-xl);
+  --sl-line-height:1.315789;
+  --sl-color-accent-low:#252653;--sl-color-accent:#818cf8;
+  --sl-color-accent-high:#c7d2fe;--sl-color-white:#f0f0ed;
+  --sl-color-gray-6:#151719;--sl-color-black:#101113;
+  --sl-content-width:48rem;
+}
+:root[data-theme='light']{
+  --sl-color-accent-low:#e0e7ff;--sl-color-accent:#4338ca;
+  --sl-color-accent-high:#312e81;--sl-color-black:#fff;
+  --sl-color-white:#151719;--sl-color-gray-6:#f4f4f6;
+}
+body{font-family:var(--sl-font);font-size:var(--te-body);line-height:var(--te-body-line);font-weight:400}
+button,input,select,textarea{font-family:inherit}
+.sl-markdown-content{font-size:var(--te-body);line-height:var(--te-body-line)}
+.sl-markdown-content p,.sl-markdown-content li,.sl-markdown-content td,.sl-markdown-content th{font-size:inherit;line-height:var(--te-body-line)}
+#_top,.sl-markdown-content h1,.te-home .te-hero h1{
+  font-size:var(--te-xl);line-height:var(--te-xl-line);font-weight:700;letter-spacing:normal;
+}
+.sl-markdown-content h2,.te-home h2{
+  font-size:var(--te-l);line-height:var(--te-l-line);font-weight:700;letter-spacing:normal;
+}
+.sl-markdown-content h3,.te-home h3{
+  font-size:var(--te-m);line-height:var(--te-m-line);font-weight:700;letter-spacing:normal;
+}
+.sl-markdown-content h4,.sl-markdown-content h5,.sl-markdown-content h6{
+  font-size:var(--te-body);line-height:var(--te-body-line);font-weight:700;
+}
+.site-title{font-size:var(--te-m);line-height:var(--te-m-line);font-weight:700;letter-spacing:normal}
+.sidebar-content a,.sidebar-content summary,.right-sidebar a{font-size:var(--te-small);line-height:var(--te-small-line)}
+.sl-markdown-content small,.sl-markdown-content figcaption{font-size:var(--te-small);line-height:var(--te-small-line)}
+body:has(.te-home) #_top{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 body:has(.te-home) .sl-container{max-width:76rem}
-.sl-link-button{border-radius:2px}
+.sl-link-button{border-radius:2px;font-size:var(--te-body);line-height:var(--te-body-line)}
 .card{border-radius:2px;box-shadow:none}
 .sl-markdown-content a:not(.sl-link-button){text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--sl-color-accent);outline-offset:3px}
+@media(max-width:640px){
+  :root{--te-xl:2rem;--te-xl-line:2.1875rem;
+    --te-l:1.6875rem;--te-l-line:1.875rem;
+    --te-m:1.3125rem;--te-m-line:1.5625rem}
+}

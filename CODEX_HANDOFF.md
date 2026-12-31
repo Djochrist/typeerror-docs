@@ -6,7 +6,7 @@ Continuer le projet existant sans repartir de zéro. Le site officiel https://dj
 
 ## État vérifié avant ce passage de relais
 
-- Documentation : Djochrist/typeerror-docs. La refonte Astro + Starlight a été déployée sur GitHub Pages avec succès (workflow 52943111698, commit 5064f290a37d5eeaa02b4aa177a529f1a8200d54). Site bilingue FR/EN. Figtree, indigo, hiérarchie inspirée de GOV.UK, sans dégradés ni décor superflu. La bannière officielle public/media/TypeError-banniere.png remplace la capture de jeu dans le hero dans le commit accompagnant ce document.
+- Documentation : Djochrist/typeerror-docs. La refonte Astro + Starlight a été déployée sur GitHub Pages avec succès (workflow 52943111698, commit 5064f290a37d5eeaa02b4aa177a529f1a8200d54). Site bilingue FR/EN. Arial/Helvetica, échelle GOV.UK, indigo, hiérarchie inspirée de GOV.UK, sans dégradés ni décor superflu. La bannière officielle public/media/TypeError-banniere.png remplace la capture de jeu dans le hero dans le commit accompagnant ce document.
 - Backend : https://typeerror-api.vercel.app/api/health et /api/releases ont répondu HTTP 200 lors du dernier contrôle. Code Node.js / OpenPGP dans backend/, Dockerfile disponible. Vérification du catalogue signé et de l'empreinte de la clé publique ; snapshot statique vérifié lors du build. Cinq tests du sélecteur avaient réussi. Pas de collecte des profils du jeu, pas de base de données pour le moment.
 - Distribution : Djochrist/software-releases. Au dernier contrôle, seules les anciennes versions Windows du canal typeerror figurent au catalogue. L'API renvoie encore un état pending pour la nouvelle édition officielle. Le mainteneur indique que Codex a déjà compilé les fichiers Linux : vérifier les artefacts locaux réels et leur provenance. Ne pas les présenter comme publiés avant vérification.
 - Jeu privé : Djochrist/TypeError. Dernier état distant vérifié db152cc2b41be8b258b7eed4b689a0dab89967a0. Le réglage de Dactylo précédent a été restauré et validé par le mainteneur. Récupérer les éventuels travaux locaux de Codex et éviter toute perte de modifications.
@@ -39,7 +39,7 @@ Préserver la compatibilité de l'API existante pendant le changement de schéma
 
 ## 4. Favicon et finition graphique
 
-Le favicon actuel est public/typeerror.svg. Il doit être remplacé par l'icône officielle de l'application déjà présente sur le site (public/media/icon.png). Comparer au besoin avec les sources du jeu TypeError-identite-visuelle/logos/png/favicon-64.png et assets/icone-app-sombre.png. Utiliser le même graphisme pour l'onglet navigateur et l'identité du site, sans créer une nouvelle icône. Corriger le chemin de base GitHub Pages /typeerror-docs et contrôler le MIME, l'affichage et les références dans les pages FR/EN.
+Le favicon officiel est public/favicon.webp, fichier exact fourni par le mainteneur. Le conserver. Comparer au besoin avec les sources du jeu TypeError-identite-visuelle/logos/png/favicon-64.png et assets/icone-app-sombre.png. Utiliser le même graphisme pour l'onglet navigateur et l'identité du site, sans créer une nouvelle icône. Corriger le chemin de base GitHub Pages /typeerror-docs et contrôler le MIME, l'affichage et les références dans les pages FR/EN.
 
 Conserver la bannière officielle du hero sans recadrage. Vérifier toutes les pages sur ordinateur et mobile, navigation, langue, thème clair/sombre, accessibilité, alignements, contrastes et état de chargement. Aucun emoji/sticker décoratif, aucun tiret long éditorial, aucun dégradé. Conserver les vraies captures et la vidéo, sans inventer de visuels.
 
@@ -53,4 +53,4 @@ Le mainteneur préfère des commits directs sur main via son compte Djochrist, s
 
 ## Résultat attendu
 
-Un site professionnel unique, bilingue, qui recommande la bonne version officielle de TypeError selon le système et permet de choisir manuellement les autres téléchargements. Les paquets Linux compilés par Codex sont intégrés uniquement après leur validation. L'icône officielle remplace le favicon. Le backend est portable et le site ne dépend pas de sa disponibilité pour afficher les informations essentielles.
+Un site professionnel unique, bilingue, qui recommande la bonne version officielle de TypeError selon le système et permet de choisir manuellement les autres téléchargements. Les paquets Linux compilés par Codex sont intégrés uniquement après leur validation. L'icône officielle reste le favicon. Le backend est portable et le site ne dépend pas de sa disponibilité pour afficher les informations essentielles.

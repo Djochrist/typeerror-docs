@@ -13,8 +13,8 @@ export default defineConfig({
     description: 'TypeError : jeu de dactylographie et anglais informatique / Typing game and technical English',
     defaultLocale: 'root',
     locales: { root: { label: 'Français', lang: 'fr' }, en: { label: 'English', lang: 'en' } },
-    customCss: ['@fontsource-variable/figtree', './src/styles/typeerror.css'],
-    favicon: '/typeerror.svg',
+    customCss: ['./src/styles/typeerror.css'],
+    favicon: '/favicon.webp',
     sidebar: [
       { label: 'Démarrage', translations: { en: 'Getting started' }, items: ['downloads', 'installation'] },
       { label: 'Dactylographie', translations: { en: 'Typing' }, items: ['gameplay', 'levels'] },

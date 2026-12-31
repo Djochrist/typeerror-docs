@@ -10,7 +10,6 @@
   "dependencies": {
     "@astrojs/starlight": "^0.43.4",
     "@astrojs/markdown-remark": "^7.3.0",
-    "astro": "^7.2.10",
-    "@fontsource-variable/figtree": "^5.2.0"
+    "astro": "^7.2.10"
   }
 }
