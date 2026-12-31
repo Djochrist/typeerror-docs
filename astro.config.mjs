@@ -1,10 +1,15 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+const counter = process.env.GOATCOUNTER_CODE?.trim();
+if (counter && !/^[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$/.test(counter)) throw new Error('Invalid GOATCOUNTER_CODE');
 export default defineConfig({
   site: 'https://djochrist.github.io',
   base: '/typeerror-docs',
   integrations: [starlight({
     title: 'TypeError',
+    head: counter ? [{ tag: 'script', attrs: {
+      defer: true, src: '/typeerror-docs/stats.js', 'data-site': counter
+    }}] : [],
     description: 'TypeError — Jeu de dactylographie et anglais informatique / Typing game and technical English',
     defaultLocale: 'root',
     locales: { root: { label: 'Français', lang: 'fr' }, en: { label: 'English', lang: 'en' } },

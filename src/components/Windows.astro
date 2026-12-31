@@ -1,0 +1,20 @@
+---
+import { LinkButton } from '@astrojs/starlight/components';
+const en = Astro.props.en;
+const url = process.env.UPTODOWN_URL?.trim();
+if (url) {
+  const target = new URL(url);
+  if (target.protocol !== 'https:' || !target.hostname.endsWith('.uptodown.com') || target.username || target.password)
+    throw new Error('Invalid UPTODOWN_URL');
+}
+---
+<section aria-label="Windows x64">
+  <strong>Windows x64 · TypeError 1.0.0</strong>
+  {url ? <p><LinkButton href={url} icon="external">{en ? 'Download on Uptodown' : 'Télécharger sur Uptodown'}</LinkButton></p>
+    : <p>{en ? 'The installer is being checked. The official Uptodown link will appear here once the release is approved.' : 'L’installateur est en cours de vérification. Le lien officiel vers Uptodown apparaîtra ici après validation de la publication.'}</p>}
+  <a href="../installation/">{en ? 'Installation guide' : 'Guide d’installation'}</a>
+</section>
+<style>
+ section {border:1px solid var(--sl-color-gray-5);border-inline-start:4px solid var(--sl-color-accent);border-radius:.7rem;padding:1.4rem;}
+ strong {font-size:1.35rem;color:var(--sl-color-white)}
+</style>

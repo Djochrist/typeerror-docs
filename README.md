@@ -59,3 +59,12 @@ bc1qq8l0v48yjv35zk27se560w3j9p8kdxkahmt50s
 Node.js 24 · `npm install` · `npm run dev` · `npm run build`.
 
 Le workflow Documentation publie le site bilingue Astro + Starlight sur GitHub Pages. Le dépôt contient uniquement la documentation publique. / This repository contains public documentation only.
+
+## Publication Windows et statistiques
+
+Dans Settings → Secrets and variables → Actions → Variables, définir les variables de dépôt souhaitées, puis relancer Documentation sur main.
+
+- `UPTODOWN_URL` contient le lien HTTPS de la fiche Windows validée sur Uptodown. Sans lien, les pages française et anglaise affichent la disponibilité en attente.
+- `GOATCOUNTER_CODE` contient uniquement le sous-domaine public du compte GoatCounter, sans clé privée. Sans code, aucun compteur ne se charge. Le tableau de bord distingue les vues par chemin et les clics vers Uptodown (événement `uptodown-windows`). Consulter les téléchargements effectifs dans le tableau de bord éditeur Uptodown. Ne pas additionner les clics aux téléchargements.
+
+Le compteur ignore Do Not Track et Global Privacy Control. Le navigateur contacte GoatCounter sans cookie créé par le script, sans paramètres de recherche ni URL de provenance. Le service reçoit les données techniques de la requête, dont l’adresse IP. Informer les visiteurs avant activation.
