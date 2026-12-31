@@ -42,7 +42,7 @@ const guides=en?[
       <h2>{en?'Explore TypeError':'Découvrir TypeError'}</h2>
       {guides.map(([title,desc,path])=><a class="guide" href={base+path+'/'}><span><strong>{title}</strong><span>{desc}</span></span><span class="chevron" aria-hidden="true"></span></a>)}
     </div>
-    <aside><h2>{en?'Availability':'Disponibilité'}</h2><Downloads en={en}/><a href={base+'downloads/#comments'}>{en?'Read or leave a comment':'Lire ou laisser un commentaire'}</a><h3>{en?'Need help?':'Besoin d’aide ?'}</h3><p>{en?'Find answers or report an issue.':'Consulte les réponses ou signale un problème.'}</p><a href={base+'support/'}>{en?'Help and contributions':'Assistance et contributions'}</a></aside>
+    <aside><h2>{en?'Availability':'Disponibilité'}</h2><Downloads en={en}/><a href={base+'downloads/#comments'}>{en?'Read or leave a comment':'Lire ou laisser un commentaire'}</a><p><a href={base+'downloads/#rating'}><strong>{en?'Rate TypeError':'Noter TypeError'}</strong></a> · <a href="https://typeerror.en.uptodown.com/windows">{en?'Rate on Uptodown':'Noter sur Uptodown'}</a></p><h3>{en?'Need help?':'Besoin d’aide ?'}</h3><p>{en?'Find answers or report an issue.':'Consulte les réponses ou signale un problème.'}</p><a href={base+'support/'}>{en?'Help and contributions':'Assistance et contributions'}</a></aside>
   </section>
   <section class="facts" aria-label={en?'Game in numbers':'Le jeu en chiffres'}>
     {[[5,en?'Typing levels':'Niveaux de Dactylo'],[25,en?'Lessons':'Leçons'],[250,en?'Questions':'Questions'],[500,en?'Technical terms':'Termes techniques']].map(([num,label])=><div><strong>{num}</strong><span>{label}</span></div>)}
