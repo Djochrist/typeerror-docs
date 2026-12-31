@@ -68,8 +68,9 @@ const guides=en?[
 .quick,.split,.media{padding:2.4rem 0;border-bottom:3px solid var(--sl-color-accent)}
 .quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem 2rem}
 .quick-grid a{display:flex;align-items:center;gap:.8rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--te-link);line-height:var(--te-body-line)}
-.arrow{flex:none;width:1.8rem;height:1.8rem;background:var(--sl-color-accent-low);position:relative;border-radius:50%}
-.arrow:after{content:'';position:absolute;width:.48rem;height:.48rem;transform:rotate(-45deg);border-right:2px solid var(--te-link);border-bottom:2px solid var(--te-link);top:.62rem;left:.58rem}
+.arrow{flex:none;width:2.5rem;height:2.5rem;background:var(--sl-color-accent-low);position:relative;border-radius:50%}
+.arrow:before{content:'';position:absolute;width:.9rem;height:2px;background:var(--te-link);left:.77rem;top:calc(50% - 1px)}
+.arrow:after{content:'';position:absolute;width:.48rem;height:.48rem;transform:rotate(-45deg);border-right:2px solid var(--te-link);border-bottom:2px solid var(--te-link);top:.95rem;left:1rem}
 .split{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:3rem}
 .guide{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0;border-top:1px solid var(--te-rule);color:var(--te-ink);text-decoration:none}
 .guide strong{color:var(--te-link);font-size:var(--te-body);line-height:var(--te-body-line);text-decoration:underline;text-underline-offset:3px}
@@ -84,5 +85,5 @@ const guides=en?[
 .facts span{font-size:var(--te-small);line-height:var(--te-small-line);color:var(--te-muted)}
 .site-end{display:flex;gap:1.2rem;flex-wrap:wrap;padding:1.8rem 0;font-size:var(--te-small);line-height:var(--te-small-line);color:var(--te-muted)}
 @media(max-width:900px){.te-hero,.split{grid-template-columns:1fr}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split aside{border-left:0;border-top:1px solid var(--te-rule);padding:1.5rem 0 0}.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}}
-@media(max-width:420px){.quick-grid{grid-template-columns:1fr}.actions{align-items:stretch;flex-direction:column;gap:.5rem}.actions a{justify-content:center}}
+@media(max-width:550px){.quick-grid{grid-template-columns:1fr}.actions{align-items:stretch;flex-direction:column;gap:.5rem}.actions a{justify-content:center}}
 </style>

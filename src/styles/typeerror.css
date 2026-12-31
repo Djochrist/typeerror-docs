@@ -1,7 +1,7 @@
 /* Single type scale, inspired by GOV.UK. Helvetica/Arial are system fallbacks,
    not the restricted GDS Transport font. Rem units respect browser zoom. */
 :root{
-  --sl-font:Arial,Helvetica,sans-serif;
+  --sl-font:Figtree,Arial,Helvetica,sans-serif;
   --te-xl:3rem;--te-xl-line:3.125rem;
   --te-l:2.25rem;--te-l-line:2.5rem;
   --te-m:1.5rem;--te-m-line:1.875rem;
@@ -19,8 +19,8 @@
   --sl-content-width:48rem;
 }
 :root[data-theme='light']{
-  --sl-color-accent-low:#e0e7ff;--sl-color-accent:#4338ca;
-  --sl-color-accent-high:#312e81;--sl-color-black:#fff;
+  --sl-color-accent-low:#e0e7ff;--sl-color-accent:#3743ad;
+  --sl-color-accent-high:#293895;--sl-color-black:#fff;
   --sl-color-white:#151719;--sl-color-gray-6:#f4f4f6;
 }
 html{font-size:100%}
@@ -56,9 +56,29 @@ body:has(.te-home) .sl-container{max-width:76rem}
 }
 
 /* Explicit sizing for the homepage and document UI, including component links. */
-body .te-home,body .sl-markdown-content{font-family:Arial,Helvetica,sans-serif;font-size:var(--te-body);line-height:var(--te-body-line)}
+body .te-home,body .sl-markdown-content{font-family:var(--sl-font);font-size:var(--te-body);line-height:var(--te-body-line)}
 body .te-home .quick-grid a,body .te-home .guide strong,body .te-home .guide span span{font-size:var(--te-body);line-height:var(--te-body-line)}
 body .te-home .actions a{font-size:var(--te-body);line-height:var(--te-body-line)}
 body .te-home .te-hero h1{font-size:var(--te-xl);line-height:var(--te-xl-line)}
 body .te-home h2{font-size:var(--te-l);line-height:var(--te-l-line)}
 body .te-home .te-hero .lead{font-size:var(--te-m);line-height:var(--te-m-line)}
+
+@font-face{font-family:Figtree;src:url('/typeerror-docs/fonts/Figtree-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url('/typeerror-docs/fonts/Figtree-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:Figtree;src:url('/typeerror-docs/fonts/Figtree-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+:root{--sl-color-bg-nav:var(--sl-color-black);--sl-font-system:var(--sl-font);--sl-nav-height:4.5rem}
+header.header{border-bottom:3px solid var(--sl-color-accent)}
+body :is(h1,h2,h3,h4,h5,h6,a,p,button,input,select,textarea,summary,li,table,label){font-family:var(--sl-font)}
+body :is(#_top,.te-home .te-hero h1){font-weight:800}
+body .sl-markdown-content :is(h2,h3),body .te-home h2{font-weight:800}
+body a:hover{text-decoration-thickness:3px}
+body :is(a,button,select,summary,input):focus-visible{outline:3px solid #121329;box-shadow:0 0 0 6px #ffdd54;outline-offset:0}
+body .sl-markdown-content a:not(.sl-link-button){text-decoration-line:underline}
+@media(max-width:49.99rem){:root{--sl-nav-height:6.5rem;--sl-nav-pad-y:.25rem}}
+/* The splash page already supplies the visible heading. */
+body:has(.te-home) main>.content-panel:first-child{display:none}
+body:has(.te-home) main>.content-panel:has(.te-home){padding-top:0;border-top:0}
+body:has(.te-home) .te-hero{background:#171f38;border-top:0;box-shadow:0 0 0 100vmax #171f38;clip-path:inset(0 -100vmax)}
+body:has(.te-home) .te-hero .primary:focus-visible{outline-color:#171f38}
+body .te-home .quick-grid a:hover,body .te-home .guide:hover strong{text-decoration-thickness:3px}
+body .sidebar-content a[aria-current=page]{background:#303a92;color:#fff}

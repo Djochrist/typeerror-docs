@@ -7,7 +7,7 @@ const base=origin+'/typeerror-docs/';
 const server=spawn('npm',['run','preview','--','--host','127.0.0.1','--port','4321'],{stdio:'inherit',detached:true});
 let browser;
 const computed=async(locator)=>locator.evaluate(el=>{const s=getComputedStyle(el);return {size:s.fontSize,font:s.fontFamily,line:s.lineHeight};});
-async function checkSize(page,selector,size){const actual=await computed(page.locator(selector).first());assert.equal(actual.size,size,selector+' actual '+JSON.stringify(actual));assert.match(actual.font,/Arial/i);console.log(selector,actual);}
+async function checkSize(page,selector,size){const actual=await computed(page.locator(selector).first());assert.equal(actual.size,size,selector+' actual '+JSON.stringify(actual));assert.match(actual.font,/^Figtree/i);console.log(selector,actual);}
 try{
   let ready=false;
   for(let i=0;i<60;i++){try{if((await fetch(base)).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,500));}
@@ -17,6 +17,8 @@ try{
   await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
   for(const lang of ['','en/']){
     await page.goto(base+lang,{waitUntil:'domcontentloaded'});
+    await page.evaluate(()=>document.fonts.ready);
+    assert.equal(await page.locator('header nav a[aria-label]').count(),3);
     const icons=await page.locator('link[rel~="icon"]').evaluateAll(els=>els.map(el=>el.href));
     assert(icons.length>0,'No favicon');
     for(const url of icons){

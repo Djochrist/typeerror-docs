@@ -1,0 +1,62 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import Search from 'virtual:starlight/components/Search';
+import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+const {siteTitleHref,locale}=Astro.locals.starlightRoute;
+const en=locale==='en';
+const links=[
+  ['https://github.com/Djochrist',en?'Djochrist on GitHub':'Djochrist sur GitHub'],
+  ['https://djochristk.com/',en?'Djochrist’s website':'Site de Djochrist'],
+  ['https://typeerror.en.uptodown.com/windows/download',en?'TypeError on Uptodown (Windows)':'TypeError sur Uptodown (Windows)']
+];
+---
+<div class="topbar">
+  <a class="brand" href={siteTitleHref}>
+    <img src="/typeerror-docs/favicon.webp" alt="" width="36" height="36"/>TypeError
+  </a>
+  <div class="search print:hidden"><Search /></div>
+  <nav aria-label={en?'External links':'Liens externes'} class="print:hidden">
+    {links.map(([href,label],i)=><a href={href} title={label} aria-label={label}>
+      {i===0 ? <Icon name="github" size="1.4rem" /> :
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+        {i===1 ? <><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/></> :
+        <path stroke="none" fill="currentColor" d="m12 1 4.4 4.4L12 9.8 7.6 5.4zM1 11l4.4-4.4L12 13.2l6.6-6.6L23 11 12 22z"/>}
+      </svg>}
+    </a>)}
+  </nav>
+  <div class="preferences print:hidden"><ThemeSelect/><LanguageSelect/></div>
+</div>
+<style>
+.topbar,.brand,nav,nav a,.preferences{display:flex;align-items:center}
+.topbar{height:100%;max-width:92rem;margin:auto;gap:1rem}
+.brand{gap:.55rem;color:var(--sl-color-white);font-size:1.65rem;font-weight:800;text-decoration:none;letter-spacing:-.03em}
+.brand img{border-radius:6px}
+.search{flex:1;min-width:0}
+nav a{justify-content:center;color:var(--sl-color-accent-high);width:2.75rem;height:2.75rem}
+nav a:hover,.brand:hover{background:var(--sl-color-accent-low)}
+.preferences{border-inline-start:1px solid var(--sl-color-gray-5);padding-inline-start:1rem;gap:1rem;font-size:1rem}
+@media(max-width:62rem){
+  .topbar{gap:.6rem}
+  .search :global(button[data-open-modal]){width:2.5rem;justify-content:center;background:transparent;border:none;padding:0}
+  .search :global(button[data-open-modal] > :not(svg)){display:none}
+}
+@media(max-width:49.99rem){
+  .topbar{display:grid;grid-template-columns:auto 1fr;gap:0;align-content:center}
+  nav,.preferences{justify-self:end}
+  .preferences{padding:0;border:0}
+  .brand{font-size:1.4rem;gap:.35rem}
+  .brand img{width:1.9rem;height:1.9rem}
+  .search{grid-row:2;grid-column:1}
+  .preferences{grid-row:2;grid-column:1/-1}
+  .search{z-index:1;width:2.6rem}
+  .preferences :global(select){font-size:1rem}
+  .preferences :global(starlight-theme-select select){width:7.6rem}
+}
+@media(max-width:24rem){
+  nav a{width:2.2rem}
+  .brand{font-size:1.18rem}
+  .brand img{display:none}
+  .preferences :global(starlight-theme-select select){color:transparent;width:2.5rem;padding:0;margin:0}
+}
+</style>

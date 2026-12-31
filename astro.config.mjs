@@ -7,6 +7,7 @@ export default defineConfig({
   base: '/typeerror-docs',
   integrations: [starlight({
     title: 'TypeError',
+    components: { Header: './src/components/Header.astro' },
     head: counter ? [{ tag: 'script', attrs: {
       defer: true, src: '/typeerror-docs/stats.js', 'data-site': counter
     }}] : [],

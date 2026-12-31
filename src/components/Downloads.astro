@@ -1,7 +1,7 @@
 ---
 import snapshot from '../data/release-status.json';
 import {formats,valid} from '../lib/targets.mjs';
-const {en=false}=Astro.props;
+const {en=false,compact=false}=Astro.props;
 const base='/typeerror-docs/'+(en?'en/':'');
 const api=import.meta.env.PUBLIC_TYPEERROR_API;
 const labels=['Windows 10 / 11 x64 · EXE','Ubuntu 22.04, 24.04, 26.04 / Debian 13 x64 · DEB','Fedora 44 x64 · RPM','Linux x64 · TAR.GZ'];
@@ -10,7 +10,7 @@ const files=('releases' in snapshot?snapshot.releases:[snapshot.release]) as any
 <section class="systems" data-panel data-en={String(en)} data-api={api==='https://typeerror-api.vercel.app'?api:''} aria-label={en?'Downloads':'Téléchargements'}>
   <p role="status" data-device>{en?'Select your system below.':'Choisis ton système ci-dessous.'}</p>
   <a href={base+'installation/'}>{en?'Identify your device and install TypeError':'Identifier ton ordinateur et installer TypeError'}</a>
-  <details open>
+  <details open={!compact}>
     <summary>{en?'All official downloads':'Tous les téléchargements officiels'}</summary>
     {formats.map((target,i)=>{
       const x=files.find(f=>valid(f)&&f.target===target);

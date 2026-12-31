@@ -19,7 +19,7 @@ GitHub Pages hosts this site. When you visit or check for updates online, the ho
 
 The website also queries a release availability API hosted on Vercel. This API verifies the signed catalog and receives neither game profiles nor user accounts. The hosting provider receives technical request information, including IP addresses. See [Vercel’s privacy policy](https://vercel.com/legal/privacy-policy).
 
-We use [GoatCounter](https://www.goatcounter.com/help/privacy) on the website to count page views and clicks on the official download. A click does not confirm a completed download. Analytics run without cookies and separately from the game. The service receives the page path and title, browser information, screen width and your IP address during the connection. The counter excludes URL query parameters and the referring page from its statistics.
+We use [GoatCounter](https://www.goatcounter.com/help/privacy) on the website to count page views and clicks on official downloads and the Uptodown link. A click does not confirm a completed download. Analytics run without cookies and separately from the game. The service receives the page path and title, browser information, screen width and your IP address during the connection. The counter excludes URL query parameters and the referring page from its statistics.
 
 To disable analytics, enable **Global Privacy Control** or **Do Not Track** in a supported browser before visiting.
 
