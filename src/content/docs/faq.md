@@ -25,3 +25,11 @@ Le jeu fonctionne hors ligne. L’envoi d’un ticket ou d’un e-mail nécessit
 ## Comment personnaliser le jeu ?
 
 Les **Réglages** sont répartis en quatre groupes : apparence et accessibilité, jeu et affichage, audio, profil et données. Utilise les boutons ou les flèches pour modifier les valeurs. Tab permet de parcourir les boutons, Entrée de les activer et Échap de revenir au menu. Les volumes de la musique et des effets sont indépendants. La suppression de la progression nécessite une confirmation et reste irréversible.
+
+## Le son ou le plein écran ne fonctionne pas
+
+TypeError peut fonctionner sans périphérique audio disponible. Vérifie les volumes et le mode muet, puis les paramètres audio de ton système. Si le changement de plein écran est refusé, le jeu conserve le mode d’affichage précédent et affiche un avertissement.
+
+## Une sauvegarde a échoué
+
+Vérifie que le dossier utilisateur est accessible et dispose d’espace libre. Le jeu affiche un avertissement en cas d’échec ; la sauvegarde peut être retentée. Consulte [Progression et profil](../progress/) pour connaître les fichiers conservés.

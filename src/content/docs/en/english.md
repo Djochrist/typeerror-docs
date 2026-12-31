@@ -33,7 +33,7 @@ Read original texts about computing, with vocabulary assistance and comprehensio
 
 ## Glossary and review
 
-The glossary contains 25 topics of 20 terms each. Explore translations and take vocabulary quizzes. Chapter reviews and a final review help assess learning.
+The glossary contains 25 topics of 20 terms each. Explore translations and take multiple-choice vocabulary quizzes. Written answers are available in the grammar exercises. Chapter reviews and a final review help assess learning.
 
 Spaced reviews are offered after 1, 3, 7, 14 and 30 days of successful practice. Topics needing more practice return earlier. Lesson, advanced and vocabulary scores remain separate.
 

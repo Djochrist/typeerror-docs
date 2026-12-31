@@ -48,3 +48,5 @@ The result screen shows completed words, typing speed and accuracy. Typing music
 Type with your keyboard, use arrows to browse menus and Enter to confirm. Escape goes back or pauses according to the current screen. Prioritize accuracy before speed and adjust audio in settings.
 
 [Understand progress](../progress/) · [Learn technical English](../english/)
+
+OVERDRIVE also draws from the technical glossary to vary its waves. Changing difficulty in Settings resets typing resume positions without deleting records.

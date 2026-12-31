@@ -25,3 +25,11 @@ The game works offline. Sending an issue or email requires internet access. Prep
 ## How can I customize the game?
 
 **Settings** are divided into four groups: appearance and accessibility, game and display, audio, profile and data. Use the buttons or arrow keys to change values. Tab moves between buttons, Enter activates them and Escape returns to the menu. Music and effects have independent volumes. Deleting progress requires confirmation and cannot be undone.
+
+## Sound or fullscreen does not work
+
+TypeError can run without an available audio device. Check the volume and mute settings, then your operating system's audio settings. If a fullscreen change is rejected, the game retains the previous display mode and shows a warning.
+
+## A save failed
+
+Check that the user data folder is accessible and has free space. The game shows a warning when saving fails and can retry. See [Progress and profile](../progress/) for details about stored files.

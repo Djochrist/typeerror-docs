@@ -33,7 +33,7 @@ Le module de lecture propose des textes originaux en contexte informatique, avec
 
 ## Lexique et révisions
 
-Le lexique contient 25 thèmes de 20 termes. Parcours les traductions puis lance un quiz de vocabulaire. Des bilans de chapitre et un bilan général permettent d'évaluer les acquis.
+Le lexique contient 25 thèmes de 20 termes. Parcours les traductions puis lance un quiz de vocabulaire à choix multiples. Les réponses écrites sont proposées dans les exercices de grammaire. Des bilans de chapitre et un bilan général permettent d'évaluer les acquis.
 
 Le système de révision espacée propose de revoir les notions à 1, 3, 7, 14 puis 30 jours après une réussite. Une notion insuffisamment maîtrisée revient plus tôt. Les scores de leçon, de défi avancé et de vocabulaire sont distincts.
 

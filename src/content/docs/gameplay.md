@@ -48,3 +48,5 @@ L'écran de résultat indique les mots réussis, la vitesse et la précision. La
 Utilise le clavier pour saisir les mots, les flèches pour parcourir les menus et Entrée pour valider. Échap permet de revenir ou de mettre la partie en pause selon l'écran. Commence à ton rythme, regarde la cible plutôt que le clavier et privilégie la précision avant la vitesse. Tu peux ajuster le son dans les paramètres.
 
 [Comprendre ta progression](../progress/) · [Apprendre l'anglais informatique](../english/)
+
+En OVERDRIVE, des termes issus du lexique technique diversifient les vagues. Changer la difficulté dans Réglages réinitialise les positions de reprise Dactylo sans effacer tes records.
