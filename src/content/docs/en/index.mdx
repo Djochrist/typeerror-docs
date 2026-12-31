@@ -4,13 +4,17 @@ template: splash
 hero:
   tagline: "Two independent experiences in one free desktop game: arcade typing and a complete technical English course. Play offline and progress at your own pace."
   actions:
+    - text: "Watch trailer"
+      link: "#video"
+      icon: right-arrow
     - text: "Downloads"
       link: /typeerror-docs/en/downloads/
-      icon: right-arrow
+      variant: secondary
     - text: "Installation guide"
       link: /typeerror-docs/en/installation/
       variant: secondary
 ---
+import Media from '../../../components/Media.astro';
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 ## Choose your path
@@ -19,6 +23,10 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
   <LinkCard title="01 · Arcade typing" description="Four levels of ten waves and endless OVERDRIVE. Improve speed, accuracy and technical vocabulary." href="/typeerror-docs/en/gameplay/" />
   <LinkCard title="02 · Technical English" description="Five chapters, 25 lessons, 250 questions, eight readings and 500 vocabulary terms. No timer." href="/typeerror-docs/en/english/" />
 </CardGrid>
+
+## See TypeError in action
+
+<Media en={true} />
 
 ## The game at a glance
 

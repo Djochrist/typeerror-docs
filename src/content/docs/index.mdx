@@ -4,13 +4,17 @@ template: splash
 hero:
   tagline: "Deux expériences indépendantes dans un jeu de bureau gratuit : la dactylographie arcade et un parcours complet d’anglais informatique. Joue hors ligne et progresse à ton rythme."
   actions:
+    - text: "Voir la vidéo"
+      link: "#video"
+      icon: right-arrow
     - text: "Téléchargements"
       link: /typeerror-docs/downloads/
-      icon: right-arrow
+      variant: secondary
     - text: "Guide d’installation"
       link: /typeerror-docs/installation/
       variant: secondary
 ---
+import Media from '../../components/Media.astro';
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 ## Choisis ton parcours
@@ -19,6 +23,10 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
   <LinkCard title="01 · Dactylographie arcade" description="Quatre niveaux de dix vagues et OVERDRIVE en survie illimitée. Travaille ta vitesse, ta précision et ton vocabulaire." href="/typeerror-docs/gameplay/" />
   <LinkCard title="02 · Anglais informatique" description="Cinq chapitres, 25 leçons, 250 questions, huit lectures et 500 termes de vocabulaire. Sans chronomètre." href="/typeerror-docs/english/" />
 </CardGrid>
+
+## TypeError en images
+
+<Media en={false} />
 
 ## Le jeu en un coup d’œil
 

@@ -1,3 +1,13 @@
+[![TypeError — Tape vite. Apprends l’anglais informatique.](public/media/TypeError-banniere.png)](https://djochrist.github.io/typeerror-docs/#video)
+
+<div align="center">
+
+**[▶ Voir la bande-annonce · 42 s](https://djochrist.github.io/typeerror-docs/#video)**　·　[Vidéo MP4](https://djochrist.github.io/typeerror-docs/media/typeerror.mp4)　·　[Téléchargements](https://djochrist.github.io/typeerror-docs/downloads/)　·　[English guide](https://djochrist.github.io/typeerror-docs/en/)
+
+</div>
+
+<img src="public/media/icon.png" width="64" align="left" alt="" />
+
 # TypeError — Documentation officielle / Official documentation
 
 **Tape vite. Apprends l’anglais informatique. / Type faster. Learn technical English.**
@@ -18,6 +28,24 @@ TypeError est un jeu de bureau gratuit proposant deux parcours indépendants : d
 | 40 vagues classiques / regular waves | 25 leçons / lessons |
 | OVERDRIVE : survie illimitée / endless survival | 250 questions, 500 termes / terms |
 | Records, vitesse, précision / speed and accuracy | 8 lectures / readings, révisions / reviews |
+
+## Du premier mot au record personnel
+
+| [![Clavier et mots en chute](public/media/arcade.svg)](https://djochrist.github.io/typeerror-docs/gameplay/) | [![Livre ouvert sur une traduction](public/media/english.svg)](https://djochrist.github.io/typeerror-docs/english/) | [![Courbe de progression](public/media/progress.svg)](https://djochrist.github.io/typeerror-docs/progress/) |
+| :--- | :--- | :--- |
+| **Dactylo** · Tape les mots avant qu’ils touchent le bas de l’écran. | **Anglais** · Lis une consigne, réponds et découvre la correction. | **Progression** · Compare ta précision et ta vitesse au fil des parties. |
+
+## Six écrans du jeu / Screenshots
+
+Clique sur une capture pour l’ouvrir en Full HD. La bande-annonce utilise des effets visuels et sonores renforcés au montage.
+
+| 01 · Menu principal | 02 · Dactylo |
+| :--- | :--- |
+| [![Menu](public/media/01-Menu.png)](public/media/01-Menu.png) | [![KERNEL en pleine partie](public/media/02-Dactylo.png)](public/media/02-Dactylo.png) |
+| **03 · Choix du niveau** | **04 · Anglais informatique** |
+| [![Cinq niveaux](public/media/03-Niveaux.png)](public/media/03-Niveaux.png) | [![Leçons](public/media/04-Anglais.png)](public/media/04-Anglais.png) |
+| **05 · Questionnaire interactif** | **06 · Statistiques et progression** |
+| [![Correction expliquée](public/media/05-Questionnaire.png)](public/media/05-Questionnaire.png) | [![Profil](public/media/06-Progression.png)](public/media/06-Progression.png) |
 
 ## Licence / License
 
