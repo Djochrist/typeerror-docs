@@ -22,7 +22,7 @@ jobs:
       - run: npm --prefix scripts/catalog run snapshot
       - run: npm run build
         env:
-          PUBLIC_TYPEERROR_API: ${{ vars.PUBLIC_TYPEERROR_API || 'https://typeerror-api.vercel.app' }}
+          PUBLIC_TYPEERROR_API: https://typeerror-backend.vercel.app
           GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
       - name: Locate the runner’s preinstalled Chrome
         run: echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
