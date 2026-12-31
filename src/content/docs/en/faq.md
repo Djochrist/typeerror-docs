@@ -41,3 +41,9 @@ No. Typing is an arcade game with falling words and a 90% wave goal. English is 
 ## Can I choose OVERDRIVE immediately?
 
 Yes. All five levels are directly accessible. See [Levels and difficulty](../levels/).
+
+## How do I update TypeError?
+
+In the official Windows edition, open **Help → Vérifier les mises à jour** (Check for updates). Your browser checks the official Uptodown channel and compares your installed version with available releases. If a newer release exists, you can choose to download the installer. The game does not download or install files automatically. Close the game and back up your profile before installation. Verify the file's origin and SHA-256 digest; the catalog is signed during publication, but the web page does not itself verify the GPG signature.
+
+[Check official updates](https://djochrist.github.io/software-releases/typeerror/).
