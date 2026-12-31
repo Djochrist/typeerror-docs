@@ -2,7 +2,7 @@
    not the restricted GDS Transport font. Rem units respect browser zoom. */
 :root{
   --sl-font:Arial,Helvetica,sans-serif;
-  --te-xl:3.5rem;--te-xl-line:3.75rem;
+  --te-xl:3rem;--te-xl-line:3.125rem;
   --te-l:2.25rem;--te-l-line:2.5rem;
   --te-m:1.5rem;--te-m-line:1.875rem;
   --te-body:1.1875rem;--te-body-line:1.5625rem;

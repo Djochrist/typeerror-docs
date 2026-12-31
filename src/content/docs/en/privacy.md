@@ -13,6 +13,8 @@ On Windows, `profil.json` and `profil.json.bak` are in `%APPDATA%\TypeError`. Th
 
 ## Website, updates and downloads
 
+Linux profiles are stored in `~/.local/share/TypeError/`. On Windows and Linux x64, automatic checking is optional and off by default. If enabled, the game may contact GitHub Pages at startup once a day without sending your profile. Viewing an update opens a page with your platform and installed version.
+
 GitHub Pages hosts this site. When you visit or check for updates online, the host receives technical data including your IP address to deliver and secure the service. Checking for updates does not install anything automatically. See [GitHub’s privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
 The website also queries a release availability API hosted on Vercel. This API verifies the signed catalog and receives neither game profiles nor user accounts. The hosting provider receives technical request information, including IP addresses. See [Vercel’s privacy policy](https://vercel.com/legal/privacy-policy).

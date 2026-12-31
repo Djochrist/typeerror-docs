@@ -26,6 +26,8 @@
       const link = e.target.closest?.('a[href]');
       if (link?.hostname === 'github.com' && /^\/Djochrist\/software-releases\/releases\/download\/typeerror-uptodown-v[0-9.]+\/typeerror-uptodown-v[0-9.]+-windows-x64-10\.exe$/.test(link.pathname))
         gc.count({ path: 'download-windows', event: true });
+      if (link?.hostname === 'github.com' && link.pathname.startsWith('/Djochrist/software-releases/releases/download/typeerror-linux-v'))
+        gc.count({ path: 'download-linux', event: true });
     });
   };
   document.head.append(script);

@@ -88,11 +88,13 @@ Node.js 24 · `npm install` · `npm run dev` · `npm run build`.
 
 Le workflow Documentation publie le site bilingue Astro + Starlight sur GitHub Pages. Le dépôt contient uniquement la documentation publique. / This repository contains public documentation only.
 
-## Publication Windows et statistiques
+## Publication Windows, Linux et statistiques
 
 Dans Settings → Secrets and variables → Actions → Variables, définir les variables de dépôt souhaitées, puis relancer Documentation sur main.
 
-- `PUBLIC_TYPEERROR_API` peut définir l’origine HTTPS de l’API. Par défaut, le workflow utilise https://typeerror-api.vercel.app. Le téléchargement n’apparaît que pour une version officielle validée dans le catalogue signé.
-- `GOATCOUNTER_CODE` contient uniquement le sous-domaine public du compte GoatCounter, sans clé privée. Le code par défaut est `typeerror`. Le tableau de bord distingue les vues par chemin et les clics de téléchargement (événement `download-windows`). Un clic n’est pas un téléchargement terminé.
+- `PUBLIC_TYPEERROR_API` active l’origine officielle autorisée. Par défaut, le workflow utilise https://typeerror-api.vercel.app. Le téléchargement n’apparaît que pour une version officielle validée dans le catalogue signé.
+- `GOATCOUNTER_CODE` contient uniquement le sous-domaine public du compte GoatCounter, sans clé privée. Le code par défaut est `typeerror`. Le tableau de bord distingue les vues par chemin et les clics de téléchargement (événements `download-windows` et `download-linux`). Un clic n’est pas un téléchargement terminé.
 
 Le compteur ignore Do Not Track et Global Privacy Control. Le navigateur contacte GoatCounter sans cookie créé par le script, sans paramètres de recherche ni URL de provenance. Le service reçoit les données techniques de la requête, dont l’adresse IP. Voir la politique de confidentialité sur la page privacy.
+
+Le composant Downloads utilise le catalogue Windows officiel et le catalogue Linux signé séparément. Voir LINUX.md dans Djochrist/software-releases. Aucun lien n’est construit avec une URL libre. Le navigateur utilise ses propres indications de plateforme pour ordonner les formats. Les versions historiques restent exclues. Les clics GoatCounter download-linux et download-windows sont distincts des téléchargements GitHub Releases. Le snapshot est renouvelé à la construction du site. Relancer le workflow Documentation après une livraison signée pour actualiser les pages sans JavaScript.

@@ -5,35 +5,38 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
-      - run: npm install --no-audit --no-fund
-      - run: npm --prefix backend install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
+      - run: npm --prefix backend ci --no-audit --no-fund
       - run: npm --prefix backend test
       - run: npm --prefix backend run snapshot
       - run: npm run build
         env:
           PUBLIC_TYPEERROR_API: ${{ vars.PUBLIC_TYPEERROR_API || 'https://typeerror-api.vercel.app' }}
           GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
-      - run: npx playwright install --with-deps chromium
+      - name: Locate the runner’s preinstalled Chrome
+        run: echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
       - run: npm run test:site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
   deploy:
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

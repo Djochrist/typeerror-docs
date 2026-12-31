@@ -1,5 +1,11 @@
-import {writeFile} from 'node:fs/promises';
+import {writeFile,readFile} from 'node:fs/promises';
 import {verifiedRelease} from './lib/releases.mjs';
-let result;
-try{result=await verifiedRelease()}catch{result={release:null,status:'unavailable'};console.warn('Verified catalog temporarily unavailable. Download disabled.')}
-await writeFile(new URL('../src/data/release-status.json',import.meta.url),JSON.stringify(result)+'\n');
+const path=new URL('../src/data/release-status.json',import.meta.url);
+const old=JSON.parse(await readFile(path,'utf8'));
+try{
+  const result=await verifiedRelease();
+  if(result.linuxStatus==='unavailable'&&old.linuxStatus==='available')throw Error('Partial result');
+  await writeFile(path,JSON.stringify(result)+'\n');
+}catch{
+  console.warn('No fresh verified catalog. Retaining the committed snapshot.');
+}

@@ -1,0 +1,91 @@
+---
+import snapshot from '../data/release-status.json';
+import {formats,valid} from '../../backend/lib/targets.mjs';
+const {en=false}=Astro.props;
+const base='/typeerror-docs/'+(en?'en/':'');
+const api=import.meta.env.PUBLIC_TYPEERROR_API;
+const labels=['Windows 10 / 11 x64 · EXE','Ubuntu 22.04, 24.04, 26.04 / Debian 13 x64 · DEB','Fedora 44 x64 · RPM','Linux x64 · TAR.GZ'];
+const files=('releases' in snapshot?snapshot.releases:[snapshot.release]) as any[];
+---
+<section class="systems" data-panel data-en={String(en)} data-api={api==='https://typeerror-api.vercel.app'?api:''} aria-label={en?'Downloads':'Téléchargements'}>
+  <p role="status" data-device>{en?'Select your system below.':'Choisis ton système ci-dessous.'}</p>
+  <a href={base+'installation/'}>{en?'Identify your device and install TypeError':'Identifier ton ordinateur et installer TypeError'}</a>
+  <details open>
+    <summary>{en?'All official downloads':'Tous les téléchargements officiels'}</summary>
+    {formats.map((target,i)=>{
+      const x=files.find(f=>valid(f)&&f.target===target);
+      return <div data-target={target} data-v={x?.version||''}>
+        <strong>{labels[i]}</strong>
+        <p data-wait hidden={!!x}>{en?'Not yet published':'Pas encore publié'}</p>
+        <div data-file hidden={!x}>
+          <a href={x?.url} data-download>{x?.url.split('/').pop()}</a>
+          <p>SHA-256 <code>{x?.sha256}</code></p>
+        </div>
+      </div>
+    })}
+    <p>macOS · {en?'No official package available':'Aucun paquet officiel disponible'}</p>
+  </details>
+  <p>{en?'Desktop only. Android and iOS are not supported.':'Ordinateur uniquement. Android et iOS ne sont pas pris en charge.'}</p>
+</section>
+<script>
+  import {device} from '../../backend/lib/device.mjs';
+  import {valid} from '../../backend/lib/targets.mjs';
+  for(const panel of document.querySelectorAll<HTMLElement>('[data-panel]')){
+    const en=panel.dataset.en==='true';
+    const rows=Array.from(panel.querySelectorAll<HTMLElement>('[data-target]'));
+    let id='unknown';
+    function show(){
+      const row=rows.find(r=>r.dataset.target===id);
+      const text=panel.querySelector<HTMLElement>('[data-device]')!;
+      if(row){
+        const ready=!!row.dataset.v;
+        text.textContent=(ready?(en?'Recommended file':'Fichier recommandé'):(en?'Matching format, not published yet':'Format correspondant, en attente de publication'))+' · '+row.querySelector('strong')!.textContent;
+        row.dataset.match='true';
+        panel.querySelector('summary')!.after(row);
+      }else{
+        const messages:Record<string,string[]>={
+          windows:['Windows détecté. Vérifie la version et le type de processeur.','Windows detected. Check your version and processor type.'],
+          arm:['Processeur ARM détecté. Aucun paquet ARM disponible.','ARM processor detected. No ARM package is available.'],
+          linux:['Linux détecté. Vérifie la distribution et le processeur.','Linux detected. Check your distribution and processor.'],
+          linux64:['Linux x64 détecté. Vérifie le nom et la version de ta distribution.','Linux x64 detected. Check your distribution name and version.'],
+          mac:['Aucune version macOS disponible pour Intel ou Apple Silicon.','No macOS release for Intel or Apple Silicon.'],
+          unknown:['Choisis ton système ci-dessous.','Select your system below.']
+        };
+        const msg=messages[id]||['Ouvre cette page sur un ordinateur pour installer TypeError.','Open this page on a computer to install TypeError.'];
+        text.textContent=msg[en?1:0];
+      }
+    }
+    const hints=(navigator as any).userAgentData;
+    async function detect(){
+      let info:any={};
+      try{info=await hints?.getHighEntropyValues(['architecture','bitness','platformVersion'])||{}}catch{}
+      id=device(navigator.userAgent,hints?.platform||navigator.platform,info.architecture,info.bitness,navigator.maxTouchPoints,info.platformVersion);
+      show();
+    }
+    detect();
+    if(panel.dataset.api)fetch(panel.dataset.api+'/api/releases',{signal:AbortSignal.timeout(4500),credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'})
+    .then(r=>{if(!r.ok)throw Error('API');return r.json()}).then(data=>{
+      for(const file of data.releases??[data.release]){
+        if(!valid(file))continue;
+        const row=rows.find(r=>r.dataset.target===file.target)!;
+        if(row.dataset.v&&row.dataset.v.localeCompare(file.version,'en',{numeric:true})>=0)continue;
+        const a=row.querySelector('a')!;
+        a.href=file.url;a.textContent=file.url.split('/').pop();
+        row.querySelector('code')!.textContent=file.sha256;
+        row.dataset.v=file.version;
+        row.querySelector<HTMLElement>('[data-wait]')!.hidden=true;
+        row.querySelector<HTMLElement>('[data-file]')!.hidden=false;
+      }
+      show();
+    }).catch(()=>{});
+  }
+</script>
+<style>
+.systems{overflow-wrap:anywhere}
+.systems [data-target]{padding:.65rem 0;border-bottom:1px solid var(--sl-color-gray-5)}
+.systems [data-match]{border-inline-start:4px solid var(--sl-color-accent);padding-inline-start:.8rem}
+.systems [data-wait],.systems code{font-size:var(--te-small);margin:0}
+.systems summary{cursor:pointer;font-weight:700}
+.systems a{text-decoration:underline}
+.systems [hidden]{display:none!important}
+</style>

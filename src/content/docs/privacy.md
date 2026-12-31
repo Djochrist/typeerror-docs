@@ -13,6 +13,8 @@ Sous Windows, les fichiers `profil.json` et `profil.json.bak` se trouvent dans `
 
 ## Site, mises à jour et téléchargements
 
+Sur Linux, le profil se trouve dans `~/.local/share/TypeError/`. Sur Windows et Linux x64, la recherche automatique est facultative et désactivée au départ. Si tu l’actives, le jeu peut contacter GitHub Pages au démarrage une fois par jour sans transmettre ton profil. « Voir la mise à jour » ouvre une page avec la plateforme et la version installée.
+
 Le site est hébergé sur GitHub Pages. Quand tu consultes le site ou vérifies les mises à jour en ligne, l’hébergeur reçoit des données techniques, dont ton adresse IP, pour fournir et sécuriser le service. La vérification des versions ne lance aucune installation automatique. Consulte la [politique de GitHub](https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement).
 
 Le site consulte également une API de disponibilité hébergée sur Vercel. Cette API vérifie le catalogue signé et ne reçoit ni profil de jeu ni compte utilisateur. L’hébergeur reçoit les données techniques de la requête, notamment l’adresse IP. Consulte la [politique de Vercel](https://vercel.com/legal/privacy-policy).
