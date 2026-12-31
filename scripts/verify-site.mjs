@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {spawn} from 'node:child_process';
 import {chromium} from 'playwright';
 const origin='http://127.0.0.1:4321';
+const officialApi='https://typeerror-backend.vercel.app';
 const base=origin+'/typeerror-docs/';
 const server=spawn('npm',['run','preview','--','--host','127.0.0.1','--port','4321'],{stdio:'inherit',detached:true});
 let browser;
@@ -38,19 +39,21 @@ try{
     await checkSize(page,'.te-home .quick-grid a','19px');
     assert.match(await page.locator('[data-total]').innerText(),/^[0-9]+$/);
     await page.route('https://api.github.com/repos/Djochrist/typeerror-docs/issues?*',route=>route.fulfill({json:[{number:4,labels:[{name:'avis'}],user:{login:'test'},title:'Test',body:'<img src=x>'}]}));
-    await page.route('**/api/downloads',route=>route.fulfill({json:{counts:{legacy:11,'linux-amd64-deb':3},checkedAt:'2099-01-01T00:00:00Z'}}));
+    await page.route(officialApi+'/api/downloads',route=>route.fulfill({json:{counts:{legacy:11,'linux-amd64-deb':3},checkedAt:'2099-01-01T00:00:00Z'}}));
     const exe='https://github.com/Djochrist/software-releases/releases/download/typeerror-uptodown-v1.0.0/typeerror-uptodown-v1.0.0-windows-x64-10.exe';
-    await page.route('**/api/releases',route=>route.fulfill({json:{releases:[{target:'windows-x64-10',version:'1.0.0',sha256:'a'.repeat(64),url:exe}]}}));
+    await page.route(officialApi+'/api/releases',route=>route.fulfill({json:{releases:[{target:'windows-x64-10',version:'1.0.0',sha256:'a'.repeat(64),url:exe}]}}));
     await page.goto(base+lang+'downloads/',{waitUntil:'networkidle'});
     assert.equal(await page.locator('[data-messages] article p').innerText(),'<img src=x>');
     assert.equal(await page.locator('[data-messages] img').count(),0);
-    if(await page.locator('[data-panel]').getAttribute('data-api')){
+    assert.equal(await page.locator('[data-panel]').getAttribute('data-api'),officialApi,'Incorrect production API origin');
+    assert.equal(await page.locator('[data-stats]').getAttribute('data-api'),officialApi,'Incorrect counter API origin');
+    {
       assert.equal(await page.locator('[data-total]').innerText(),'14');
       assert.equal(await page.locator('a[data-download]').first().getAttribute('href'),exe);
       assert.equal(await page.locator('.external a').getAttribute('href'),listing);
     }
-    await page.unroute('**/api/downloads');
-    await page.unroute('**/api/releases');
+    await page.unroute(officialApi+'/api/downloads');
+    await page.unroute(officialApi+'/api/releases');
     await page.goto(base+lang+'installation/',{waitUntil:'domcontentloaded'});
     await checkSize(page,'#_top','48px');
     await checkSize(page,'.sl-markdown-content h2','36px');
