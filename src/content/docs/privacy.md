@@ -1,0 +1,26 @@
+---
+title: Politique de confidentialité
+description: Données du jeu TypeError, statistiques du site et moyens de contact.
+---
+
+Cette politique concerne le jeu TypeError et son site officiel, édités par Djochristk. Pour toute question sur tes données, écris à [jeutypeerror@gmail.com](mailto:jeutypeerror@gmail.com).
+
+## Jouer hors ligne et effacer ton profil
+
+Tu peux jouer sans compte et sans connexion. Pour reprendre tes parties et adapter les révisions, TypeError conserve sur ton appareil ton pseudonyme, tes réglages, ta progression, tes scores, tes statistiques de frappe, tes erreurs et tes échéances de révision. Le jeu ne transmet pas ton profil à GoatCounter.
+
+Sous Windows, les fichiers `profil.json` et `profil.json.bak` se trouvent dans `%APPDATA%\TypeError`. Ils restent sur l’appareil après désinstallation. Pour supprimer ta progression, ouvre **Réglages → Effacer ma progression** et saisis **EFFACER**. Le jeu remplace le profil et supprime les anciennes sauvegardes de secours. Il conserve les réglages de base. Supprime séparément les copies que tu as faites ailleurs.
+
+## Site, mises à jour et téléchargements
+
+Le site est hébergé sur GitHub Pages. Quand tu consultes le site ou vérifies les mises à jour en ligne, l’hébergeur reçoit des données techniques, dont ton adresse IP, pour fournir et sécuriser le service. La vérification des versions ne lance aucune installation automatique. Consulte la [politique de GitHub](https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement).
+
+Nous utilisons [GoatCounter](https://www.goatcounter.com/help/privacy) sur le site pour mesurer les pages consultées et les clics vers Uptodown. Un clic ne prouve pas qu’un téléchargement a abouti. La mesure fonctionne sans cookies et reste distincte du jeu. Le service reçoit notamment le chemin et le titre de la page, des informations sur le navigateur, la largeur de l’écran et l’adresse IP lors de la connexion. Le compteur exclut les paramètres de l’URL et la page d’origine de ses statistiques.
+
+Pour désactiver cette mesure, active **Global Privacy Control** ou **Do Not Track** dans un navigateur compatible avant d’ouvrir le site.
+
+Si tu suis un lien vers Uptodown ou un autre service, sa propre politique s’applique.
+
+## Assistance et demandes relatives aux données
+
+Les tickets GitHub sont publics. N’y joins ni sauvegarde ni renseignement personnel. Par e-mail, nous utilisons ton adresse et le contenu du message pour traiter ta demande. Pour demander l’accès, la correction ou la suppression des données que nous détenons, utilise le contact ci-dessus. Nous ne pouvons pas effacer à distance ton profil local.

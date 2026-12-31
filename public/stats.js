@@ -1,22 +1,32 @@
 (() => {
-  if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+  if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl ||
+      location.hostname !== 'djochrist.github.io' || document.querySelector('script[data-goatcounter]')) return;
   const site = document.currentScript.dataset.site;
   if (!/^[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$/.test(site)) return;
-  const count = (path, event = false) => {
-    const params = new URLSearchParams({ p: path, r: '' });
-    if (event) params.set('e', 'true');
-    const beacon = new Image();
-    beacon.referrerPolicy = 'no-referrer';
-    beacon.src = 'https://' + site + '.goatcounter.com/count?' + params;
+  const script = document.createElement('script');
+  script.dataset.goatcounter = 'https://' + site + '.goatcounter.com/count';
+  script.dataset.goatcounterSettings = JSON.stringify({ no_onload: true, no_events: true });
+  script.async = true;
+  script.referrerPolicy = 'no-referrer';
+  script.src = 'https://gc.zgo.at/count.js';
+  script.onload = () => {
+    const gc = window.goatcounter;
+    if (!gc?.get_data || !gc.count) return;
+    // Strip query strings and external referrers before building the beacon.
+    const getData = gc.get_data;
+    gc.get_data = vars => ({ ...getData(vars), q: '', r: '' });
+    const view = () => {
+      if (document.visibilityState !== 'visible') return;
+      document.removeEventListener('visibilitychange', view);
+      gc.count({ path: location.pathname });
+    };
+    document.addEventListener('visibilitychange', view);
+    view();
+    document.addEventListener('click', e => {
+      const link = e.target.closest?.('a[href]');
+      if (link?.hostname.endsWith('.uptodown.com'))
+        gc.count({ path: 'uptodown-windows', event: true });
+    });
   };
-  const notice = document.createElement("small");
-  notice.textContent = document.documentElement.lang.startsWith("fr")
-    ? "GoatCounter mesure les vues et les clics vers Uptodown sans cookies. Do Not Track et Global Privacy Control désactivent cette mesure."
-    : "GoatCounter measures page views and clicks to Uptodown without cookies. Do Not Track and Global Privacy Control disable measurement.";
-  document.querySelector("footer")?.append(notice);
-  count(location.pathname);
-  document.addEventListener('click', (e) => {
-    const link = e.target.closest?.('a[href]');
-    if (link?.hostname.endsWith('.uptodown.com')) count('uptodown-windows', true);
-  });
+  document.head.append(script);
 })();

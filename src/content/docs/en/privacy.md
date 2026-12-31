@@ -1,0 +1,26 @@
+---
+title: Privacy policy
+description: TypeError game data, website analytics and contact information.
+---
+
+This policy covers the TypeError game and its official website, published by Djochristk. For privacy questions, contact [jeutypeerror@gmail.com](mailto:jeutypeerror@gmail.com).
+
+## Offline play and profile deletion
+
+You can play offline without an account. To resume games and schedule reviews, TypeError stores your nickname, settings, progress, scores, typing statistics, errors and review dates on your device. The game does not send your profile to GoatCounter.
+
+On Windows, `profil.json` and `profil.json.bak` are in `%APPDATA%\TypeError`. They remain after uninstalling. To delete progress, open **Réglages → Effacer ma progression** and type **EFFACER**. The game replaces the profile and removes old recovery files while keeping basic settings. Delete any copies you made elsewhere separately.
+
+## Website, updates and downloads
+
+GitHub Pages hosts this site. When you visit or check for updates online, the host receives technical data including your IP address to deliver and secure the service. Checking for updates does not install anything automatically. See [GitHub’s privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+We use [GoatCounter](https://www.goatcounter.com/help/privacy) on the website to count page views and clicks to Uptodown. A click does not confirm a completed download. Analytics run without cookies and separately from the game. The service receives the page path and title, browser information, screen width and your IP address during the connection. The counter excludes URL query parameters and the referring page from its statistics.
+
+To disable analytics, enable **Global Privacy Control** or **Do Not Track** in a supported browser before visiting.
+
+When you follow a link to Uptodown or another service, its own privacy policy applies.
+
+## Support and privacy requests
+
+GitHub issues are public. Do not attach save files or personal information. For email support, we use your address and message to handle your request. To request access, correction or deletion of data we hold, use the contact above. We cannot erase a local profile remotely.
