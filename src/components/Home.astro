@@ -1,0 +1,88 @@
+---
+import Media from './Media.astro';
+import Windows from './Windows.astro';
+const {en=false}=Astro.props;
+const base='/typeerror-docs/'+(en?'en/':'');
+const links=en?[
+ ['Download TypeError','downloads'],['Install on Windows','installation'],['Typing rules','gameplay'],
+ ['Technical English','english'],['Levels and difficulty','levels'],['Help and answers','faq']
+]:[
+ ['Télécharger TypeError','downloads'],['Installer sous Windows','installation'],['Règles du Dactylo','gameplay'],
+ ['Anglais informatique','english'],['Niveaux et difficulté','levels'],['Aide et réponses','faq']
+];
+const guides=en?[
+ ['Arcade typing','Four levels of ten waves and an endless survival mode.','gameplay'],
+ ['Technical English','Five chapters, 25 lessons, 250 questions, eight readings and 500 terms.','english'],
+ ['Progress and records','Personal scores, typing speed and learning history saved locally.','progress'],
+ ['Settings and accessibility','Adjust sound, display and difficulty.','settings']
+]:[
+ ['Dactylographie arcade','Quatre niveaux de dix vagues et un mode de survie illimitée.','gameplay'],
+ ['Anglais informatique','Cinq chapitres, 25 leçons, 250 questions, huit lectures et 500 termes.','english'],
+ ['Progression et records','Scores, vitesse de frappe et historique conservés sur ton appareil.','progress'],
+ ['Réglages et accessibilité','Personnalise le son, l’affichage et la difficulté.','settings']
+];
+---
+<div class="te-home">
+  <section class="te-hero">
+    <div class="hero-copy">
+      <p class="eyebrow">{en?'Free desktop game':'Jeu de bureau gratuit'}</p>
+      <h1>{en?'Type faster. Learn technical English.':'Tape vite. Apprends l’anglais informatique.'}</h1>
+      <p class="lead">{en?'Two independent learning paths. Improve your typing and build your computing vocabulary, at your own pace.':'Deux parcours indépendants pour améliorer ta maîtrise du clavier et développer ton vocabulaire informatique, à ton rythme.'}</p>
+      <div class="actions"><a class="primary" href={base+'downloads/'}>{en?'Download TypeError':'Télécharger TypeError'}</a><a class="secondary" href="#video">{en?'Watch the trailer':'Voir la bande-annonce'}</a></div>
+      <p class="meta">{en?'Windows 10 and 11 · 64-bit · Offline play':'Windows 10 et 11 · 64 bits · Jeu hors ligne'}</p>
+    </div>
+    <img class="hero-shot" src="/typeerror-docs/media/02-Dactylo.png" width="1920" height="1080" alt={en?'Actual TypeError typing gameplay':'Partie réelle de Dactylo dans TypeError'} fetchpriority="high"/>
+  </section>
+  <section class="quick">
+    <h2>{en?'Most useful links':'Accès rapides'}</h2>
+    <div class="quick-grid">{links.map(([label,path])=><a href={base+path+'/'}><span class="arrow" aria-hidden="true"></span>{label}</a>)}</div>
+  </section>
+  <section class="split">
+    <div>
+      <h2>{en?'Explore TypeError':'Découvrir TypeError'}</h2>
+      {guides.map(([title,desc,path])=><a class="guide" href={base+path+'/'}><span><strong>{title}</strong><span>{desc}</span></span><span class="chevron" aria-hidden="true"></span></a>)}
+    </div>
+    <aside><h2>{en?'Current release':'Version actuelle'}</h2><Windows en={en} compact={true}/><h3>{en?'Need help?':'Besoin d’aide ?'}</h3><p>{en?'Find answers or report an issue.':'Consulte les réponses ou signale un problème.'}</p><a href={base+'support/'}>{en?'Contact and support':'Contact et assistance'}</a></aside>
+  </section>
+  <section class="facts" aria-label={en?'Game in numbers':'Le jeu en chiffres'}>
+    {[[5,en?'Typing levels':'Niveaux de dactylo'],[25,en?'Lessons':'Leçons'],[250,en?'Questions':'Questions'],[500,en?'Technical terms':'Termes techniques']].map(([num,label])=><div><strong>{num}</strong><span>{label}</span></div>)}
+  </section>
+  <section class="media"><h2>{en?'See the game':'TypeError en images'}</h2><Media en={en}/></section>
+  <footer class="site-end"><span>Copyright © 2026 Djochristk</span><a href={base+'license/'}>{en?'License':'Licence'}</a><a href={base+'privacy/'}>{en?'Privacy':'Confidentialité'}</a><a href={base+'support/'}>{en?'Contact':'Contact'}</a></footer>
+</div>
+<style>
+.te-home{--te-ink:var(--sl-color-white);--te-muted:var(--sl-color-gray-2);--te-rule:var(--sl-color-gray-5);--te-link:var(--sl-color-accent-high);max-width:76rem;margin-inline:auto;color:var(--te-ink)}
+.te-home :is(h1,h2,h3,p){margin:0}
+.te-hero{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:2rem;background:#22245b;color:#fff;padding:clamp(1.5rem,4vw,3.5rem);border-top:5px solid #818cf8}
+.te-hero .eyebrow{font-size:.85rem;font-weight:650;letter-spacing:.055em;margin-bottom:1rem;color:#dddfff}
+.te-hero h1{font-size:clamp(2.2rem,5vw,4.1rem);font-weight:750;line-height:1.06;letter-spacing:-.045em;color:white}
+.te-hero .lead{font-size:1.1rem;line-height:1.6;color:#eeeefe;margin-top:1.3rem;max-width:39rem}
+.hero-shot{display:block;width:100%;height:auto;border:1px solid #9294c0;box-shadow:0 12px 26px #10113735}
+.actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.6rem;align-items:center}
+.actions a{display:inline-flex;align-items:center;padding:.7rem 1.1rem;min-height:44px;font-weight:750;text-decoration:none;line-height:1.3}
+.actions .primary{background:#fff;color:#252653;box-shadow:0 3px 0 #aaaed9}
+.actions .primary:hover{background:#e8e9ff}
+.actions .secondary{color:white;text-decoration:underline;text-underline-offset:4px}
+.te-hero .meta{font-size:.86rem;color:#e0e1fb;margin-top:1.25rem}
+.te-home h2{font-size:clamp(1.55rem,3vw,2.15rem);font-weight:750;letter-spacing:-.025em;line-height:1.2;margin-bottom:1.4rem}
+.quick,.split,.media{padding:2.4rem 0;border-bottom:3px solid var(--sl-color-accent)}
+.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem 2rem}
+.quick-grid a{display:flex;align-items:center;gap:.8rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--te-link);line-height:1.4}
+.arrow{flex:none;width:1.8rem;height:1.8rem;background:var(--sl-color-accent-low);position:relative;border-radius:50%}
+.arrow:after{content:'';position:absolute;width:.48rem;height:.48rem;transform:rotate(-45deg);border-right:2px solid var(--te-link);border-bottom:2px solid var(--te-link);top:.62rem;left:.58rem}
+.split{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:3rem}
+.guide{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0;border-top:1px solid var(--te-rule);color:var(--te-ink);text-decoration:none}
+.guide strong{color:var(--te-link);font-size:1.1rem;text-decoration:underline;text-underline-offset:3px}
+.guide span span{display:block;margin-top:.35rem;color:var(--te-muted);font-size:.95rem;line-height:1.5}
+.chevron{width:.55rem;height:.55rem;flex:none;border-right:2px solid var(--te-link);border-top:2px solid var(--te-link);transform:rotate(45deg)}
+.split aside{border-left:1px solid var(--te-rule);padding-left:2rem}
+.split aside h3{margin-top:1.5rem;font-size:1.2rem}
+.split aside p{margin:.7rem 0;color:var(--te-muted)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:1.8rem 0;border-bottom:1px solid var(--te-rule)}
+.facts div{padding:.5rem 1rem;border-inline-start:2px solid var(--sl-color-accent)}
+.facts strong{display:block;font-size:2rem;font-weight:750;line-height:1.15;color:var(--te-ink)}
+.facts span{font-size:.9rem;color:var(--te-muted)}
+.site-end{display:flex;gap:1.2rem;flex-wrap:wrap;padding:1.8rem 0;font-size:.9rem;color:var(--te-muted)}
+@media(max-width:780px){.te-hero,.split{grid-template-columns:1fr}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split aside{border-left:0;border-top:1px solid var(--te-rule);padding:1.5rem 0 0}.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}}
+@media(max-width:420px){.quick-grid{grid-template-columns:1fr}.actions{align-items:stretch;flex-direction:column;gap:.5rem}.actions a{justify-content:center}}
+</style>

@@ -10,12 +10,11 @@ export default defineConfig({
     head: counter ? [{ tag: 'script', attrs: {
       defer: true, src: '/typeerror-docs/stats.js', 'data-site': counter
     }}] : [],
-    description: 'TypeError — Jeu de dactylographie et anglais informatique / Typing game and technical English',
+    description: 'TypeError : jeu de dactylographie et anglais informatique / Typing game and technical English',
     defaultLocale: 'root',
     locales: { root: { label: 'Français', lang: 'fr' }, en: { label: 'English', lang: 'en' } },
     customCss: ['@fontsource-variable/figtree', './src/styles/typeerror.css'],
     favicon: '/typeerror.svg',
-    social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/Djochrist/typeerror-docs' }],
     sidebar: [
       { label: 'Démarrage', translations: { en: 'Getting started' }, items: ['downloads', 'installation'] },
       { label: 'Dactylographie', translations: { en: 'Typing' }, items: ['gameplay', 'levels'] },

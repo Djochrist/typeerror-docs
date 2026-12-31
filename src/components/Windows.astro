@@ -1,20 +1,41 @@
 ---
-import { LinkButton } from '@astrojs/starlight/components';
-const en = Astro.props.en;
-const url = process.env.UPTODOWN_URL?.trim();
-if (url) {
-  const target = new URL(url);
-  if (target.protocol !== 'https:' || !target.hostname.endsWith('.uptodown.com') || target.username || target.password)
-    throw new Error('Invalid UPTODOWN_URL');
-}
+import status from '../../public/release-status.json';
+const {en=false,compact=false}=Astro.props;
+const base='/typeerror-docs/'+(en?'en/':'');
+const release=status.release;
+const valid=release && /^\d+\.\d+\.\d+$/.test(release.version) && /^[a-f0-9]{64}$/.test(release.sha256) && release.url === 'https://github.com/Djochrist/software-releases/releases/download/typeerror-uptodown-v'+release.version+'/typeerror-uptodown-v'+release.version+'-windows-x64-10.exe';
+const apiUrl=import.meta.env.PUBLIC_TYPEERROR_API || '';
+const api=/^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(apiUrl)?apiUrl:'';
 ---
-<section aria-label="Windows x64">
-  <strong>Windows x64 · TypeError 1.0.0</strong>
-  {url ? <p><LinkButton href={url} icon="external">{en ? 'Download on Uptodown' : 'Télécharger sur Uptodown'}</LinkButton></p>
-    : <p>{en ? 'The installer is being checked. The official Uptodown link will appear here once the release is approved.' : 'L’installateur est en cours de vérification. Le lien officiel vers Uptodown apparaîtra ici après validation de la publication.'}</p>}
-  <a href="../installation/">{en ? 'Installation guide' : 'Guide d’installation'}</a>
+<section class="windows" data-release-panel data-en={String(en)} data-api={api} aria-label="Windows x64">
+  <strong>Windows x64 <span data-version>{valid?' · '+release.version:''}</span></strong>
+  <p data-release-status>{valid?(en?'Verified official installer.':'Installateur officiel vérifié.'):(en?'The official installer is being prepared.':'L’installateur officiel est en préparation.')}</p>
+  <a class="download" data-download hidden={!valid} href={valid?release.url:undefined}>{en?'Download the EXE':'Télécharger le fichier EXE'}</a>
+  {!compact&&<p class="digest" data-digest hidden={!valid}>SHA-256: <code>{valid?release.sha256:''}</code></p>}
+  <p><a href={base+'installation/'}>{en?'Installation guide':'Guide d’installation'}</a></p>
 </section>
+<script>
+  for(const el of document.querySelectorAll<HTMLElement>('[data-release-panel]')){
+    const api=el.dataset.api;
+    if(!api)continue;
+    const en=el.dataset.en==='true';
+    fetch(api+'/api/releases',{signal:AbortSignal.timeout(4000),credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error('API');return r.json()}).then(data=>{
+      const x=data.release;
+      if(!x||!/^\d+\.\d+\.\d+$/.test(x.version)||!/^[a-f0-9]{64}$/.test(x.sha256)||x.url!=='https://github.com/Djochrist/software-releases/releases/download/typeerror-uptodown-v'+x.version+'/typeerror-uptodown-v'+x.version+'-windows-x64-10.exe')return;
+      const link=el.querySelector<HTMLAnchorElement>('[data-download]')!;
+      const version=el.querySelector<HTMLElement>('[data-version]')!;
+      const current=version.textContent?.replace(/^\s*·\s*/,'')||'';
+      if(current && current.localeCompare(x.version,undefined,{numeric:true})>0)return;
+      version.textContent=' · '+x.version;link.href=x.url;link.hidden=false;
+      el.querySelector('[data-release-status]')!.textContent=en?'Verified official installer.':'Installateur officiel vérifié.';
+      const digest=el.querySelector<HTMLElement>('[data-digest]');if(digest){digest.querySelector('code')!.textContent=x.sha256;digest.hidden=false;}
+    }).catch(()=>{});
+  }
+</script>
 <style>
- section {border:1px solid var(--sl-color-gray-5);border-inline-start:4px solid var(--sl-color-accent);border-radius:.7rem;padding:1.4rem;}
- strong {font-size:1.35rem;color:var(--sl-color-white)}
+.windows{border-inline-start:4px solid var(--sl-color-accent);padding:.8rem 1rem;background:var(--sl-color-gray-6)}
+.windows strong{font-size:1.2rem;color:var(--sl-color-white)}
+.windows p{margin:.7rem 0;line-height:1.5}
+.download:not([hidden]){display:inline-block;padding:.7rem 1rem;color:var(--sl-color-black);background:var(--sl-color-accent-high);font-weight:700;text-decoration:none}
+.digest{overflow-wrap:anywhere;font-size:.8rem}
 </style>

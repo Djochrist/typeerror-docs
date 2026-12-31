@@ -1,0 +1,10 @@
+# TypeError API
+
+Read-only backend for the official Windows release. It verifies the signed distribution catalog and pinned public key fingerprint before returning the newest official installer. The legacy channel is ignored. No accounts, database, tracking or profile collection. The hosting provider may retain technical request logs.
+
+Run locally: `cd backend && npm install && npm test && npm start`.
+Container: `docker build -t typeerror-api backend`, then `docker run --rm -p 8080:8080 typeerror-api`.
+
+Endpoints: GET /api/health, GET /api/releases. The latter returns release:null while no signed official release exists, or HTTP 503 if verification fails.
+
+GitHub Pages builds a verified static snapshot using the same module. Configure PUBLIC_TYPEERROR_API as the HTTPS origin of a deployed Vercel API (not a path), only after the API is validated. The static site works without the API. Download binaries remain in software-releases; the backend never proxies or executes them. No keys or secrets needed.

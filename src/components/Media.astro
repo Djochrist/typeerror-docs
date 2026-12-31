@@ -9,11 +9,11 @@ const labels = en ? ['Main menu','Typing in KERNEL','Level selection','Technical
   <p><a href={base+'typeerror.mp4'} download>{en?'Download trailer':'Télécharger la vidéo'}</a> · MP4 · 42 s · {en?'Enhanced visual and sound effects':'Effets visuels et sonores renforcés au montage'}</p>
 </section>
 <div class="shots">
-  {files.map((name,i)=><a href={base+name+'.png'}><img loading="lazy" width="1920" height="1080" src={base+name+'.png'} alt={labels[i]} /><span>{labels[i]} ↗</span></a>)}
+  {files.map((name,i)=><a href={base+name+'.png'}><img loading="lazy" width="1920" height="1080" src={base+name+'.png'} alt={labels[i]} /><span>{labels[i]}</span></a>)}
 </div>
 <style>
  #video{scroll-margin-top:6rem}
- video,.shots img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--sl-color-gray-5)}
+ video,.shots img{display:block;width:100%;height:auto;border-radius:0;border:1px solid var(--sl-color-gray-5)}
  #video p{font-size:.9rem;color:var(--sl-color-gray-2)}
  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.5rem 1rem;margin:2rem 0}
  .shots a{margin:0;text-decoration:none;color:var(--sl-color-white);font-weight:600}

@@ -19,9 +19,12 @@ jobs:
         with:
           node-version: '24'
       - run: npm install --no-audit --no-fund
+      - run: npm --prefix backend install --no-audit --no-fund
+      - run: npm --prefix backend test
+      - run: npm --prefix backend run snapshot
       - run: npm run build
         env:
-          UPTODOWN_URL: ${{ vars.UPTODOWN_URL }}
+          PUBLIC_TYPEERROR_API: ${{ vars.PUBLIC_TYPEERROR_API }}
           GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
       - uses: actions/upload-pages-artifact@v3
         with:
