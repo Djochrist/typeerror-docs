@@ -21,3 +21,7 @@ Use the [bug report form](https://github.com/Djochrist/typeerror-docs/issues/new
 ## Can I request help offline?
 
 The game works offline. Sending an issue or email requires internet access. Prepare your request and submit it later.
+
+## How can I customize the game?
+
+**Settings** are divided into four groups: appearance and accessibility, game and display, audio, profile and data. Use the buttons or arrow keys to change values. Tab moves between buttons, Enter activates them and Escape returns to the menu. Music and effects have independent volumes. Deleting progress requires confirmation and cannot be undone.

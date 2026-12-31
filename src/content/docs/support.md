@@ -18,3 +18,7 @@ Les formulaires GitHub nécessitent une connexion Internet et un compte GitHub. 
 Dans le menu **Aide**, les boutons ouvrent le guide, ta messagerie ou les formulaires GitHub. Le jeu reste utilisable hors ligne. Aucun ticket ni e-mail n'est envoyé automatiquement. Sans connexion, tu peux préparer ta demande et l'envoyer plus tard.
 
 Aucun paiement n'est nécessaire pour jouer.
+
+## Soutenir le projet
+
+Le bouton **Soutenir le projet**, dans le menu Aide, ouvre cette page. Partage le guide officiel, propose des améliorations ou signale un problème. Le jeu est gratuit et aucun paiement n'est nécessaire.

@@ -18,3 +18,7 @@ GitHub forms require an internet connection and a GitHub account. Issues are pub
 The **Help** menu opens the guide, your email application or the GitHub forms. The game remains playable offline. No issue or email is sent automatically. If offline, prepare your request and submit it later.
 
 No payment is required to play.
+
+## Support the project
+
+The **Soutenir le projet** button in the game's Help menu opens the support page. Share the official guide, suggest improvements or report a problem. The game is free and no payment is required.
