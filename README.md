@@ -92,7 +92,7 @@ Le workflow Documentation publie le site bilingue Astro + Starlight sur GitHub P
 
 Dans Settings → Secrets and variables → Actions → Variables, définir les variables de dépôt souhaitées, puis relancer Documentation sur main.
 
-- `UPTODOWN_URL` contient le lien HTTPS de la fiche Windows validée sur Uptodown. Sans lien, les pages française et anglaise affichent la disponibilité en attente.
-- `GOATCOUNTER_CODE` contient uniquement le sous-domaine public du compte GoatCounter, sans clé privée. Le code par défaut est `typeerror`. Le tableau de bord distingue les vues par chemin et les clics vers Uptodown (événement `uptodown-windows`). Consulter les téléchargements effectifs dans le tableau de bord éditeur Uptodown. Ne pas additionner les clics aux téléchargements.
+- `PUBLIC_TYPEERROR_API` peut définir l’origine HTTPS de l’API. Par défaut, le workflow utilise https://typeerror-api.vercel.app. Le téléchargement n’apparaît que pour une version officielle validée dans le catalogue signé.
+- `GOATCOUNTER_CODE` contient uniquement le sous-domaine public du compte GoatCounter, sans clé privée. Le code par défaut est `typeerror`. Le tableau de bord distingue les vues par chemin et les clics de téléchargement (événement `download-windows`). Un clic n’est pas un téléchargement terminé.
 
 Le compteur ignore Do Not Track et Global Privacy Control. Le navigateur contacte GoatCounter sans cookie créé par le script, sans paramètres de recherche ni URL de provenance. Le service reçoit les données techniques de la requête, dont l’adresse IP. Voir la politique de confidentialité sur la page privacy.

@@ -15,11 +15,13 @@ On Windows, `profil.json` and `profil.json.bak` are in `%APPDATA%\TypeError`. Th
 
 GitHub Pages hosts this site. When you visit or check for updates online, the host receives technical data including your IP address to deliver and secure the service. Checking for updates does not install anything automatically. See [GitHub’s privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
-We use [GoatCounter](https://www.goatcounter.com/help/privacy) on the website to count page views and clicks to Uptodown. A click does not confirm a completed download. Analytics run without cookies and separately from the game. The service receives the page path and title, browser information, screen width and your IP address during the connection. The counter excludes URL query parameters and the referring page from its statistics.
+The website also queries a release availability API hosted on Vercel. This API verifies the signed catalog and receives neither game profiles nor user accounts. The hosting provider receives technical request information, including IP addresses. See [Vercel’s privacy policy](https://vercel.com/legal/privacy-policy).
+
+We use [GoatCounter](https://www.goatcounter.com/help/privacy) on the website to count page views and clicks on the official download. A click does not confirm a completed download. Analytics run without cookies and separately from the game. The service receives the page path and title, browser information, screen width and your IP address during the connection. The counter excludes URL query parameters and the referring page from its statistics.
 
 To disable analytics, enable **Global Privacy Control** or **Do Not Track** in a supported browser before visiting.
 
-When you follow a link to Uptodown or another service, its own privacy policy applies.
+When you follow a link to another service, its own privacy policy applies.
 
 ## Support and privacy requests
 

@@ -24,7 +24,7 @@ jobs:
       - run: npm --prefix backend run snapshot
       - run: npm run build
         env:
-          PUBLIC_TYPEERROR_API: ${{ vars.PUBLIC_TYPEERROR_API }}
+          PUBLIC_TYPEERROR_API: ${{ vars.PUBLIC_TYPEERROR_API || 'https://typeerror-api.vercel.app' }}
           GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
       - uses: actions/upload-pages-artifact@v3
         with:

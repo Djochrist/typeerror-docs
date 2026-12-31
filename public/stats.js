@@ -24,8 +24,8 @@
     view();
     document.addEventListener('click', e => {
       const link = e.target.closest?.('a[href]');
-      if (link?.hostname.endsWith('.uptodown.com'))
-        gc.count({ path: 'uptodown-windows', event: true });
+      if (link?.hostname === 'github.com' && /^\/Djochrist\/software-releases\/releases\/download\/typeerror-uptodown-v[0-9.]+\/typeerror-uptodown-v[0-9.]+-windows-x64-10\.exe$/.test(link.pathname))
+        gc.count({ path: 'download-windows', event: true });
     });
   };
   document.head.append(script);

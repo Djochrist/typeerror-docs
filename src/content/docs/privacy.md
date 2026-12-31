@@ -15,11 +15,13 @@ Sous Windows, les fichiers `profil.json` et `profil.json.bak` se trouvent dans `
 
 Le site est hébergé sur GitHub Pages. Quand tu consultes le site ou vérifies les mises à jour en ligne, l’hébergeur reçoit des données techniques, dont ton adresse IP, pour fournir et sécuriser le service. La vérification des versions ne lance aucune installation automatique. Consulte la [politique de GitHub](https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement).
 
-Nous utilisons [GoatCounter](https://www.goatcounter.com/help/privacy) sur le site pour mesurer les pages consultées et les clics vers Uptodown. Un clic ne prouve pas qu’un téléchargement a abouti. La mesure fonctionne sans cookies et reste distincte du jeu. Le service reçoit notamment le chemin et le titre de la page, des informations sur le navigateur, la largeur de l’écran et l’adresse IP lors de la connexion. Le compteur exclut les paramètres de l’URL et la page d’origine de ses statistiques.
+Le site consulte également une API de disponibilité hébergée sur Vercel. Cette API vérifie le catalogue signé et ne reçoit ni profil de jeu ni compte utilisateur. L’hébergeur reçoit les données techniques de la requête, notamment l’adresse IP. Consulte la [politique de Vercel](https://vercel.com/legal/privacy-policy).
+
+Nous utilisons [GoatCounter](https://www.goatcounter.com/help/privacy) sur le site pour mesurer les pages consultées et les clics sur le téléchargement officiel. Un clic ne prouve pas qu’un téléchargement a abouti. La mesure fonctionne sans cookies et reste distincte du jeu. Le service reçoit notamment le chemin et le titre de la page, des informations sur le navigateur, la largeur de l’écran et l’adresse IP lors de la connexion. Le compteur exclut les paramètres de l’URL et la page d’origine de ses statistiques.
 
 Pour désactiver cette mesure, active **Global Privacy Control** ou **Do Not Track** dans un navigateur compatible avant d’ouvrir le site.
 
-Si tu suis un lien vers Uptodown ou un autre service, sa propre politique s’applique.
+Si tu suis un lien vers un autre service, sa propre politique s’applique.
 
 ## Assistance et demandes relatives aux données
 

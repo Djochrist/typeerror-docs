@@ -7,4 +7,4 @@ Container: `docker build -t typeerror-api backend`, then `docker run --rm -p 808
 
 Endpoints: GET /api/health, GET /api/releases. The latter returns release:null while no signed official release exists, or HTTP 503 if verification fails.
 
-GitHub Pages builds a verified static snapshot using the same module. Configure PUBLIC_TYPEERROR_API as the HTTPS origin of a deployed Vercel API (not a path), only after the API is validated. The static site works without the API. Download binaries remain in software-releases; the backend never proxies or executes them. No keys or secrets needed.
+GitHub Pages builds a verified static snapshot using the same module. The production API is https://typeerror-api.vercel.app. The Pages workflow defaults to this verified origin; PUBLIC_TYPEERROR_API may override it with another approved Vercel origin. The static site works without the API. Download binaries remain in software-releases; the backend never proxies or executes them. No keys or secrets needed.
