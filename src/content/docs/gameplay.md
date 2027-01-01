@@ -49,3 +49,7 @@ Le bilan indique les mots réussis, la vitesse, la précision, les XP gagnés et
 La musique s’arrête après un échec et reprend au redémarrage du jeu. Ajuste la musique, les effets, le contraste ou les animations réduites dans les [réglages](../settings/).
 
 [Progression et profil](../progress/) · [Anglais informatique](../english/)
+
+## Version 1.2.0 — en validation
+
+Les seuils sont liés à la vitesse nominale de toutes les vagues (50 à 71 %). L’allègement de vitesse est limité à 3 %. INIT MODE vague 2 : 14 mots sur 20. Le quota est annoncé avant de jouer et la vague se termine dès qu’il est atteint. Un mot non terminé arrivé à la limite déclenche un bref contour rouge et un tremblement léger, supprimé en mode animations réduites. Instabilité, réparation, musique et profils restent inchangés. La version 1.1.0 demeure la version publiée jusqu’à validation des nouveaux binaires.
