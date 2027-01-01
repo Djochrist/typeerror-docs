@@ -3,7 +3,7 @@ title: Politique de confidentialité
 description: Données du jeu TypeError, statistiques du site et moyens de contact.
 ---
 
-Cette politique concerne le jeu TypeError et son site officiel, édités par Djochristk. Pour toute question sur tes données, écris à [jeutypeerror@gmail.com](mailto:jeutypeerror@gmail.com).
+Cette politique concerne le jeu TypeError et son site officiel, édités par Djochristk. Pour toute question sur tes données, écris à [contact@djochristk.com](mailto:contact@djochristk.com).
 
 ## Jouer hors ligne et effacer ton profil
 

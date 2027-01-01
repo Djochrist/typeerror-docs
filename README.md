@@ -71,7 +71,7 @@ Clique sur une capture pour l’ouvrir en Full HD. La bande-annonce utilise des 
 
 ## Assistance / Help
 
-[Signaler un problème](https://github.com/Djochrist/typeerror-docs/issues/new?template=bug_report.yml) · [Proposer une idée](https://github.com/Djochrist/typeerror-docs/issues/new?template=feature_request.yml) · [Contact](mailto:jeutypeerror@gmail.com)
+[Signaler un problème](https://github.com/Djochrist/typeerror-docs/issues/new?template=bug_report.yml) · [Proposer une idée](https://github.com/Djochrist/typeerror-docs/issues/new?template=feature_request.yml) · [Contact](mailto:contact@djochristk.com)
 
 ## Me payer un café / Buy me a coffee
 

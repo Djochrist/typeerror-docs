@@ -24,7 +24,7 @@ Ajuste le volume ou le mode muet dans les réglages du jeu.
 
 ## Comment signaler un problème ?
 
-Utilise le [formulaire de signalement](https://github.com/Djochrist/typeerror-docs/issues/new?template=bug_report.yml) ou écris à [jeutypeerror@gmail.com](mailto:jeutypeerror@gmail.com). Indique la version, le système, le résultat attendu et les étapes de reproduction. Les tickets GitHub sont publics et nécessitent un compte : ne joins pas de données personnelles.
+Utilise le [formulaire de signalement](https://github.com/Djochrist/typeerror-docs/issues/new?template=bug_report.yml) ou écris à [contact@djochristk.com](mailto:contact@djochristk.com). Indique la version, le système, le résultat attendu et les étapes de reproduction. Les tickets GitHub sont publics et nécessitent un compte : ne joins pas de données personnelles.
 
 ## Puis-je demander de l’aide hors ligne ?
 

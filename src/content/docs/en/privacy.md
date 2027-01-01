@@ -3,7 +3,7 @@ title: Privacy policy
 description: TypeError game data, website analytics and contact information.
 ---
 
-This policy covers the TypeError game and its official website, published by Djochristk. For privacy questions, contact [jeutypeerror@gmail.com](mailto:jeutypeerror@gmail.com).
+This policy covers the TypeError game and its official website, published by Djochristk. For privacy questions, contact [contact@djochristk.com](mailto:contact@djochristk.com).
 
 ## Offline play and profile deletion
 

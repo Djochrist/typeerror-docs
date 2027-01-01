@@ -24,7 +24,7 @@ Adjust volume or mute in the game settings.
 
 ## How can I report a problem?
 
-Use the [bug report form](https://github.com/Djochrist/typeerror-docs/issues/new?template=bug_report.yml) or email [jeutypeerror@gmail.com](mailto:jeutypeerror@gmail.com). Include the version, operating system, expected result and reproduction steps. GitHub issues are public and require an account: do not include personal data.
+Use the [bug report form](https://github.com/Djochrist/typeerror-docs/issues/new?template=bug_report.yml) or email [contact@djochristk.com](mailto:contact@djochristk.com). Include the version, operating system, expected result and reproduction steps. GitHub issues are public and require an account: do not include personal data.
 
 ## Can I request help offline?
 
