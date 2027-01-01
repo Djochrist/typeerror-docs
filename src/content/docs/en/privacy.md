@@ -33,6 +33,4 @@ GitHub issues are public. Do not attach save files or personal information. For 
 
 The counter shows file downloads recorded by GitHub and relayed by our API. It does not count people or installations. GoatCounter clicks and Uptodown downloads are excluded.
 
-The downloads page requests the five most recent open comments from GitHub without sending cookies. GitHub receives technical information including your IP address. Posting and replying require a GitHub account. Your username and feedback are public on GitHub and may appear here. You can edit your post on GitHub or request removal from the site using the email address above.
-
-One-to-five-star ratings use the same public issue system. Selecting a rating does not publish it automatically: you confirm your post on GitHub. If you choose Uptodown, you post your review with that service under its own terms. No rating is sent to our release availability API. Optional text entered in the form is sent to GitHub when you click “Leave a comment” to prepare an issue; the example placeholder is not sent. The text and rating remain editable before confirmation on GitHub.
+[Reviews and email verification](https://djochristk.com/logiciels/typeerror/en/privacy/) are managed on the official site.

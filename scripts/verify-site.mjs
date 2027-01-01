@@ -58,32 +58,16 @@ try{
     await checkSize(page,'.te-home .te-hero .lead','24px');
     await checkSize(page,'.te-home .quick-grid a','19px');
     assert.match(await page.locator('[data-total]').innerText(),/^[0-9]+$/);
-    await page.route('https://api.github.com/repos/Djochrist/typeerror-docs/issues?*',route=>route.fulfill({json:[{number:4,labels:[{name:'avis'}],user:{login:'test'},title:'Test',body:'<img src=x>'},{number:5,labels:[{name:'avis'}],user:{login:'reviewer'},title:'[Note 2/5]',body:'An honest review'}]}));
     await page.route(officialApi+'/api/downloads',route=>route.fulfill({json:{counts:{legacy:11,'linux-amd64-deb':3},checkedAt:'2099-01-01T00:00:00Z'}}));
     const exe=`https://github.com/Djochrist/software-releases/releases/download/typeerror-uptodown-v${nextVersion}/typeerror-uptodown-v${nextVersion}-windows-x64-10.exe`;
     const update={target:'windows-x64-10',version:nextVersion,sha256:'a'.repeat(64),url:exe};
     // The live update must win, even if an older record follows it.
     await page.route(officialApi+'/api/releases',route=>route.fulfill({json:{releases:current?[update,current]:[update]}}));
     await page.goto(base+lang+'downloads/',{waitUntil:'networkidle'});
-    assert.equal(await page.locator('[data-messages] article p').first().innerText(),'<img src=x>');
-    assert.equal(await page.locator('[data-messages] img').count(),0);
-    assert.equal(await page.locator('[data-messages] .published-rating').innerText(),'★★☆☆☆ 2/5');
-    const form=page.locator('[data-rating-form]');
-    assert.equal(await form.locator('input[type=radio]').count(),5);
-    assert.equal(await form.locator('input:checked').count(),0);
-    assert.equal(await form.evaluate(f=>f.checkValidity()),false);
-    const comment=form.locator('textarea[name=body]');
-    assert.equal(await comment.inputValue(),'');
-    assert.equal(await comment.getAttribute('placeholder'),lang?'Great software that I recommend without hesitation.':'Super logiciel que je recommande sans hésiter.');
-    assert.equal(await form.locator('button[type=submit]').innerText(),lang?'Leave a comment':'Laisser un commentaire');
-    assert.equal(await form.evaluate(f=>new FormData(f).get('body')),'');
-    for(const n of [1,3,5]){
-      await form.locator('input[type=radio]').nth(n-1).check({force:true});
-      assert.equal(await form.evaluate(f=>new FormData(f).get('title')),'[Note '+n+'/5]');
-    }
-    assert.equal(await form.evaluate(f=>new FormData(f).get('template')),'rating.md');
-    assert.equal(await form.getAttribute('action'),'https://github.com/Djochrist/typeerror-docs/issues/new');
-    assert.equal(await page.locator('.rating-external a').getAttribute('href'),listing);
+    const official='https://djochristk.com/logiciels/typeerror/'+lang;
+    assert.equal(await page.locator('[data-review-link]').getAttribute('href'),official+'#rating');
+    assert.equal(await page.locator('[data-feedback] a').last().getAttribute('href'),official+'#terminal');
+    assert.equal(await page.locator('[data-feedback] a[href*="github.com"]').count(),0);
     assert.equal(await page.locator('[data-panel]').getAttribute('data-api'),officialApi,'Incorrect production API origin');
     assert.equal(await page.locator('[data-stats]').getAttribute('data-api'),officialApi,'Incorrect counter API origin');
     {
@@ -92,14 +76,6 @@ try{
       assert.equal(await page.locator('[data-target=windows-x64-10] a[data-download]').getAttribute('href'),exe);
       assert.equal(await page.locator('.external a').getAttribute('href'),listing);
     }
-    await page.route('https://github.com/Djochrist/typeerror-docs/issues/new?*',route=>route.fulfill({contentType:'text/html',body:'<p>Test review form</p>'}));
-    await comment.fill('Test volontaire & sincère');
-    await Promise.all([page.waitForURL('https://github.com/Djochrist/typeerror-docs/issues/new?*'),form.locator('button[type=submit]').click()]);
-    const submitted=new URL(page.url());
-    assert.equal(submitted.searchParams.get('template'),'rating.md');
-    assert.equal(submitted.searchParams.get('title'),'[Note 5/5]');
-    assert.equal(submitted.searchParams.get('body'),'Test volontaire & sincère');
-    await page.unroute('https://github.com/Djochrist/typeerror-docs/issues/new?*');
     await page.unroute(officialApi+'/api/downloads');
     await page.unroute(officialApi+'/api/releases');
     await page.goto(base+lang+'installation/',{waitUntil:'domcontentloaded'});

@@ -12,7 +12,7 @@ La page [Téléchargements](../downloads/) affiche les chiffres de GitHub par fo
 
 ## Faut-il un compte ?
 
-Tu peux jouer hors ligne et lire les [commentaires des joueurs](../downloads/#comments) sans compte. Pour publier ou répondre, il te faut un compte GitHub. Le jeu est en français. Le guide existe en français et en anglais.
+La lecture des [avis](../downloads/#comments) est libre. Pour publier, confirme ton adresse e-mail avec un code. Tu peux laisser un commentaire sans étoile ou ajouter une note.
 
 ## Le classement est indisponible
 

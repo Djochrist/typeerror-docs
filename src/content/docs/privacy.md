@@ -33,6 +33,4 @@ Les tickets GitHub sont publics. N’y joins ni sauvegarde ni renseignement pers
 
 Le compteur affiche les téléchargements de fichiers enregistrés par GitHub et relayés par notre API. Il ne permet pas de compter les personnes ou les installations. Les clics GoatCounter et les téléchargements Uptodown sont exclus.
 
-Pour afficher les cinq derniers commentaires ouverts, la page de téléchargement interroge GitHub sans envoyer de cookies. GitHub reçoit notamment ton adresse IP. Publier ou répondre nécessite un compte GitHub. Ton pseudonyme et ton commentaire sont publics sur GitHub et peuvent être repris sur cette page. Tu peux modifier ton commentaire sur GitHub ou demander son retrait du site à l’adresse ci-dessus.
-
-Les notes de une à cinq étoiles utilisent le même système de tickets publics. Choisir une note ne la publie pas automatiquement : tu confirmes la publication sur GitHub. Si tu choisis Uptodown, tu publies ton avis auprès de ce service, conformément à ses propres conditions. Aucune note n’est transmise à notre API de disponibilité. Le commentaire facultatif saisi dans le formulaire est transmis à GitHub lors du clic sur « Laisser un commentaire » pour préparer un ticket ; l’exemple affiché dans le champ n’est pas envoyé. Le texte et la note restent modifiables avant confirmation sur GitHub.
+Les [avis et la vérification par e-mail](https://djochristk.com/logiciels/typeerror/privacy/) sont gérés sur le site officiel.

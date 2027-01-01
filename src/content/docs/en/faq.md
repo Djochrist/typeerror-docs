@@ -12,7 +12,7 @@ Yes. No payment or donation is required.
 
 ## Do I need an account?
 
-You can play offline and read [player comments](../downloads/#comments) without an account. Posting or replying requires a GitHub account. The game is in French. This guide is available in French and English.
+Anyone can read [reviews](../downloads/#comments). Confirm your email with a code to post. You can leave a comment with or without a rating.
 
 ## The leaderboard is unavailable
 
