@@ -8,7 +8,7 @@ Yes. No payment or donation is required.
 
 ## Why is there a download count but no file link?
 
-[Downloads](../downloads/) shows GitHub totals by format. Earlier Windows editions are listed separately. A file link appears only after verification and inclusion in the signed catalog. The count excludes Uptodown and includes repeat downloads.
+[Downloads](../downloads/) shows GitHub totals by format. Earlier Windows editions are excluded. A file link appears only after verification and inclusion in the signed catalog. The count excludes Uptodown and includes repeat downloads.
 
 ## Do I need an account?
 

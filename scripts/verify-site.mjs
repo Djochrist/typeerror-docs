@@ -81,7 +81,8 @@ try{
     assert.equal(await page.locator('[data-panel]').getAttribute('data-api'),officialApi,'Incorrect production API origin');
     assert.equal(await page.locator('[data-stats]').getAttribute('data-api'),officialApi,'Incorrect counter API origin');
     {
-      assert.equal(await page.locator('[data-total]').innerText(),'14');
+      assert.equal(await page.locator('[data-total]').innerText(),'3');
+      assert.equal(await page.locator('[data-format=legacy]').count(),0);
       assert.equal(await page.locator('a[data-download]').first().getAttribute('href'),exe);
       assert.equal(await page.locator('.external a').getAttribute('href'),listing);
     }

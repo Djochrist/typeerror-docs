@@ -102,7 +102,7 @@ Le workflow Documentation définit `PUBLIC_TYPEERROR_API` sur `https://typeerror
 
 ## Téléchargements et fréquentation
 
-Le compteur public sur l’accueil et la page [Téléchargements](https://djochrist.github.io/typeerror-docs/downloads/) utilise `/api/downloads`. Il additionne les téléchargements enregistrés sur GitHub, y compris les téléchargements répétés. Les anciennes éditions Windows apparaissent séparément. Les téléchargements Uptodown sont exclus. Ce total ne mesure ni les installations ni le nombre de joueurs. Si l’API est indisponible, le site affiche le relevé daté de `src/data/download-counts.json`.
+La [fiche TypeError](https://djochristk.com/logiciels/typeerror/) centralise les téléchargements, les vues consenties sur 90 jours et les avis. Le compteur GitHub du guide utilise /api/downloads et inclut uniquement les canaux officiels Windows et Linux. Chaque téléchargement est compté, hors anciennes éditions, dépôts système et boutiques externes. Le relevé statique daté reste disponible hors connexion à l’API.
 
 GoatCounter mesure séparément les pages vues et les clics vers Windows, Linux et Uptodown (`download-windows`, `download-linux`, `click-uptodown`). Le script ne se charge pas si le navigateur signale **Do Not Track** ou **Global Privacy Control**. La variable facultative `GOATCOUNTER_CODE` contient le sous-domaine public du compte, `typeerror` par défaut. Consulte la [politique de confidentialité](https://djochrist.github.io/typeerror-docs/privacy/).
 

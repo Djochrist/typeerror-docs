@@ -1,16 +1,20 @@
 ---
 import snapshot from '../data/download-counts.json';
 const {en,api}=Astro.props;
+const formats=['windows-x64-10','linux-amd64-deb','linux-x86_64-rpm','linux-x86_64-tar'];
+const initial=snapshot.counts as Record<string,number>;
+const product='https://djochristk.com/logiciels/typeerror/'+(en?'en/':'');
 ---
 <div data-stats data-api={api==='https://typeerror-backend.vercel.app'?api:''} data-lang={en?'en':'fr'}>
-  <strong>{en?'GitHub downloads':'Téléchargements GitHub'} · <span data-total>{Object.values(snapshot.counts).reduce((a,b)=>a+b,0)}</span></strong>
+  <strong>{en?'GitHub downloads':'Téléchargements GitHub'} · <span data-total>{formats.reduce((total,key)=>total+(initial[key]??0),0)}</span></strong>
   <ul>
-    {['legacy','windows-x64-10','linux-amd64-deb','linux-x86_64-rpm','linux-x86_64-tar'].map((key,i)=>{
+    {formats.map((key,i)=>{
       const count=(snapshot.counts as Record<string,number>)[key];
-      return <li data-format={key} hidden={count===undefined}>{[en?'Earlier Windows editions':'Anciennes éditions Windows','Windows EXE','Linux DEB','Linux RPM','Linux TAR.GZ'][i]} · <b>{count}</b></li>
+      return <li data-format={key} hidden={count===undefined}>{['Windows EXE','Linux DEB','Linux RPM','Linux TAR.GZ'][i]} · <b>{count}</b></li>
     })}
   </ul>
   <small>{en?'As of':'Relevé du'} <time datetime={snapshot.checkedAt}>{new Date(snapshot.checkedAt).toLocaleDateString(en?'en-GB':'fr-FR',{timeZone:'UTC'})}</time> · {en?'Repeat downloads count separately. Uptodown downloads are excluded.':'Chaque téléchargement est compté, même si tu récupères plusieurs fois le même fichier. Uptodown est exclu.'}</small>
+  <p><a href={product}>{en?'Official website · views, downloads and reviews':'Site officiel · vues, téléchargements et avis'} →</a></p>
 </div>
 <script>
   for(const box of document.querySelectorAll<HTMLElement>('[data-stats][data-api^="https"]')){
@@ -18,7 +22,7 @@ const {en,api}=Astro.props;
     const time=box.querySelector('time')!;
     fetch(box.dataset.api+'/api/downloads',{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(5000)})
       .then(r=>r.ok?r.json():null).then(data=>{
-        if(!data?.counts || !Number.isSafeInteger(data.counts.legacy) || !(Date.parse(data.checkedAt)>=Date.parse(time.dateTime)))return;
+        if(!data?.counts || !(Date.parse(data.checkedAt)>=Date.parse(time.dateTime)))return;
         const values=rows.map(row=>data.counts[row.dataset.format!]);
         if(values.some(n=>n!==undefined&&(!Number.isSafeInteger(n)||n<0)))return;
         const total=values.reduce((sum,n)=>sum+(n??0),0);

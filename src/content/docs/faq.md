@@ -8,7 +8,7 @@ Oui. Aucun paiement ni don n’est exigé.
 
 ## Pourquoi un compteur s’affiche-t-il sans lien de téléchargement ?
 
-La page [Téléchargements](../downloads/) affiche les chiffres de GitHub par format. Les anciennes éditions Windows sont comptées séparément. Un lien apparaît après vérification du fichier et publication dans le catalogue signé. Le total inclut les téléchargements répétés et exclut Uptodown.
+La page [Téléchargements](../downloads/) affiche les chiffres de GitHub par format. Les anciennes éditions Windows sont exclues. Un lien apparaît après vérification du fichier et publication dans le catalogue signé. Le total inclut les téléchargements répétés et exclut Uptodown.
 
 ## Faut-il un compte ?
 
