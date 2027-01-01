@@ -50,6 +50,11 @@ try{
     assert.equal(await form.locator('input[type=radio]').count(),5);
     assert.equal(await form.locator('input:checked').count(),0);
     assert.equal(await form.evaluate(f=>f.checkValidity()),false);
+    const comment=form.locator('textarea[name=body]');
+    assert.equal(await comment.inputValue(),'');
+    assert.equal(await comment.getAttribute('placeholder'),lang?'Great software that I recommend without hesitation.':'Super logiciel que je recommande sans hésiter.');
+    assert.equal(await form.locator('button[type=submit]').innerText(),lang?'Leave a comment':'Laisser un commentaire');
+    assert.equal(await form.evaluate(f=>new FormData(f).get('body')),'');
     for(const n of [1,3,5]){
       await form.locator('input[type=radio]').nth(n-1).check({force:true});
       assert.equal(await form.evaluate(f=>new FormData(f).get('title')),'[Note '+n+'/5]');
@@ -65,10 +70,12 @@ try{
       assert.equal(await page.locator('.external a').getAttribute('href'),listing);
     }
     await page.route('https://github.com/Djochrist/typeerror-docs/issues/new?*',route=>route.fulfill({contentType:'text/html',body:'<p>Test review form</p>'}));
+    await comment.fill('Test volontaire & sincère');
     await Promise.all([page.waitForURL('https://github.com/Djochrist/typeerror-docs/issues/new?*'),form.locator('button[type=submit]').click()]);
     const submitted=new URL(page.url());
     assert.equal(submitted.searchParams.get('template'),'rating.md');
     assert.equal(submitted.searchParams.get('title'),'[Note 5/5]');
+    assert.equal(submitted.searchParams.get('body'),'Test volontaire & sincère');
     await page.unroute('https://github.com/Djochrist/typeerror-docs/issues/new?*');
     await page.unroute(officialApi+'/api/downloads');
     await page.unroute(officialApi+'/api/releases');
