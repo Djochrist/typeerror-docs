@@ -13,23 +13,10 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: '24'
-      - run: npm ci --no-audit --no-fund
-      - run: npm --prefix scripts/catalog ci --no-audit --no-fund
-      - run: npm --prefix scripts/catalog test
-      - run: npm --prefix scripts/catalog run snapshot
-      - run: npm run build
-        env:
-          PUBLIC_TYPEERROR_API: https://typeerror-backend.vercel.app
-          GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
-      - name: Locate the runner’s preinstalled Chrome
-        run: echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
-      - run: npm run test:site
+      - run: node scripts/redirects.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: redirects
   deploy:
     permissions:
       pages: write
