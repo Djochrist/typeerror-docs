@@ -6,6 +6,10 @@ import {extname,resolve,sep} from 'node:path';
 import {chromium} from 'playwright';
 // Serve this build on an OS-assigned loopback port, independent of Astro preview.
 const root=resolve('dist');
+const snapshot=JSON.parse(await readFile('src/data/release-status.json','utf8'));
+const current=(snapshot.releases??[snapshot.release]).find(f=>f?.target==='windows-x64-10');
+const [major,minor,patch]=(current?.version??'0.0.0').split('.');
+const nextVersion=`${major}.${minor}.${Number(patch)+1}`;
 const prefix='/typeerror-docs/';
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css',
   '.json':'application/json','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml',
@@ -56,8 +60,10 @@ try{
     assert.match(await page.locator('[data-total]').innerText(),/^[0-9]+$/);
     await page.route('https://api.github.com/repos/Djochrist/typeerror-docs/issues?*',route=>route.fulfill({json:[{number:4,labels:[{name:'avis'}],user:{login:'test'},title:'Test',body:'<img src=x>'},{number:5,labels:[{name:'avis'}],user:{login:'reviewer'},title:'[Note 2/5]',body:'An honest review'}]}));
     await page.route(officialApi+'/api/downloads',route=>route.fulfill({json:{counts:{legacy:11,'linux-amd64-deb':3},checkedAt:'2099-01-01T00:00:00Z'}}));
-    const exe='https://github.com/Djochrist/software-releases/releases/download/typeerror-uptodown-v1.0.0/typeerror-uptodown-v1.0.0-windows-x64-10.exe';
-    await page.route(officialApi+'/api/releases',route=>route.fulfill({json:{releases:[{target:'windows-x64-10',version:'1.0.0',sha256:'a'.repeat(64),url:exe}]}}));
+    const exe=`https://github.com/Djochrist/software-releases/releases/download/typeerror-uptodown-v${nextVersion}/typeerror-uptodown-v${nextVersion}-windows-x64-10.exe`;
+    const update={target:'windows-x64-10',version:nextVersion,sha256:'a'.repeat(64),url:exe};
+    // The live update must win, even if an older record follows it.
+    await page.route(officialApi+'/api/releases',route=>route.fulfill({json:{releases:current?[update,current]:[update]}}));
     await page.goto(base+lang+'downloads/',{waitUntil:'networkidle'});
     assert.equal(await page.locator('[data-messages] article p').first().innerText(),'<img src=x>');
     assert.equal(await page.locator('[data-messages] img').count(),0);
@@ -83,7 +89,7 @@ try{
     {
       assert.equal(await page.locator('[data-total]').innerText(),'3');
       assert.equal(await page.locator('[data-format=legacy]').count(),0);
-      assert.equal(await page.locator('a[data-download]').first().getAttribute('href'),exe);
+      assert.equal(await page.locator('[data-target=windows-x64-10] a[data-download]').getAttribute('href'),exe);
       assert.equal(await page.locator('.external a').getAttribute('href'),listing);
     }
     await page.route('https://github.com/Djochrist/typeerror-docs/issues/new?*',route=>route.fulfill({contentType:'text/html',body:'<p>Test review form</p>'}));
