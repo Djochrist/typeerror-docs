@@ -17,3 +17,7 @@ Utilise les flèches haut/bas pour choisir un réglage, gauche/droite pour le mo
 Les animations réduites suppriment les secousses. Le texte agrandi et le contraste élevé facilitent la lecture. Un changement de difficulté remet à zéro les reprises Dactylo sans supprimer les records. L’effacement de progression est irréversible dans le jeu : consulte d’abord [Progression et profil](../progress/).
 
 [Questions fréquentes](../faq/)
+
+## Version 1.2.1 en préparation
+
+Les réglages afficheront la version installée et les boutons Mettre à jour, Noter l’application et Offrir un café. Le rappel local d’avis apparaît après une heure d’utilisation au premier plan, hors inactivité prolongée et démonstrations passives. Le jeu est mis en pause ; le rappel peut être reporté d’une heure ou désactivé. Aucune installation automatique.

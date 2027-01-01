@@ -17,3 +17,7 @@ Use up/down arrows to select a setting, left/right to change it, Tab to focus bu
 Turn on **Animations réduites** (Reduced animations) to stop screen shake. Larger text and high contrast can make targets easier to read. Changing difficulty resets typing resume positions but preserves records. Deleting progress is irreversible within the game; read [Progress and profile](../progress/) first.
 
 [Frequently asked questions](../faq/)
+
+## Upcoming version 1.2.1
+
+Settings will show the installed version, Update, Rate the app and Buy me a coffee. A local review reminder appears after one hour of foreground usage, excluding prolonged inactivity and passive demonstrations. Gameplay pauses; the reminder can be postponed for another hour or permanently disabled. Updates are checked without automatic installation.
