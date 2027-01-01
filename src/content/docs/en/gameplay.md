@@ -49,3 +49,7 @@ The summary shows completed words, typing speed, accuracy, XP when earned and th
 The music stops on failure and restarts when play resumes. Adjust music, effects, contrast or reduced animations in [Settings](../settings/).
 
 [Progress and profile](../progress/) · [Technical English](../english/)
+
+## Version 1.2.0 — under validation
+
+Every wave's threshold depends on its nominal speed (50–71%). Speed easing is limited to 3%. INIT MODE wave 2 requires 14 of 20 words. The quota is announced before play and the wave ends as soon as it is reached. An unfinished word reaching the limit triggers a brief red border and a small shake, disabled in reduced-motion mode. Instability, repair, music and profiles remain unchanged. Version 1.1.0 remains the published release until the new binaries are validated.
