@@ -51,7 +51,7 @@ Clique sur une capture pour l’ouvrir en Full HD. La bande-annonce utilise des 
 
 ## Licence / License
 
-**TypeError : édition officielle 1.0.0 : logiciel gratuit sous licence propriétaire.** Copyright © 2026 Djochristk. Tous droits réservés sur les éléments originaux. Le code source de cette édition reste privé. / **TypeError official edition 1.0.0: free-to-use proprietary software.** All rights reserved on original elements; source code remains private.
+**TypeError 1.1.0 est en préparation. Le jeu est gratuit sous licence propriétaire.** Copyright © 2026 Djochristk. Tous droits réservés sur les éléments originaux. Le code source de cette édition reste privé. / **TypeError 1.1.0 is in preparation. The game is free to use under a proprietary license.** All rights reserved on original elements; source code remains private.
 
 [Licence française](https://djochrist.github.io/typeerror-docs/license/) · [English license](https://djochrist.github.io/typeerror-docs/en/license/). Historical rights and third-party licenses remain intact.
 

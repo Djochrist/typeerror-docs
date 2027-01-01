@@ -1,18 +1,34 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {spawn} from 'node:child_process';
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import {extname,resolve,sep} from 'node:path';
 import {chromium} from 'playwright';
-const origin='http://127.0.0.1:4321';
+// Serve this build on an OS-assigned loopback port, independent of Astro preview.
+const root=resolve('dist');
+const prefix='/typeerror-docs/';
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css',
+  '.json':'application/json','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml',
+  '.woff2':'font/woff2','.woff':'font/woff','.ttf':'font/ttf','.mp4':'video/mp4'};
+const server=createServer(async(req,res)=>{
+  try{
+    const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+    if(!path.startsWith(prefix))return res.writeHead(404).end();
+    const file=resolve(root,path.slice(prefix.length)+(path.endsWith('/')?'index.html':''));
+    if(!file.startsWith(root+sep))return res.writeHead(403).end();
+    const body=await readFile(file);
+    res.writeHead(200,{'Content-Type':mime[extname(file)]||'application/octet-stream'}).end(body);
+  }catch{res.writeHead(404).end();}
+});
+await new Promise((ok,fail)=>server.once('error',fail).listen(0,'127.0.0.1',ok));
+const origin='http://127.0.0.1:'+server.address().port;
 const officialApi='https://typeerror-backend.vercel.app';
 const base=origin+'/typeerror-docs/';
-const server=spawn('npm',['run','preview','--','--host','127.0.0.1','--port','4321'],{stdio:'inherit',detached:true});
 let browser;
 const computed=async(locator)=>locator.evaluate(el=>{const s=getComputedStyle(el);return {size:s.fontSize,font:s.fontFamily,line:s.lineHeight};});
 async function checkSize(page,selector,size){const actual=await computed(page.locator(selector).first());assert.equal(actual.size,size,selector+' actual '+JSON.stringify(actual));assert.match(actual.font,/^Figtree/i);console.log(selector,actual);}
 try{
-  let ready=false;
-  for(let i=0;i<60;i++){try{if((await fetch(base)).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,500));}
-  assert(ready,'Preview startup');
+  assert.equal((await fetch(base)).status,200,'Build the site before running test:site');
   browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined});
   const page=await browser.newPage({viewport:{width:1056,height:815},deviceScaleFactor:1});
   await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
@@ -90,4 +106,4 @@ try{
   await checkSize(page,'.te-home h2','27px');
   await checkSize(page,'.te-home .quick-grid a','19px');
   console.log('Favicon and computed typography verified in Chromium.');
-}finally{await browser?.close();try{process.kill(-server.pid,'SIGTERM')}catch{}}
+}finally{await browser?.close();server.close();}

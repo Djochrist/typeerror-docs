@@ -3,7 +3,7 @@ title: Installer TypeError
 description: Choisir le bon fichier, installer le jeu sous Windows ou Linux et garder sa progression.
 ---
 
-Consulte les [téléchargements](../downloads/). Si tu vois « Téléchargement direct en attente », attends que le lien du fichier apparaisse avant de suivre ce guide. Les noms ci-dessous correspondent aux fichiers prévus pour l’édition 1.0.0. Le jeu est en français. Tu peux jouer hors ligne sans compte.
+Consulte les [téléchargements](../downloads/). Si tu vois « Téléchargement direct en attente », attends que le lien du fichier apparaisse avant de suivre ce guide. Les noms ci-dessous correspondent aux fichiers prévus pour l’édition 1.1.0. Le jeu est en français. Tu peux jouer hors ligne sans compte.
 
 ## 1. Identifier ton ordinateur
 
@@ -33,19 +33,19 @@ Sur la [page des téléchargements](../downloads/), repère ton système dans **
 
 | Système | Nom prévu |
 | --- | --- |
-| Windows 10 ou 11 x64 | `typeerror-uptodown-v1.0.0-windows-x64-10.exe` |
-| Ubuntu 22.04, 24.04, 26.04 ou Debian 13 x64 | `typeerror_1.0.0-2_amd64.deb` |
-| Fedora 44 x64 | `typeerror-1.0.0-2.x86_64.rpm` |
-| Linux x64 compatible avec les bibliothèques du jeu | `typeerror-1.0.0-linux-x86_64.tar.gz` |
+| Windows 10 ou 11 x64 | `typeerror-uptodown-v1.1.0-windows-x64-10.exe` |
+| Ubuntu 22.04, 24.04, 26.04 ou Debian 13 x64 | `typeerror_1.1.0-1_amd64.deb` |
+| Fedora 44 x64 | `typeerror-1.1.0-1.x86_64.rpm` |
+| Linux x64 compatible avec les bibliothèques du jeu | `typeerror-1.1.0-linux-x86_64.tar.gz` |
 
-Le chiffre 2 après 1.0.0 désigne la révision du paquet Linux. Si le nom diffère, vérifie la version affichée sur le site. Les commandes de cette page concernent les noms du tableau.
+Le chiffre 1 après 1.1.0 désigne la révision du paquet Linux. Si le nom diffère, vérifie la version affichée sur le site. Les commandes de cette page concernent les noms du tableau.
 
 **Contrôle du fichier.** Le SHA-256 est une empreinte de 64 caractères. Compare le résultat entier avec celui qui accompagne ton téléchargement, sans tenir compte des majuscules. En cas de différence, de signature invalide ou d’alerte de sécurité, n’ouvre pas le fichier. [Contacte l’assistance](../support/).
 
 Sous Windows, ouvre le dossier du fichier. Clique dans la barre d’adresse, tape powershell et appuie sur Entrée. Copie cette commande dans la fenêtre et valide avec Entrée. Elle calcule l’empreinte sans lancer le jeu. Lis la colonne Hash.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\\typeerror-uptodown-v1.0.0-windows-x64-10.exe
+Get-FileHash -Algorithm SHA256 .\\typeerror-uptodown-v1.1.0-windows-x64-10.exe
 ```
 
 Sous Linux, fais un clic droit dans un espace vide du dossier, puis choisis **Ouvrir dans un terminal**. Si ce choix manque, tape cd suivi d’une espace dans le terminal, fais glisser le dossier dans la fenêtre et valide. Tu travailles maintenant dans ce dossier. Exécute seulement la commande de ton format. La première partie du résultat est l’empreinte.
@@ -53,19 +53,19 @@ Sous Linux, fais un clic droit dans un espace vide du dossier, puis choisis **Ou
 Pour le DEB :
 
 ```sh
-sha256sum typeerror_1.0.0-2_amd64.deb
+sha256sum typeerror_1.1.0-1_amd64.deb
 ```
 
 Pour le RPM :
 
 ```sh
-sha256sum typeerror-1.0.0-2.x86_64.rpm
+sha256sum typeerror-1.1.0-1.x86_64.rpm
 ```
 
 Pour l’archive :
 
 ```sh
-sha256sum typeerror-1.0.0-linux-x86_64.tar.gz
+sha256sum typeerror-1.1.0-linux-x86_64.tar.gz
 ```
 
 ## 3. Installer le jeu
@@ -85,13 +85,13 @@ Si le double-clic ouvre une archive, ferme la fenêtre. Depuis le terminal du do
 Sur Ubuntu ou Debian, APT installe le fichier local indiqué par ./ et ses dépendances. Attends la fin de la configuration de typeerror.
 
 ```sh
-sudo apt install ./typeerror_1.0.0-2_amd64.deb
+sudo apt install ./typeerror_1.1.0-1_amd64.deb
 ```
 
 Sur Fedora, DNF effectue la même opération pour le RPM. Attends le message de fin de transaction.
 
 ```sh
-sudo dnf install ./typeerror-1.0.0-2.x86_64.rpm
+sudo dnf install ./typeerror-1.1.0-1.x86_64.rpm
 ```
 
 Si le raccourci n’apparaît pas, cette commande lance le jeu installé par DEB ou RPM. La fenêtre doit s’ouvrir.
@@ -107,7 +107,7 @@ Utilise-la seulement si ta distribution fournit SDL2, SDL2_image, SDL2_mixer, SD
 Dans un terminal ouvert dans le dossier contenant l’archive, cette commande extrait les fichiers et crée le dossier TypeError. Elle ne demande pas de droits d’administration.
 
 ```sh
-tar -xzf typeerror-1.0.0-linux-x86_64.tar.gz
+tar -xzf typeerror-1.1.0-linux-x86_64.tar.gz
 ```
 
 Depuis le même emplacement, cette commande ouvre le jeu.
@@ -123,6 +123,8 @@ Choisis **Dactylo**, le premier niveau puis **Jouer**. Après le compte à rebou
 ## 5. Sauvegarder et mettre à jour
 
 Ferme le jeu. Sous Windows, appuie sur Windows + R, colle `%APPDATA%\\TypeError` et valide. Sous Linux, ouvre Fichiers, appuie sur Ctrl + L, saisis `~/.local/share/TypeError/` et valide. Copie le dossier entier, notamment `profil.json` et `profil.json.bak` s’il existe, dans un autre emplacement daté. Pour restaurer une sauvegarde, ferme le jeu, conserve d’abord une copie du dossier actuel puis replace les fichiers sauvegardés au même endroit.
+
+Avant d’ouvrir ton profil dans la version 1.1.0, garde une copie à part. Si le format du profil est antérieur à 4, le jeu conserve l’ancien record INIT MODE et adapte la progression au barème actuel. Une ancienne version du jeu peut écraser un profil plus récent. [Comprendre la sauvegarde du profil](../progress/).
 
 Dans **Aide**, choisis **Vérifier les mises à jour**. Si une version plus récente est signalée, clique sur **Voir la mise à jour**. La recherche automatique facultative est désactivée au départ. Elle peut vérifier la version au démarrage une fois par jour. Le jeu n’installe rien tout seul.
 

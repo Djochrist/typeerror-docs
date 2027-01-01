@@ -4,7 +4,7 @@ title: "Proprietary license"
 
 **Copyright © 2026 Djochristk. All rights reserved on original elements.**
 
-The official TypeError 1.0.0 edition covered by this license is free-to-use proprietary software. Its source code remains private. Installation and use for personal, educational or professional purposes are free under the terms supplied with the software.
+Each official TypeError edition covered by this license is free-to-use proprietary software. Its source code remains private. Installation and use for personal, educational or professional purposes are free under the terms supplied with the software.
 
 Except with written permission from the rights holder or as required by applicable law, modification, copying beyond authorized use, redistribution and commercial distribution of protected original elements are prohibited.
 
